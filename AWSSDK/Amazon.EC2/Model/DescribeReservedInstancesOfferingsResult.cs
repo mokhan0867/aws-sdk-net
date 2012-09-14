@@ -33,6 +33,7 @@ namespace Amazon.EC2.Model
     public class DescribeReservedInstancesOfferingsResult
     {    
         private List<ReservedInstancesOffering> reservedInstancesOfferingField;
+        private string nextTokenField;
 
         /// <summary>
         /// Gets and sets the ReservedInstancesOffering property.
@@ -59,6 +60,27 @@ namespace Amazon.EC2.Model
         public bool IsSetReservedInstancesOffering()
         {
             return (ReservedInstancesOffering.Count > 0);
+        }
+
+        /// <summary>
+        /// Gets and sets the NextToken property.
+        /// The string marking the next set of results returned. Displays empty
+        /// if there are no more results to be returned.
+        /// </summary>
+        [XmlElementAttribute(ElementName = "NextToken")]
+        public string NextToken
+        {
+            get { return this.nextTokenField; }
+            set { this.nextTokenField = value; }
+        }
+
+        /// <summary>
+        /// Checks if NextToken property is set
+        /// </summary>
+        /// <returns>true if NextToken property is set</returns>
+        public bool IsSetNextToken()
+        {
+            return this.nextTokenField != null;
         }
 
         /// <summary>
