@@ -43,6 +43,12 @@ namespace Amazon.CloudFront.Model.Internal.MarshallTransformations
                             
                         continue;
                     } 
+                    if (context.TestExpression("CreateTime", targetDepth))
+                    {
+                        invalidationSummary.CreateTime = DateTimeUnmarshaller.GetInstance().Unmarshall(context);
+                            
+                        continue;
+                    } 
                     if (context.TestExpression("Status", targetDepth))
                     {
                         invalidationSummary.Status = StringUnmarshaller.GetInstance().Unmarshall(context);

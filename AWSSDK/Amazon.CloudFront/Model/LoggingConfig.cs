@@ -27,13 +27,15 @@ namespace Amazon.CloudFront.Model
     {
         
         private bool? enabled;
+        private bool? includeCookies = false;
         private string bucket;
         private string prefix;
 
         /// <summary>
         /// Specifies whether you want CloudFront to save access logs to an Amazon S3 bucket. If you do not want to enable logging when you create a
         /// distribution or if you want to disable logging for an existing distribution, specify false for Enabled, and specify empty Bucket and Prefix
-        /// elements. If you specify false for Enabled but you specify values for Bucket and Prefix, the values are automatically deleted.
+        /// elements. If you specify false for Enabled but you specify values for Bucket, prefix and IncludeCookies, the values are automatically
+        /// deleted.
         ///  
         /// </summary>
         public bool Enabled
@@ -58,6 +60,37 @@ namespace Amazon.CloudFront.Model
         internal bool IsSetEnabled()
         {
             return this.enabled.HasValue;       
+        }
+
+        /// <summary>
+        /// Specifies whether you want CloudFront to include cookies in access logs, specify true for IncludeCookies. If you choose to include cookies
+        /// in logs, CloudFront logs all cookies regardless of how you configure the cache behaviors for this distribution. If you do not want to
+        /// include cookies when you create a distribution or if you want to disable include cookies for an existing distribution, specify false for
+        /// IncludeCookies.
+        ///  
+        /// </summary>
+        public bool IncludeCookies
+        {
+            get { return this.includeCookies ?? default(bool); }
+            set { this.includeCookies = value; }
+        }
+
+        /// <summary>
+        /// Sets the IncludeCookies property
+        /// </summary>
+        /// <param name="includeCookies">The value to set for the IncludeCookies property </param>
+        /// <returns>this instance</returns>
+        public LoggingConfig WithIncludeCookies(bool includeCookies)
+        {
+            this.includeCookies = includeCookies;
+            return this;
+        }
+            
+
+        // Check to see if IncludeCookies property is set
+        internal bool IsSetIncludeCookies()
+        {
+            return this.includeCookies.HasValue;       
         }
 
         /// <summary>
