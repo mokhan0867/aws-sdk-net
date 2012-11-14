@@ -19,6 +19,7 @@
  *  API Version: 2006-03-01
  *
  */
+using System;
 
 namespace Amazon.S3.Model
 {
@@ -28,14 +29,26 @@ namespace Amazon.S3.Model
     public class LifecycleRuleExpiration
     {
         private int days;
+        private DateTime date;
 
         /// <summary>
         /// The number of days before expiry.
+        /// Required if the Date property is not set.
         /// </summary>
         public int Days
         {
             get { return this.days; }
             set { this.days = value; }
         }
+
+        /// <summary>
+        /// Gets and sets the date till expiry.
+        /// Required if the Days property is not set.
+        /// </summary>
+        public DateTime Date
+        {
+            get { return this.date; }
+            set { this.date = value; }
+    }
     }
 }
