@@ -30,7 +30,7 @@ namespace Amazon.AutoScaling.Model
 
         /// <summary>
         /// Gets and sets the DescribeAutoScalingNotificationTypesResult property.
-        /// 
+        /// The AutoScalingNotificationTypes data type.
         /// </summary>
         public DescribeAutoScalingNotificationTypesResult DescribeAutoScalingNotificationTypesResult
         {
