@@ -48,6 +48,12 @@ namespace Amazon.CloudFront.Model.Internal.MarshallTransformations
                         viewerCertificate.CloudFrontDefaultCertificate = BoolUnmarshaller.GetInstance().Unmarshall(context);
                             
                         continue;
+                    } 
+                    if (context.TestExpression("SSLSupportMethod", targetDepth))
+                    {
+                        viewerCertificate.SSLSupportMethod = StringUnmarshaller.GetInstance().Unmarshall(context);
+                            
+                        continue;
                     }
                 }
                 else if (context.IsEndElement && context.CurrentDepth < originalDepth)
