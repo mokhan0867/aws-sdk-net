@@ -35,6 +35,7 @@ namespace Amazon.SQS.Model
     {    
         private string messageIdField;
         private string MD5OfMessageBodyField;
+        private string MD5OfMessageAttributesField;
 
         /// <summary>
         /// Gets and sets the MessageId property.
@@ -76,6 +77,24 @@ namespace Amazon.SQS.Model
         public bool IsSetMD5OfMessageBody()
         {
             return this.MD5OfMessageBodyField != null;
+        }
+
+        /// <summary>
+        /// MD5 digest of the message attributes.
+        /// </summary>
+        public string MD5OfMessageAttributes
+        {
+            get { return this.MD5OfMessageAttributesField; }
+            set { this.MD5OfMessageAttributesField = value; }
+        }
+
+        /// <summary>
+        /// Checks if MD5OfMessageAttributes property is set
+        /// </summary>
+        /// <returns>true if MD5OfMessageAttributes property is set</returns>
+        public bool IsSetMD5OfMessageAttributes()
+        {
+            return this.MD5OfMessageAttributesField != null;
         }
 
         /// <summary>
