@@ -19,7 +19,7 @@ using Amazon.Runtime;
 namespace Amazon.Redshift.Model
 {
     ///<summary>
-    /// AmazonRedshift exception
+    /// Redshift exception
     /// </summary>
     public class ClusterSubnetGroupQuotaExceededException : AmazonRedshiftException 
     {
@@ -30,21 +30,19 @@ namespace Amazon.Redshift.Model
         /// <param name="message">
         /// Describes the error encountered.
         /// </param>
-        internal ClusterSubnetGroupQuotaExceededException(string message) 
+        public ClusterSubnetGroupQuotaExceededException(string message) 
             : base(message) {}
           
-        internal ClusterSubnetGroupQuotaExceededException(string message, Exception innerException) 
+        public ClusterSubnetGroupQuotaExceededException(string message, Exception innerException) 
             : base(message, innerException) {}
             
-        internal ClusterSubnetGroupQuotaExceededException(Exception innerException) 
+        public ClusterSubnetGroupQuotaExceededException(Exception innerException) 
             : base(innerException) {}
             
-        internal ClusterSubnetGroupQuotaExceededException(string message, Exception innerException, ErrorType errorType, string errorCode, string RequestId, HttpStatusCode statusCode) 
+        public ClusterSubnetGroupQuotaExceededException(string message, Exception innerException, ErrorType errorType, string errorCode, string RequestId, HttpStatusCode statusCode) 
             : base(message, innerException, errorType, errorCode, RequestId, statusCode) {}
 
-        internal ClusterSubnetGroupQuotaExceededException(string message, ErrorType errorType, string errorCode, string RequestId, HttpStatusCode statusCode) 
+        public ClusterSubnetGroupQuotaExceededException(string message, ErrorType errorType, string errorCode, string RequestId, HttpStatusCode statusCode) 
             : base(message, errorType, errorCode, RequestId, statusCode) {}
-
-        
     }
 }
