@@ -13,18 +13,22 @@
  * permissions and limitations under the License.
  */
 
+/*
+ * Do not modify this file. This file is generated from the cognito-identity-2014-06-30.normal.json service model.
+ */
+
 
 using System;
-using System.Runtime.ExceptionServices;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Collections.Generic;
 
 using Amazon.CognitoIdentity.Model;
 
 namespace Amazon.CognitoIdentity
 {
     /// <summary>
-    /// Implementation for accessing CognitoIdentity
+    /// Interface for accessing CognitoIdentity
     ///
     /// Amazon Cognito 
     /// <para>
@@ -47,6 +51,7 @@ namespace Amazon.CognitoIdentity
                 
         #region  CreateIdentityPool
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the CreateIdentityPool operation.
         /// <seealso cref="Amazon.CognitoIdentity.IAmazonCognitoIdentity"/>
@@ -62,6 +67,7 @@ namespace Amazon.CognitoIdentity
         #endregion
                 
         #region  DeleteIdentityPool
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the DeleteIdentityPool operation.
@@ -79,6 +85,7 @@ namespace Amazon.CognitoIdentity
                 
         #region  DescribeIdentityPool
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the DescribeIdentityPool operation.
         /// <seealso cref="Amazon.CognitoIdentity.IAmazonCognitoIdentity"/>
@@ -94,6 +101,7 @@ namespace Amazon.CognitoIdentity
         #endregion
                 
         #region  GetId
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the GetId operation.
@@ -111,6 +119,7 @@ namespace Amazon.CognitoIdentity
                 
         #region  GetOpenIdToken
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the GetOpenIdToken operation.
         /// <seealso cref="Amazon.CognitoIdentity.IAmazonCognitoIdentity"/>
@@ -126,6 +135,7 @@ namespace Amazon.CognitoIdentity
         #endregion
                 
         #region  ListIdentities
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the ListIdentities operation.
@@ -143,6 +153,7 @@ namespace Amazon.CognitoIdentity
                 
         #region  ListIdentityPools
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the ListIdentityPools operation.
         /// <seealso cref="Amazon.CognitoIdentity.IAmazonCognitoIdentity"/>
@@ -159,6 +170,7 @@ namespace Amazon.CognitoIdentity
                 
         #region  UnlinkIdentity
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the UnlinkIdentity operation.
         /// <seealso cref="Amazon.CognitoIdentity.IAmazonCognitoIdentity"/>
@@ -174,6 +186,7 @@ namespace Amazon.CognitoIdentity
         #endregion
                 
         #region  UpdateIdentityPool
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the UpdateIdentityPool operation.

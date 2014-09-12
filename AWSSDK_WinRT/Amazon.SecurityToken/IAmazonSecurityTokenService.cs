@@ -13,18 +13,22 @@
  * permissions and limitations under the License.
  */
 
+/*
+ * Do not modify this file. This file is generated from the sts-2011-06-15.normal.json service model.
+ */
+
 
 using System;
-using System.Runtime.ExceptionServices;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Collections.Generic;
 
 using Amazon.SecurityToken.Model;
 
 namespace Amazon.SecurityToken
 {
     /// <summary>
-    /// Implementation for accessing SecurityTokenService
+    /// Interface for accessing SecurityTokenService
     ///
     /// AWS Security Token Service    
     /// <para>
@@ -86,6 +90,7 @@ namespace Amazon.SecurityToken
                 
         #region  AssumeRole
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the AssumeRole operation.
         /// <seealso cref="Amazon.SecurityToken.IAmazonSecurityTokenService"/>
@@ -101,6 +106,7 @@ namespace Amazon.SecurityToken
         #endregion
                 
         #region  AssumeRoleWithSAML
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the AssumeRoleWithSAML operation.
@@ -118,6 +124,7 @@ namespace Amazon.SecurityToken
                 
         #region  AssumeRoleWithWebIdentity
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the AssumeRoleWithWebIdentity operation.
         /// <seealso cref="Amazon.SecurityToken.IAmazonSecurityTokenService"/>
@@ -133,6 +140,7 @@ namespace Amazon.SecurityToken
         #endregion
                 
         #region  DecodeAuthorizationMessage
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the DecodeAuthorizationMessage operation.
@@ -150,6 +158,7 @@ namespace Amazon.SecurityToken
                 
         #region  GetFederationToken
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the GetFederationToken operation.
         /// <seealso cref="Amazon.SecurityToken.IAmazonSecurityTokenService"/>
@@ -165,6 +174,7 @@ namespace Amazon.SecurityToken
         #endregion
                 
         #region  GetSessionToken
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the GetSessionToken operation.

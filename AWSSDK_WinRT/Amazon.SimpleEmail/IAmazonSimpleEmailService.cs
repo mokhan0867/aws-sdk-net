@@ -13,18 +13,22 @@
  * permissions and limitations under the License.
  */
 
+/*
+ * Do not modify this file. This file is generated from the email-2010-12-01.normal.json service model.
+ */
+
 
 using System;
-using System.Runtime.ExceptionServices;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Collections.Generic;
 
 using Amazon.SimpleEmail.Model;
 
 namespace Amazon.SimpleEmail
 {
     /// <summary>
-    /// Implementation for accessing SimpleEmailService
+    /// Interface for accessing SimpleEmailService
     ///
     /// Amazon Simple Email Service        
     /// <para>
@@ -40,6 +44,7 @@ namespace Amazon.SimpleEmail
     {
                 
         #region  DeleteIdentity
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the DeleteIdentity operation.
@@ -57,6 +62,7 @@ namespace Amazon.SimpleEmail
                 
         #region  DeleteVerifiedEmailAddress
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the DeleteVerifiedEmailAddress operation.
         /// <seealso cref="Amazon.SimpleEmail.IAmazonSimpleEmailService"/>
@@ -72,6 +78,7 @@ namespace Amazon.SimpleEmail
         #endregion
                 
         #region  GetIdentityDkimAttributes
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the GetIdentityDkimAttributes operation.
@@ -89,6 +96,7 @@ namespace Amazon.SimpleEmail
                 
         #region  GetIdentityNotificationAttributes
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the GetIdentityNotificationAttributes operation.
         /// <seealso cref="Amazon.SimpleEmail.IAmazonSimpleEmailService"/>
@@ -104,6 +112,7 @@ namespace Amazon.SimpleEmail
         #endregion
                 
         #region  GetIdentityVerificationAttributes
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the GetIdentityVerificationAttributes operation.
@@ -121,6 +130,7 @@ namespace Amazon.SimpleEmail
                 
         #region  GetSendQuota
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the GetSendQuota operation.
         /// <seealso cref="Amazon.SimpleEmail.IAmazonSimpleEmailService"/>
@@ -136,6 +146,7 @@ namespace Amazon.SimpleEmail
         #endregion
                 
         #region  GetSendStatistics
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the GetSendStatistics operation.
@@ -153,6 +164,7 @@ namespace Amazon.SimpleEmail
                 
         #region  ListIdentities
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the ListIdentities operation.
         /// <seealso cref="Amazon.SimpleEmail.IAmazonSimpleEmailService"/>
@@ -168,6 +180,7 @@ namespace Amazon.SimpleEmail
         #endregion
                 
         #region  ListVerifiedEmailAddresses
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the ListVerifiedEmailAddresses operation.
@@ -185,6 +198,7 @@ namespace Amazon.SimpleEmail
                 
         #region  SendEmail
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the SendEmail operation.
         /// <seealso cref="Amazon.SimpleEmail.IAmazonSimpleEmailService"/>
@@ -200,6 +214,7 @@ namespace Amazon.SimpleEmail
         #endregion
                 
         #region  SendRawEmail
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the SendRawEmail operation.
@@ -217,6 +232,7 @@ namespace Amazon.SimpleEmail
                 
         #region  SetIdentityDkimEnabled
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the SetIdentityDkimEnabled operation.
         /// <seealso cref="Amazon.SimpleEmail.IAmazonSimpleEmailService"/>
@@ -232,6 +248,7 @@ namespace Amazon.SimpleEmail
         #endregion
                 
         #region  SetIdentityFeedbackForwardingEnabled
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the SetIdentityFeedbackForwardingEnabled operation.
@@ -249,6 +266,7 @@ namespace Amazon.SimpleEmail
                 
         #region  SetIdentityNotificationTopic
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the SetIdentityNotificationTopic operation.
         /// <seealso cref="Amazon.SimpleEmail.IAmazonSimpleEmailService"/>
@@ -264,6 +282,7 @@ namespace Amazon.SimpleEmail
         #endregion
                 
         #region  VerifyDomainDkim
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the VerifyDomainDkim operation.
@@ -281,6 +300,7 @@ namespace Amazon.SimpleEmail
                 
         #region  VerifyDomainIdentity
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the VerifyDomainIdentity operation.
         /// <seealso cref="Amazon.SimpleEmail.IAmazonSimpleEmailService"/>
@@ -297,6 +317,7 @@ namespace Amazon.SimpleEmail
                 
         #region  VerifyEmailAddress
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the VerifyEmailAddress operation.
         /// <seealso cref="Amazon.SimpleEmail.IAmazonSimpleEmailService"/>
@@ -312,6 +333,7 @@ namespace Amazon.SimpleEmail
         #endregion
                 
         #region  VerifyEmailIdentity
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the VerifyEmailIdentity operation.

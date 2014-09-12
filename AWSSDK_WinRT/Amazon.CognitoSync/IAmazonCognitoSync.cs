@@ -13,18 +13,22 @@
  * permissions and limitations under the License.
  */
 
+/*
+ * Do not modify this file. This file is generated from the cognito-sync-2014-06-30.normal.json service model.
+ */
+
 
 using System;
-using System.Runtime.ExceptionServices;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Collections.Generic;
 
 using Amazon.CognitoSync.Model;
 
 namespace Amazon.CognitoSync
 {
     /// <summary>
-    /// Implementation for accessing CognitoSync
+    /// Interface for accessing CognitoSync
     ///
     /// Amazon Cognito Sync 
     /// <para>
@@ -43,6 +47,7 @@ namespace Amazon.CognitoSync
                 
         #region  DeleteDataset
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the DeleteDataset operation.
         /// <seealso cref="Amazon.CognitoSync.IAmazonCognitoSync"/>
@@ -58,6 +63,7 @@ namespace Amazon.CognitoSync
         #endregion
                 
         #region  DescribeDataset
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the DescribeDataset operation.
@@ -75,6 +81,7 @@ namespace Amazon.CognitoSync
                 
         #region  DescribeIdentityPoolUsage
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the DescribeIdentityPoolUsage operation.
         /// <seealso cref="Amazon.CognitoSync.IAmazonCognitoSync"/>
@@ -90,6 +97,7 @@ namespace Amazon.CognitoSync
         #endregion
                 
         #region  DescribeIdentityUsage
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the DescribeIdentityUsage operation.
@@ -107,6 +115,7 @@ namespace Amazon.CognitoSync
                 
         #region  ListDatasets
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the ListDatasets operation.
         /// <seealso cref="Amazon.CognitoSync.IAmazonCognitoSync"/>
@@ -122,6 +131,7 @@ namespace Amazon.CognitoSync
         #endregion
                 
         #region  ListIdentityPoolUsage
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the ListIdentityPoolUsage operation.
@@ -139,6 +149,7 @@ namespace Amazon.CognitoSync
                 
         #region  ListRecords
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the ListRecords operation.
         /// <seealso cref="Amazon.CognitoSync.IAmazonCognitoSync"/>
@@ -154,6 +165,7 @@ namespace Amazon.CognitoSync
         #endregion
                 
         #region  UpdateRecords
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the UpdateRecords operation.

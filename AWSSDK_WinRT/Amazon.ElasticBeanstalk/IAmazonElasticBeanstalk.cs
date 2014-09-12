@@ -13,43 +13,46 @@
  * permissions and limitations under the License.
  */
 
+/*
+ * Do not modify this file. This file is generated from the elasticbeanstalk-2010-12-01.normal.json service model.
+ */
+
 
 using System;
-using System.Runtime.ExceptionServices;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Collections.Generic;
 
 using Amazon.ElasticBeanstalk.Model;
 
 namespace Amazon.ElasticBeanstalk
 {
     /// <summary>
-    /// Implementation for accessing ElasticBeanstalk
+    /// Interface for accessing ElasticBeanstalk
     ///
-    /// AWS Elastic Beanstalk      
+    /// AWS Elastic Beanstalk 
     /// <para>
-    ///          This is the AWS Elastic Beanstalk API Reference. This guide provides detailed
-    /// information          about AWS Elastic Beanstalk actions, data types, parameters,
-    /// and errors.      
+    ///  This is the AWS Elastic Beanstalk API Reference. This guide provides detailed information
+    /// about AWS Elastic Beanstalk actions, data types, parameters, and errors. 
     /// </para>
-    ///       
+    ///  
     /// <para>
-    /// AWS Elastic Beanstalk         is a tool that makes it easy for you to create,    
-    ///     deploy, and manage scalable, fault-tolerant applications running on         Amazon
-    /// Web Services cloud resources.      
+    /// AWS Elastic Beanstalk is a tool that makes it easy for you to create, deploy, and
+    /// manage scalable, fault-tolerant applications running on Amazon Web Services cloud
+    /// resources. 
     /// </para>
-    ///       
+    ///  
     /// <para>
-    ///          For more information about this product, go to the <a href="http://aws.amazon.com/elasticbeanstalk/">AWS
-    /// Elastic Beanstalk</a> details page.           The location of the latest AWS Elastic
-    /// Beanstalk WSDL is          <a href="http://elasticbeanstalk.s3.amazonaws.com/doc/2010-12-01/AWSElasticBeanstalk.wsdl">http://elasticbeanstalk.s3.amazonaws.com/doc/2010-12-01/AWSElasticBeanstalk.wsdl</a>.
-    ///      
+    ///  For more information about this product, go to the <a href="http://aws.amazon.com/elasticbeanstalk/">AWS
+    /// Elastic Beanstalk</a> details page. The location of the latest AWS Elastic Beanstalk
+    /// WSDL is <a href="http://elasticbeanstalk.s3.amazonaws.com/doc/2010-12-01/AWSElasticBeanstalk.wsdl">http://elasticbeanstalk.s3.amazonaws.com/doc/2010-12-01/AWSElasticBeanstalk.wsdl</a>.
+    /// 
     /// </para>
-    ///        
+    ///  
     /// <para>
     /// <b>Endpoints</b>
     /// </para>
-    ///        
+    ///  
     /// <para>
     /// For a list of region-specific endpoints that AWS Elastic Beanstalk supports, go to
     /// <a href="http://docs.aws.amazon.com/general/latest/gr/rande.html#elasticbeanstalk_region">Regions
@@ -60,6 +63,7 @@ namespace Amazon.ElasticBeanstalk
     {
                 
         #region  CheckDNSAvailability
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the CheckDNSAvailability operation.
@@ -77,6 +81,7 @@ namespace Amazon.ElasticBeanstalk
                 
         #region  CreateApplication
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the CreateApplication operation.
         /// <seealso cref="Amazon.ElasticBeanstalk.IAmazonElasticBeanstalk"/>
@@ -92,6 +97,7 @@ namespace Amazon.ElasticBeanstalk
         #endregion
                 
         #region  CreateApplicationVersion
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the CreateApplicationVersion operation.
@@ -109,6 +115,7 @@ namespace Amazon.ElasticBeanstalk
                 
         #region  CreateConfigurationTemplate
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the CreateConfigurationTemplate operation.
         /// <seealso cref="Amazon.ElasticBeanstalk.IAmazonElasticBeanstalk"/>
@@ -124,6 +131,7 @@ namespace Amazon.ElasticBeanstalk
         #endregion
                 
         #region  CreateEnvironment
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the CreateEnvironment operation.
@@ -141,6 +149,7 @@ namespace Amazon.ElasticBeanstalk
                 
         #region  CreateStorageLocation
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the CreateStorageLocation operation.
         /// <seealso cref="Amazon.ElasticBeanstalk.IAmazonElasticBeanstalk"/>
@@ -156,6 +165,7 @@ namespace Amazon.ElasticBeanstalk
         #endregion
                 
         #region  DeleteApplication
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the DeleteApplication operation.
@@ -173,6 +183,7 @@ namespace Amazon.ElasticBeanstalk
                 
         #region  DeleteApplicationVersion
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the DeleteApplicationVersion operation.
         /// <seealso cref="Amazon.ElasticBeanstalk.IAmazonElasticBeanstalk"/>
@@ -188,6 +199,7 @@ namespace Amazon.ElasticBeanstalk
         #endregion
                 
         #region  DeleteConfigurationTemplate
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the DeleteConfigurationTemplate operation.
@@ -205,6 +217,7 @@ namespace Amazon.ElasticBeanstalk
                 
         #region  DeleteEnvironmentConfiguration
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the DeleteEnvironmentConfiguration operation.
         /// <seealso cref="Amazon.ElasticBeanstalk.IAmazonElasticBeanstalk"/>
@@ -220,6 +233,7 @@ namespace Amazon.ElasticBeanstalk
         #endregion
                 
         #region  DescribeApplications
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the DescribeApplications operation.
@@ -237,6 +251,7 @@ namespace Amazon.ElasticBeanstalk
                 
         #region  DescribeApplicationVersions
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the DescribeApplicationVersions operation.
         /// <seealso cref="Amazon.ElasticBeanstalk.IAmazonElasticBeanstalk"/>
@@ -252,6 +267,7 @@ namespace Amazon.ElasticBeanstalk
         #endregion
                 
         #region  DescribeConfigurationOptions
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the DescribeConfigurationOptions operation.
@@ -269,6 +285,7 @@ namespace Amazon.ElasticBeanstalk
                 
         #region  DescribeConfigurationSettings
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the DescribeConfigurationSettings operation.
         /// <seealso cref="Amazon.ElasticBeanstalk.IAmazonElasticBeanstalk"/>
@@ -284,6 +301,7 @@ namespace Amazon.ElasticBeanstalk
         #endregion
                 
         #region  DescribeEnvironmentResources
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the DescribeEnvironmentResources operation.
@@ -301,6 +319,7 @@ namespace Amazon.ElasticBeanstalk
                 
         #region  DescribeEnvironments
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the DescribeEnvironments operation.
         /// <seealso cref="Amazon.ElasticBeanstalk.IAmazonElasticBeanstalk"/>
@@ -316,6 +335,7 @@ namespace Amazon.ElasticBeanstalk
         #endregion
                 
         #region  DescribeEvents
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the DescribeEvents operation.
@@ -333,6 +353,7 @@ namespace Amazon.ElasticBeanstalk
                 
         #region  ListAvailableSolutionStacks
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the ListAvailableSolutionStacks operation.
         /// <seealso cref="Amazon.ElasticBeanstalk.IAmazonElasticBeanstalk"/>
@@ -348,6 +369,7 @@ namespace Amazon.ElasticBeanstalk
         #endregion
                 
         #region  RebuildEnvironment
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the RebuildEnvironment operation.
@@ -365,6 +387,7 @@ namespace Amazon.ElasticBeanstalk
                 
         #region  RequestEnvironmentInfo
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the RequestEnvironmentInfo operation.
         /// <seealso cref="Amazon.ElasticBeanstalk.IAmazonElasticBeanstalk"/>
@@ -380,6 +403,7 @@ namespace Amazon.ElasticBeanstalk
         #endregion
                 
         #region  RestartAppServer
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the RestartAppServer operation.
@@ -397,6 +421,7 @@ namespace Amazon.ElasticBeanstalk
                 
         #region  RetrieveEnvironmentInfo
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the RetrieveEnvironmentInfo operation.
         /// <seealso cref="Amazon.ElasticBeanstalk.IAmazonElasticBeanstalk"/>
@@ -412,6 +437,7 @@ namespace Amazon.ElasticBeanstalk
         #endregion
                 
         #region  SwapEnvironmentCNAMEs
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the SwapEnvironmentCNAMEs operation.
@@ -429,6 +455,7 @@ namespace Amazon.ElasticBeanstalk
                 
         #region  TerminateEnvironment
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the TerminateEnvironment operation.
         /// <seealso cref="Amazon.ElasticBeanstalk.IAmazonElasticBeanstalk"/>
@@ -444,6 +471,7 @@ namespace Amazon.ElasticBeanstalk
         #endregion
                 
         #region  UpdateApplication
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the UpdateApplication operation.
@@ -461,6 +489,7 @@ namespace Amazon.ElasticBeanstalk
                 
         #region  UpdateApplicationVersion
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the UpdateApplicationVersion operation.
         /// <seealso cref="Amazon.ElasticBeanstalk.IAmazonElasticBeanstalk"/>
@@ -476,6 +505,7 @@ namespace Amazon.ElasticBeanstalk
         #endregion
                 
         #region  UpdateConfigurationTemplate
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the UpdateConfigurationTemplate operation.
@@ -493,6 +523,7 @@ namespace Amazon.ElasticBeanstalk
                 
         #region  UpdateEnvironment
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the UpdateEnvironment operation.
         /// <seealso cref="Amazon.ElasticBeanstalk.IAmazonElasticBeanstalk"/>
@@ -508,6 +539,7 @@ namespace Amazon.ElasticBeanstalk
         #endregion
                 
         #region  ValidateConfigurationSettings
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the ValidateConfigurationSettings operation.

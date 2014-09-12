@@ -13,18 +13,22 @@
  * permissions and limitations under the License.
  */
 
+/*
+ * Do not modify this file. This file is generated from the elastictranscoder-2012-09-25.normal.json service model.
+ */
+
 
 using System;
-using System.Runtime.ExceptionServices;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Collections.Generic;
 
 using Amazon.ElasticTranscoder.Model;
 
 namespace Amazon.ElasticTranscoder
 {
     /// <summary>
-    /// Implementation for accessing ElasticTranscoder
+    /// Interface for accessing ElasticTranscoder
     ///
     /// AWS Elastic Transcoder Service        
     /// <para>
@@ -35,6 +39,7 @@ namespace Amazon.ElasticTranscoder
     {
                 
         #region  CancelJob
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the CancelJob operation.
@@ -52,6 +57,7 @@ namespace Amazon.ElasticTranscoder
                 
         #region  CreateJob
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the CreateJob operation.
         /// <seealso cref="Amazon.ElasticTranscoder.IAmazonElasticTranscoder"/>
@@ -67,6 +73,7 @@ namespace Amazon.ElasticTranscoder
         #endregion
                 
         #region  CreatePipeline
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the CreatePipeline operation.
@@ -84,6 +91,7 @@ namespace Amazon.ElasticTranscoder
                 
         #region  CreatePreset
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the CreatePreset operation.
         /// <seealso cref="Amazon.ElasticTranscoder.IAmazonElasticTranscoder"/>
@@ -99,6 +107,7 @@ namespace Amazon.ElasticTranscoder
         #endregion
                 
         #region  DeletePipeline
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the DeletePipeline operation.
@@ -116,6 +125,7 @@ namespace Amazon.ElasticTranscoder
                 
         #region  DeletePreset
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the DeletePreset operation.
         /// <seealso cref="Amazon.ElasticTranscoder.IAmazonElasticTranscoder"/>
@@ -131,6 +141,7 @@ namespace Amazon.ElasticTranscoder
         #endregion
                 
         #region  ListJobsByPipeline
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the ListJobsByPipeline operation.
@@ -148,6 +159,7 @@ namespace Amazon.ElasticTranscoder
                 
         #region  ListJobsByStatus
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the ListJobsByStatus operation.
         /// <seealso cref="Amazon.ElasticTranscoder.IAmazonElasticTranscoder"/>
@@ -163,6 +175,7 @@ namespace Amazon.ElasticTranscoder
         #endregion
                 
         #region  ListPipelines
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the ListPipelines operation.
@@ -180,6 +193,7 @@ namespace Amazon.ElasticTranscoder
                 
         #region  ListPresets
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the ListPresets operation.
         /// <seealso cref="Amazon.ElasticTranscoder.IAmazonElasticTranscoder"/>
@@ -195,6 +209,7 @@ namespace Amazon.ElasticTranscoder
         #endregion
                 
         #region  ReadJob
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the ReadJob operation.
@@ -212,6 +227,7 @@ namespace Amazon.ElasticTranscoder
                 
         #region  ReadPipeline
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the ReadPipeline operation.
         /// <seealso cref="Amazon.ElasticTranscoder.IAmazonElasticTranscoder"/>
@@ -227,6 +243,7 @@ namespace Amazon.ElasticTranscoder
         #endregion
                 
         #region  ReadPreset
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the ReadPreset operation.
@@ -244,6 +261,7 @@ namespace Amazon.ElasticTranscoder
                 
         #region  TestRole
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the TestRole operation.
         /// <seealso cref="Amazon.ElasticTranscoder.IAmazonElasticTranscoder"/>
@@ -259,6 +277,7 @@ namespace Amazon.ElasticTranscoder
         #endregion
                 
         #region  UpdatePipeline
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the UpdatePipeline operation.
@@ -276,6 +295,7 @@ namespace Amazon.ElasticTranscoder
                 
         #region  UpdatePipelineNotifications
 
+
         /// <summary>
         /// Initiates the asynchronous execution of the UpdatePipelineNotifications operation.
         /// <seealso cref="Amazon.ElasticTranscoder.IAmazonElasticTranscoder"/>
@@ -291,6 +311,7 @@ namespace Amazon.ElasticTranscoder
         #endregion
                 
         #region  UpdatePipelineStatus
+
 
         /// <summary>
         /// Initiates the asynchronous execution of the UpdatePipelineStatus operation.
