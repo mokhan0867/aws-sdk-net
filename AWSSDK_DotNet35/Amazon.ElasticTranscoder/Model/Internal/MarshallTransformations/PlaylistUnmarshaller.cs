@@ -60,6 +60,12 @@ namespace Amazon.ElasticTranscoder.Model.Internal.MarshallTransformations
                     unmarshalledObject.Format = unmarshaller.Unmarshall(context);
                     continue;
                 }
+                if (context.TestExpression("HlsContentProtection", targetDepth))
+                {
+                    var unmarshaller = HlsContentProtectionUnmarshaller.Instance;
+                    unmarshalledObject.HlsContentProtection = unmarshaller.Unmarshall(context);
+                    continue;
+                }
                 if (context.TestExpression("Name", targetDepth))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
