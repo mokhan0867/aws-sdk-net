@@ -1,5 +1,5 @@
 /*
- * Copyright 2010-2013 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * Copyright 2010-2014 Amazon.com, Inc. or its affiliates. All Rights Reserved.
  * 
  * Licensed under the Apache License, Version 2.0 (the "License").
  * You may not use this file except in compliance with the License.
@@ -12,53 +12,58 @@
  * express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
  */
+
+/*
+ * Do not modify this file. This file is generated from the importexport-2010-06-01.normal.json service model.
+ */
 using System;
 using System.Collections.Generic;
 using System.Xml.Serialization;
 using System.Text;
 using System.IO;
 
+using Amazon.Runtime;
+using Amazon.Runtime.Internal;
+
 namespace Amazon.ImportExport.Model
 {
     /// <summary>
-    /// <para> A discrete item that contains the description and URL of an artifact (such as a PDF). </para>
+    /// A discrete item that contains the description and URL of an artifact (such as a PDF).
     /// </summary>
-    public class Artifact
+    public partial class Artifact
     {
-        
-        private string description;
-        private string uRL;
+        private string _description;
+        private string _url;
 
         /// <summary>
-        /// The associated description for this object.
-        ///  
+        /// Gets and sets the property Description.
         /// </summary>
         public string Description
         {
-            get { return this.description; }
-            set { this.description = value; }
+            get { return this._description; }
+            set { this._description = value; }
         }
 
         // Check to see if Description property is set
         internal bool IsSetDescription()
         {
-            return this.description != null;
+            return this._description != null;
         }
 
         /// <summary>
-        /// The URL for a given Artifact.
-        ///  
+        /// Gets and sets the property URL.
         /// </summary>
         public string URL
         {
-            get { return this.uRL; }
-            set { this.uRL = value; }
+            get { return this._url; }
+            set { this._url = value; }
         }
 
         // Check to see if URL property is set
         internal bool IsSetURL()
         {
-            return this.uRL != null;
+            return this._url != null;
         }
+
     }
 }
