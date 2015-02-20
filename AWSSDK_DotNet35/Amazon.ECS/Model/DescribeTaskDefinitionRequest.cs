@@ -29,7 +29,9 @@ namespace Amazon.ECS.Model
 {
     /// <summary>
     /// Container for the parameters to the DescribeTaskDefinition operation.
-    /// Describes a task definition.
+    /// Describes a task definition. You can specify a <code>family</code> and <code>revision</code>
+    /// to find information on a specific task definition, or you can simply specify the family
+    /// to find the latest revision in that family.
     /// </summary>
     public partial class DescribeTaskDefinitionRequest : AmazonECSRequest
     {
@@ -38,8 +40,9 @@ namespace Amazon.ECS.Model
         /// <summary>
         /// Gets and sets the property TaskDefinition. 
         /// <para>
-        /// The <code>family</code> and <code>revision</code> (<code>family:revision</code>) or
-        /// full Amazon Resource Name (ARN) of the task definition that you want to describe.
+        /// The <code>family</code> for the latest revision, <code>family</code> and <code>revision</code>
+        /// (<code>family:revision</code>) for a specific revision in the family, or full Amazon
+        /// Resource Name (ARN) of the task definition that you want to describe.
         /// </para>
         /// </summary>
         public string TaskDefinition

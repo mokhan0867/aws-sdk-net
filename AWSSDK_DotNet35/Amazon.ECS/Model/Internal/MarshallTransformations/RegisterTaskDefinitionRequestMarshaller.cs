@@ -79,6 +79,22 @@ namespace Amazon.ECS.Model.Internal.MarshallTransformations
                     context.Writer.Write(publicRequest.Family);
                 }
 
+                if(publicRequest.IsSetVolumes())
+                {
+                    context.Writer.WritePropertyName("volumes");
+                    context.Writer.WriteArrayStart();
+                    foreach(var publicRequestVolumesListValue in publicRequest.Volumes)
+                    {
+                        context.Writer.WriteObjectStart();
+
+                        var marshaller = VolumeMarshaller.Instance;
+                        marshaller.Marshall(publicRequestVolumesListValue, context);
+
+                        context.Writer.WriteObjectEnd();
+                    }
+                    context.Writer.WriteArrayEnd();
+                }
+
         
                 writer.WriteObjectEnd();
                 string snippet = stringWriter.ToString();

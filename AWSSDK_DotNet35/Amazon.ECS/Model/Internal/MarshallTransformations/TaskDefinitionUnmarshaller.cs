@@ -78,6 +78,12 @@ namespace Amazon.ECS.Model.Internal.MarshallTransformations
                     unmarshalledObject.TaskDefinitionArn = unmarshaller.Unmarshall(context);
                     continue;
                 }
+                if (context.TestExpression("volumes", targetDepth))
+                {
+                    var unmarshaller = new ListUnmarshaller<Volume, VolumeUnmarshaller>(VolumeUnmarshaller.Instance);
+                    unmarshalledObject.Volumes = unmarshaller.Unmarshall(context);
+                    continue;
+                }
             }
           
             return unmarshalledObject;

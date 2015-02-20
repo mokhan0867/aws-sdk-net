@@ -41,9 +41,9 @@ namespace Amazon.ECS.Model
         /// <summary>
         /// Gets and sets the property FamilyPrefix. 
         /// <para>
-        /// The name of the family that you want to filter the <code>ListTaskDefinitions</code>
+        /// The full family name that you want to filter the <code>ListTaskDefinitions</code>
         /// results with. Specifying a <code>familyPrefix</code> will limit the listed task definitions
-        /// to definitions that belong to that family.
+        /// to task definition revisions that belong to that family.
         /// </para>
         /// </summary>
         public string FamilyPrefix
