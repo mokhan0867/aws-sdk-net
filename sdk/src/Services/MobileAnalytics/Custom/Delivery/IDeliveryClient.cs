@@ -21,17 +21,8 @@ namespace Amazon.MobileAnalytics.MobileAnalyticsManager.Internal
     /// <summary>
     /// The interface for delivery client.
     /// </summary>
-    public interface IDeliveryClient
+    public partial interface IDeliveryClient
     {
-        /// <summary>
-        /// Attempts the delivery of events from local store to service.
-        /// </summary>
-#if PCL || BCL45
-        System.Threading.Tasks.Task AttemptDeliveryAsync();
-#elif BCL35
-        void AttemptDelivery();  
-#endif
-        
         /// <summary>
         /// Enqueues the events for delivery. The event is stored in an <see cref="Amazon.MobileAnalytics.MobileAnalyticsManager.Internal.IEventStore"/>.
         /// </summary>
