@@ -14,17 +14,12 @@
  */
 
 using Amazon.Runtime.Internal.Transform;
-using Amazon.Runtime.Internal.Util;
 using Amazon.Util;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Net;
-using System.Reflection;
 using System.Threading;
-using UnityEngine;
+using UnityEngine.Experimental.Networking;
 
 namespace Amazon.Runtime.Internal
 {
@@ -33,6 +28,8 @@ namespace Amazon.Runtime.Internal
     /// </summary>
     public sealed class UnityWebRequestFactory : IHttpRequestFactory<string>
     {
+        private UnityRequest _unityRequest;
+
         /// <summary>
         /// Creates an HTTP request for the given URI.
         /// </summary>
@@ -40,19 +37,20 @@ namespace Amazon.Runtime.Internal
         /// <returns>An HTTP request.</returns>
         public IHttpRequest<string> CreateHttpRequest(Uri requestUri)
         {
-            return new UnityWebRequest(requestUri);
+            //_unityRequest =
+            return  new UnityRequest(requestUri); ;
         }
 
         public void Dispose()
         {
-            // This class does not have any disposable resources.
+            //_unityRequest.Dispose();
         }
     }
 
     /// <summary>
     /// An IHttpRequest implementation for Unity's WWW API.
     /// </summary>
-    public sealed class UnityWebRequest : IHttpRequest<string>
+    public sealed class UnityRequest : IHttpRequest<string>
     {
         /// <summary>
         /// The request URI.
@@ -62,7 +60,7 @@ namespace Amazon.Runtime.Internal
         /// <summary>
         /// The WWW instance for this web request.
         /// </summary>
-        public WWW WwwRequest { get; internal set; }
+        public IDisposable WwwRequest { get; set; }
 
         /// <summary>
         /// The content to be sent in the request body.
@@ -101,13 +99,13 @@ namespace Amazon.Runtime.Internal
         /// <summary>
         /// The response for this web request.
         /// </summary>
-        public UnityWebResponseData Response { get; internal set; }
+        public IWebResponseData Response { get; set; }
 
         /// <summary>
         /// Any exceptions resulting from this web request
         /// are set on this property.
         /// </summary>
-        public Exception Exception { get; internal set; }
+        public Exception Exception { get; set; }
 
         /// <summary>
         /// The HTTP method or verb.
@@ -118,8 +116,8 @@ namespace Amazon.Runtime.Internal
         /// The contructor for UnityWebRequest.
         /// </summary>
         /// <param name="requestUri">Uri for the request.</param>
-        public UnityWebRequest(Uri requestUri)
-        {         
+        public UnityRequest(Uri requestUri)
+        {
             this.RequestUri = requestUri;
             this.Headers = new Dictionary<string, string>();
         }
@@ -139,7 +137,7 @@ namespace Amazon.Runtime.Internal
         /// </summary>
         /// <param name="headers">A dictionary of header names and values.</param>
         public void SetRequestHeaders(IDictionary<string, string> headers)
-        {            
+        {
             foreach (var item in headers)
             {
                 this.Headers.Add(item);
@@ -283,37 +281,12 @@ namespace Amazon.Runtime.Internal
 
         public void Dispose()
         {
-            // This class does not have any disposable resources.
-        }
-    }
-
-    /// <summary>
-    /// Represents a simplified async result that stores the result from a completed operation.
-    /// It does not provide an implemention of the AsyncWaitHandle property
-    /// as the internal consumers of this class don't use this property.    
-    /// </summary>
-    internal class SimpleAsyncResult : IAsyncResult
-    {
-        public SimpleAsyncResult(object state)
-        {
-            this.AsyncState = state;
-        }
-
-        public object AsyncState { get; private set; }
-
-        public System.Threading.WaitHandle AsyncWaitHandle
-        {
-            get { throw new NotSupportedException(); }
-        }
-
-        public bool CompletedSynchronously
-        {
-            get { return true; }
-        }
-
-        public bool IsCompleted
-        {
-            get { return true; }
+            /*
+            UnityRequestQueue.Instance.ExecuteOnMainThread(() =>
+            {
+                WwwRequest.Dispose();
+            });
+            */
         }
     }
 }
