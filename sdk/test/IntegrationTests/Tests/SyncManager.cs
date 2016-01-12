@@ -373,7 +373,7 @@ namespace AWSSDK_DotNet.IntegrationTests.Tests
             using (CognitoSyncManager syncManager = new CognitoSyncManager(UnAuthCredentials))
             {
                 syncManager.WipeData(false);
-                using (Dataset d = syncManager.OpenOrCreateDataset("testDataset3"))
+                using (Dataset d = syncManager.OpenOrCreateDataset("testDataset6"))
                 {
                     d.Put("testKey3", "the initial value");
 
