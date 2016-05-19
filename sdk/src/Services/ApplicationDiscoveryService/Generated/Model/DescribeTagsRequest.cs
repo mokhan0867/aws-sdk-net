@@ -29,40 +29,33 @@ namespace Amazon.ApplicationDiscoveryService.Model
 {
     /// <summary>
     /// Container for the parameters to the DescribeTags operation.
-    /// Retrieve a list of configuration items that are tagged with a specific tag. Or retrieve
-    /// a list all tags assigned to a specific configuration item.
+    /// Retrieves a list of configuration items that are tagged with a specific tag. Or retrieves
+    /// a list of all tags assigned to a specific configuration item.
     /// </summary>
     public partial class DescribeTagsRequest : AmazonApplicationDiscoveryServiceRequest
     {
-        private List<TagFilter> _filter = new List<TagFilter>();
+        private List<TagFilter> _filters = new List<TagFilter>();
         private int? _maxResults;
         private string _nextToken;
 
         /// <summary>
-        /// Gets and sets the property Filter. 
+        /// Gets and sets the property Filters. 
         /// <para>
-        /// You can filter the list using a key, value format. For example:
-        /// </para>
-        ///  
-        /// <para>
-        ///  <code>{"key": "serverType", "value": "webServer"}</code> 
-        /// </para>
-        ///  
-        /// <para>
-        /// You can separate these items by using logical operators. Allowed filters include tagkey,
-        /// tagValue, and configid. 
+        /// You can filter the list using a <i>key</i>-<i>value</i> format. You can separate these
+        /// items by using logical operators. Allowed filters include <code>tagKey</code>, <code>tagValue</code>,
+        /// and <code>configurationId</code>. 
         /// </para>
         /// </summary>
-        public List<TagFilter> Filter
+        public List<TagFilter> Filters
         {
-            get { return this._filter; }
-            set { this._filter = value; }
+            get { return this._filters; }
+            set { this._filters = value; }
         }
 
-        // Check to see if Filter property is set
-        internal bool IsSetFilter()
+        // Check to see if Filters property is set
+        internal bool IsSetFilters()
         {
-            return this._filter != null && this._filter.Count > 0; 
+            return this._filters != null && this._filters.Count > 0; 
         }
 
         /// <summary>
