@@ -30,7 +30,7 @@ namespace Amazon.S3.Util
     /// <summary>
     /// Internal class used to pass the parameters for DeleteS3BucketWithObjects operation.
     /// </summary>
-    internal class S3DeleteBucketWithObjectsRequest
+    internal partial class S3DeleteBucketWithObjectsRequest
     {
         /// <summary>
         /// Name of the bucket to be deleted.
@@ -46,11 +46,6 @@ namespace Amazon.S3.Util
         /// Options to control the behavior of the delete operation.
         /// </summary>
         public S3DeleteBucketWithObjectsOptions DeleteOptions { get; set; }
-
-        /// <summary>
-        /// Represents the status of an asynchronous operation. 
-        /// </summary>
-        public AsyncCancelableResult AsyncCancelableResult { get; set; }
 
         /// <summary>
         /// The callback which is used to send updates about the delete operation.
