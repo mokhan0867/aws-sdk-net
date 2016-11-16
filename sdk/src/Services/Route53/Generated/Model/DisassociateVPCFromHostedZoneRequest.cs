@@ -31,18 +31,22 @@ namespace Amazon.Route53.Model
     /// Container for the parameters to the DisassociateVPCFromHostedZone operation.
     /// Disassociates a VPC from a Amazon Route 53 private hosted zone. 
     /// 
-    ///  
+    ///  <note> 
+    /// <para>
+    /// You can't disassociate the last VPC from a private hosted zone.
+    /// </para>
+    ///  </note> 
     /// <para>
     /// Send a <code>POST</code> request to the <code>/2013-04-01/hostedzone/<i>hosted zone
-    /// ID</i>/disassociatevpc</code> resource. The request body must include an XML document
-    /// with a <code>DisassociateVPCFromHostedZoneRequest</code> element. The response returns
-    /// the <code>DisassociateVPCFromHostedZoneResponse</code> element.
+    /// ID</i>/disassociatevpc</code> resource. The request body must include a document with
+    /// a <code>DisassociateVPCFromHostedZoneRequest</code> element. The response includes
+    /// a <code>DisassociateVPCFromHostedZoneResponse</code> element.
     /// </para>
     ///  <important> 
     /// <para>
-    /// You can only disassociate a VPC from a private hosted zone when two or more VPCs are
-    /// associated with that hosted zone. You cannot convert a private hosted zone into a
-    /// public hosted zone.
+    /// You can't disassociate a VPC from a private hosted zone when only one VPC is associated
+    /// with the hosted zone. You also can't convert a private hosted zone into a public hosted
+    /// zone.
     /// </para>
     ///  </important>
     /// </summary>
@@ -55,7 +59,7 @@ namespace Amazon.Route53.Model
         /// <summary>
         /// Gets and sets the property HostedZoneId. 
         /// <para>
-        /// The ID of the VPC that you want to disassociate from an Amazon Route 53 hosted zone.
+        /// The ID of the private hosted zone that you want to disassociate a VPC from.
         /// </para>
         /// </summary>
         public string HostedZoneId
@@ -73,7 +77,7 @@ namespace Amazon.Route53.Model
         /// <summary>
         /// Gets and sets the property VPC. 
         /// <para>
-        /// A complex type containing information about the Amazon VPC that you're disassociating
+        /// A complex type that contains information about the VPC that you're disassociating
         /// from the specified hosted zone.
         /// </para>
         /// </summary>
