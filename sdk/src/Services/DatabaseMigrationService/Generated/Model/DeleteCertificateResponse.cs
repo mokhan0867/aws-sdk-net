@@ -37,7 +37,7 @@ namespace Amazon.DatabaseMigrationService.Model
         /// <summary>
         /// Gets and sets the property Certificate. 
         /// <para>
-        /// The SSL certificate.
+        /// The Secure Sockets Layer (SSL) certificate.
         /// </para>
         /// </summary>
         public Certificate Certificate

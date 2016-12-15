@@ -79,6 +79,12 @@ namespace Amazon.DatabaseMigrationService.Model.Internal.MarshallTransformations
                     context.Writer.Write(publicRequest.CertificatePem);
                 }
 
+                if(publicRequest.IsSetCertificateWallet())
+                {
+                    context.Writer.WritePropertyName("CertificateWallet");
+                    context.Writer.Write(StringUtils.FromMemoryStream(publicRequest.CertificateWallet));
+                }
+
         
                 writer.WriteObjectEnd();
                 string snippet = stringWriter.ToString();

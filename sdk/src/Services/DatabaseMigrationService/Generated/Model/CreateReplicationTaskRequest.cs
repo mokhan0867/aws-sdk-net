@@ -135,7 +135,9 @@ namespace Amazon.DatabaseMigrationService.Model
         /// <summary>
         /// Gets and sets the property ReplicationTaskSettings. 
         /// <para>
-        /// Settings for the task, such as target metadata settings.
+        /// Settings for the task, such as target metadata settings. For a complete list of task
+        /// settings, see <a href="http://docs.aws.amazon.com/dms/latest/userguide/CHAP_Tasks.CustomizingTasks.TaskSettings.html">Task
+        /// Settings for AWS Database Migration Service Tasks</a>.
         /// </para>
         /// </summary>
         public string ReplicationTaskSettings
