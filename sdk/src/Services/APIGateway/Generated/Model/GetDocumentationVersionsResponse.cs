@@ -32,7 +32,8 @@ namespace Amazon.APIGateway.Model
     /// 
     ///  <div class="remarks">
     /// <para>
-    /// A snapshot represented by a <a>DocumentationVersion</a> associated with an API <code>Stage</code>.
+    /// Use the <a>DocumentationVersions</a> to manage documentation snapshots associated
+    /// with various API stages.
     /// </para>
     /// </div> <div class="seeAlso"> <a href="http://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-documenting-api.html">Documenting
     /// an API</a>, <a>DocumentationPart</a>, <a>DocumentationVersion</a> </div>
