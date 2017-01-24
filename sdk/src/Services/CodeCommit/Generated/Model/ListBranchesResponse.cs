@@ -56,7 +56,7 @@ namespace Amazon.CodeCommit.Model
         /// <summary>
         /// Gets and sets the property NextToken. 
         /// <para>
-        /// An enumeration token that returns the batch of the results. 
+        /// An enumeration token that returns the batch of the results.
         /// </para>
         /// </summary>
         public string NextToken
