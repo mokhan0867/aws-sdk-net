@@ -28,7 +28,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.ElasticLoadBalancingV2.Model
 {
     /// <summary>
-    /// Contains the output of DescribeLoadBalancerAttributes.
+    /// This is the response object from the DescribeLoadBalancerAttributes operation.
     /// </summary>
     public partial class DescribeLoadBalancerAttributesResponse : AmazonWebServiceResponse
     {
