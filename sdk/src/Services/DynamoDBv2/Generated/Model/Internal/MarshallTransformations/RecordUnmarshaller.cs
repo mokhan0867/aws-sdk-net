@@ -100,6 +100,12 @@ namespace Amazon.DynamoDBv2.Model.Internal.MarshallTransformations
                     unmarshalledObject.EventVersion = unmarshaller.Unmarshall(context);
                     continue;
                 }
+                if (context.TestExpression("userIdentity", targetDepth))
+                {
+                    var unmarshaller = IdentityUnmarshaller.Instance;
+                    unmarshalledObject.UserIdentity = unmarshaller.Unmarshall(context);
+                    continue;
+                }
             }
           
             return unmarshalledObject;
