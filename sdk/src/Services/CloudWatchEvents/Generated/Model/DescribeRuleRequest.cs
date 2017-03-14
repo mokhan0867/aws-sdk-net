@@ -29,7 +29,7 @@ namespace Amazon.CloudWatchEvents.Model
 {
     /// <summary>
     /// Container for the parameters to the DescribeRule operation.
-    /// Describes the details of the specified rule.
+    /// Describes the specified rule.
     /// </summary>
     public partial class DescribeRuleRequest : AmazonCloudWatchEventsRequest
     {
@@ -38,7 +38,7 @@ namespace Amazon.CloudWatchEvents.Model
         /// <summary>
         /// Gets and sets the property Name. 
         /// <para>
-        /// The name of the rule you want to describe details for.
+        /// The name of the rule.
         /// </para>
         /// </summary>
         public string Name
