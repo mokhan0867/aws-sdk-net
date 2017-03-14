@@ -67,6 +67,12 @@ namespace Amazon.DeviceFarm.Model.Internal.MarshallTransformations
                 JsonWriter writer = new JsonWriter(stringWriter);
                 writer.WriteObjectStart();
                 var context = new JsonMarshallerContext(request, writer);
+                if(publicRequest.IsSetDefaultJobTimeoutMinutes())
+                {
+                    context.Writer.WritePropertyName("defaultJobTimeoutMinutes");
+                    context.Writer.Write(publicRequest.DefaultJobTimeoutMinutes);
+                }
+
                 if(publicRequest.IsSetName())
                 {
                     context.Writer.WritePropertyName("name");

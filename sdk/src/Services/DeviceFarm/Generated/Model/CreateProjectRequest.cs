@@ -33,7 +33,28 @@ namespace Amazon.DeviceFarm.Model
     /// </summary>
     public partial class CreateProjectRequest : AmazonDeviceFarmRequest
     {
+        private int? _defaultJobTimeoutMinutes;
         private string _name;
+
+        /// <summary>
+        /// Gets and sets the property DefaultJobTimeoutMinutes. 
+        /// <para>
+        /// Sets the execution timeout value (in minutes) for a project. All test runs in this
+        /// project will use the specified execution timeout value unless overridden when scheduling
+        /// a run.
+        /// </para>
+        /// </summary>
+        public int DefaultJobTimeoutMinutes
+        {
+            get { return this._defaultJobTimeoutMinutes.GetValueOrDefault(); }
+            set { this._defaultJobTimeoutMinutes = value; }
+        }
+
+        // Check to see if DefaultJobTimeoutMinutes property is set
+        internal bool IsSetDefaultJobTimeoutMinutes()
+        {
+            return this._defaultJobTimeoutMinutes.HasValue; 
+        }
 
         /// <summary>
         /// Gets and sets the property Name. 

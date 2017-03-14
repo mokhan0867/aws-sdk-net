@@ -90,6 +90,17 @@ namespace Amazon.DeviceFarm.Model.Internal.MarshallTransformations
                     context.Writer.Write(publicRequest.DevicePoolArn);
                 }
 
+                if(publicRequest.IsSetExecutionConfiguration())
+                {
+                    context.Writer.WritePropertyName("executionConfiguration");
+                    context.Writer.WriteObjectStart();
+
+                    var marshaller = ExecutionConfigurationMarshaller.Instance;
+                    marshaller.Marshall(publicRequest.ExecutionConfiguration, context);
+
+                    context.Writer.WriteObjectEnd();
+                }
+
                 if(publicRequest.IsSetName())
                 {
                     context.Writer.WritePropertyName("name");

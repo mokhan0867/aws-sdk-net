@@ -73,6 +73,12 @@ namespace Amazon.DeviceFarm.Model.Internal.MarshallTransformations
                     context.Writer.Write(publicRequest.Arn);
                 }
 
+                if(publicRequest.IsSetDefaultJobTimeoutMinutes())
+                {
+                    context.Writer.WritePropertyName("defaultJobTimeoutMinutes");
+                    context.Writer.Write(publicRequest.DefaultJobTimeoutMinutes);
+                }
+
                 if(publicRequest.IsSetName())
                 {
                     context.Writer.WritePropertyName("name");

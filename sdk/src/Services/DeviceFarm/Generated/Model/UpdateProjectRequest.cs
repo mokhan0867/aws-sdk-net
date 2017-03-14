@@ -34,6 +34,7 @@ namespace Amazon.DeviceFarm.Model
     public partial class UpdateProjectRequest : AmazonDeviceFarmRequest
     {
         private string _arn;
+        private int? _defaultJobTimeoutMinutes;
         private string _name;
 
         /// <summary>
@@ -52,6 +53,24 @@ namespace Amazon.DeviceFarm.Model
         internal bool IsSetArn()
         {
             return this._arn != null;
+        }
+
+        /// <summary>
+        /// Gets and sets the property DefaultJobTimeoutMinutes. 
+        /// <para>
+        /// The number of minutes a test run in the project will execute before it times out.
+        /// </para>
+        /// </summary>
+        public int DefaultJobTimeoutMinutes
+        {
+            get { return this._defaultJobTimeoutMinutes.GetValueOrDefault(); }
+            set { this._defaultJobTimeoutMinutes = value; }
+        }
+
+        // Check to see if DefaultJobTimeoutMinutes property is set
+        internal bool IsSetDefaultJobTimeoutMinutes()
+        {
+            return this._defaultJobTimeoutMinutes.HasValue; 
         }
 
         /// <summary>
