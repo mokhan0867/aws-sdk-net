@@ -28,7 +28,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Pinpoint.Model
 {
     /// <summary>
-    /// 
+    /// Simple message object.
     /// </summary>
     public partial class MessageBody
     {
@@ -36,7 +36,7 @@ namespace Amazon.Pinpoint.Model
         private string _requestID;
 
         /// <summary>
-        /// Gets and sets the property Message.
+        /// Gets and sets the property Message. The error message returned from the API.
         /// </summary>
         public string Message
         {
@@ -51,7 +51,7 @@ namespace Amazon.Pinpoint.Model
         }
 
         /// <summary>
-        /// Gets and sets the property RequestID.
+        /// Gets and sets the property RequestID. The unique message body ID.
         /// </summary>
         public string RequestID
         {
