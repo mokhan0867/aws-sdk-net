@@ -113,6 +113,18 @@ namespace Amazon.StorageGateway.Model.Internal.MarshallTransformations
                     context.Writer.WriteObjectEnd();
                 }
 
+                if(publicRequest.IsSetReadOnly())
+                {
+                    context.Writer.WritePropertyName("ReadOnly");
+                    context.Writer.Write(publicRequest.ReadOnly);
+                }
+
+                if(publicRequest.IsSetSquash())
+                {
+                    context.Writer.WritePropertyName("Squash");
+                    context.Writer.Write(publicRequest.Squash);
+                }
+
         
                 writer.WriteObjectEnd();
                 string snippet = stringWriter.ToString();
