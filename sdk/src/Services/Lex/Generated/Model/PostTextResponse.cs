@@ -43,66 +43,66 @@ namespace Amazon.Lex.Model
         /// <summary>
         /// Gets and sets the property DialogState. 
         /// <para>
-        /// Represents the message type to be conveyed to the user. For example: 
+        ///  Identifies the current state of the user interaction. Amazon Lex returns one of the
+        /// following values as <code>dialogState</code>. The client can optionally use this information
+        /// to customize the user interface. 
         /// </para>
         ///  <ul> <li> 
         /// <para>
-        ///  <code>ElicitIntent</code> – Amazon Lex wants to elicit user intent. For example,
-        /// Amazon Lex did not understand the first utterances such as "I want to order pizza",
-        /// which indicates the OrderPizza intent. If Amazon Lex doesn't understand the intent,
-        /// it returns this <code>dialogState</code>. Another example is when your intent is configured
-        /// with a follow up prompt. For example, after OrderPizza intent is fulfilled, the intent
-        /// might have a follow up prompt such as " Do you want to order a drink or desert?" In
-        /// this case, Amazon Lex returns this <code>dialogState</code>. 
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        ///  <code>ConfirmIntent</code> – Amazon Lex is expecting a yes/no response from the user
-        /// indicating whether to go ahead and fulfill the intent (for example, OK to go ahead
-        /// and order the pizza). In addition to a yes/no reply, the user might provide a response
-        /// with additional slot information (either new slot information or changes to the existing
-        /// slot values). For example, "Yes, but change to thick crust." Amazon Lex understands
-        /// the additional information and updates the intent slots accordingly. 
+        ///  <code>ElicitIntent</code> – Amazon Lex wants to elicit user intent. 
         /// </para>
         ///  
         /// <para>
-        ///  Consider another example. Before fulfilling an order, your application might prompt
-        /// for confirmation such as "Do you want to place this pizza order?" A user might reply
-        /// with "No, I want to order a drink." Amazon Lex recognizes the new OrderDrink intent.
+        /// For example, a user might utter an intent ("I want to order a pizza"). If Amazon Lex
+        /// cannot infer the user intent from this utterance, it will return this dialogState.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <code>ConfirmIntent</code> – Amazon Lex is expecting a "yes" or "no" response. 
+        /// </para>
+        ///  
+        /// <para>
+        ///  For example, Amazon Lex wants user confirmation before fulfilling an intent. 
+        /// </para>
+        ///  
+        /// <para>
+        /// Instead of a simple "yes" or "no," a user might respond with additional information.
+        /// For example, "yes, but make it thick crust pizza" or "no, I want to order a drink".
+        /// Amazon Lex can process such additional information (in these examples, update the
+        /// crust type slot value, or change intent from OrderPizza to OrderDrink).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <code>ElicitSlot</code> – Amazon Lex is expecting a slot value for the current intent.
+        /// 
+        /// </para>
+        ///  
+        /// <para>
+        /// For example, suppose that in the response Amazon Lex sends this message: "What size
+        /// pizza would you like?". A user might reply with the slot value (e.g., "medium"). The
+        /// user might also provide additional information in the response (e.g., "medium thick
+        /// crust pizza"). Amazon Lex can process such additional information appropriately. 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <code>Fulfilled</code> – Conveys that the Lambda function configured for the intent
+        /// has successfully fulfilled the intent. 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <code>ReadyForFulfillment</code> – Conveys that the client has to fulfill the intent.
         /// 
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <code>ElicitSlot</code> – Amazon Lex is expecting a value of a slot for the current
-        /// intent. For example, suppose Amazon Lex asks, "What size pizza would you like?" A
-        /// user might reply with "Medium pepperoni pizza." Amazon Lex recognizes the size and
-        /// the topping as the two separate slot values. 
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        ///  <code>Fulfilled</code> – Conveys that the Lambda function has successfully fulfilled
-        /// the intent. If Lambda function returns a statement/message to convey the fulfillment
-        /// result, Amazon Lex passes this string to the client. If not, Amazon Lex looks for
-        /// <code>conclusionStatement</code> that you configured for the intent. 
+        ///  <code>Failed</code> – Conveys that the conversation with the user failed. 
         /// </para>
         ///  
         /// <para>
-        ///  If both the Lambda function statement and the <code>conclusionStatement</code> are
-        /// missing, Amazon Lex throws a bad request exception. 
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        ///  <code>ReadyForFulfillment</code> – conveys that the client has to do the fulfillment
-        /// work for the intent. This is the case when the current intent is configured with <code>ReturnIntent</code>
-        /// as the <code>fulfillmentActivity </code>, where Amazon Lex returns this state to client.
-        /// 
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        ///  <code>Failed</code> – Conversation with the user failed. Some of the reasons for
-        /// this <code>dialogState</code> are: after the configured number of attempts the user
-        /// didn't provide an appropriate response, or the Lambda function failed to fulfill an
-        /// intent. 
+        ///  This can happen for various reasons including that the user did not provide an appropriate
+        /// response to prompts from the service (you can configure how many times Amazon Lex
+        /// can prompt a user for specific information), or the Lambda function failed to fulfill
+        /// the intent. 
         /// </para>
         ///  </li> </ul>
         /// </summary>
@@ -121,8 +121,7 @@ namespace Amazon.Lex.Model
         /// <summary>
         /// Gets and sets the property IntentName. 
         /// <para>
-        /// Intent Amazon Lex inferred from the user input text. This is one of the intents configured
-        /// for the bot. 
+        /// The current user intent that Amazon Lex is aware of.
         /// </para>
         /// </summary>
         public string IntentName
@@ -140,13 +139,17 @@ namespace Amazon.Lex.Model
         /// <summary>
         /// Gets and sets the property Message. 
         /// <para>
-        ///  Prompt (or statement) to convey to the user. This is based on the application configuration
-        /// and context. For example, if Amazon Lex did not understand the user intent, it sends
-        /// the <code>clarificationPrompt</code> configured for the application. In another example,
-        /// if the intent requires confirmation before taking the fulfillment action, it sends
-        /// the <code>confirmationPrompt</code>. Suppose the Lambda function successfully fulfilled
-        /// the intent, and sent a message to convey to the user. In that situation, Amazon Lex
-        /// sends that message in the response. 
+        ///  A message to convey to the user. It can come from the bot's configuration or a code
+        /// hook (Lambda function). If the current intent is not configured with a code hook or
+        /// the code hook returned <code>Delegate</code> as the <code>dialogAction.type</code>
+        /// in its response, then Amazon Lex decides the next course of action and selects an
+        /// appropriate message from the bot configuration based on the current user interaction
+        /// context. For example, if Amazon Lex is not able to understand the user input, it uses
+        /// a clarification prompt message (for more information, see the Error Handling section
+        /// in the Amazon Lex console). Another example: if the intent requires confirmation before
+        /// fulfillment, then Amazon Lex uses the confirmation prompt message in the intent configuration.
+        /// If the code hook returns a message, Amazon Lex passes it as-is in its response to
+        /// the client. 
         /// </para>
         /// </summary>
         public string Message
@@ -164,9 +167,9 @@ namespace Amazon.Lex.Model
         /// <summary>
         /// Gets and sets the property ResponseCard. 
         /// <para>
-        /// Represents the options that the user has to respond to the current prompt. Amazon
-        /// Lex sends this in the response only if the <code>dialogState</code> value indicates
-        /// that a user response is expected. 
+        /// Represents the options that the user has to respond to the current prompt. Response
+        /// Card can come from the bot configuration (in the Amazon Lex console, choose the settings
+        /// button next to a slot) or from a code hook (Lambda function). 
         /// </para>
         /// </summary>
         public ResponseCard ResponseCard
@@ -184,7 +187,7 @@ namespace Amazon.Lex.Model
         /// <summary>
         /// Gets and sets the property SessionAttributes. 
         /// <para>
-        /// Map of key value pairs representing the session specific context information.
+        /// A map of key-value pairs representing the session-specific context information.
         /// </para>
         /// </summary>
         public Dictionary<string, string> SessionAttributes
@@ -202,8 +205,8 @@ namespace Amazon.Lex.Model
         /// <summary>
         /// Gets and sets the property Slots. 
         /// <para>
-        ///  Intent slots (name/value pairs) Amazon Lex detected so far from the user input in
-        /// the conversation. 
+        ///  The intent slots (name/value pairs) that Amazon Lex detected so far from the user
+        /// input in the conversation. 
         /// </para>
         /// </summary>
         public Dictionary<string, string> Slots
@@ -221,8 +224,8 @@ namespace Amazon.Lex.Model
         /// <summary>
         /// Gets and sets the property SlotToElicit. 
         /// <para>
-        /// If <code>dialogState</code> value is <code>ElicitSlot</code>, returns the name of
-        /// the slot for which Amazon Lex is eliciting a value. 
+        /// If the <code>dialogState</code> value is <code>ElicitSlot</code>, returns the name
+        /// of the slot for which Amazon Lex is eliciting a value. 
         /// </para>
         /// </summary>
         public string SlotToElicit
