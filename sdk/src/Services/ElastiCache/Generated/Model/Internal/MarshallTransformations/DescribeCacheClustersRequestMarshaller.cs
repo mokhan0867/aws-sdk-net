@@ -70,6 +70,10 @@ namespace Amazon.ElastiCache.Model.Internal.MarshallTransformations
                 {
                     request.Parameters.Add("MaxRecords", StringUtils.FromInt(publicRequest.MaxRecords));
                 }
+                if(publicRequest.IsSetShowCacheClustersNotInReplicationGroups())
+                {
+                    request.Parameters.Add("ShowCacheClustersNotInReplicationGroups", StringUtils.FromBool(publicRequest.ShowCacheClustersNotInReplicationGroups));
+                }
                 if(publicRequest.IsSetShowCacheNodeInfo())
                 {
                     request.Parameters.Add("ShowCacheNodeInfo", StringUtils.FromBool(publicRequest.ShowCacheNodeInfo));
