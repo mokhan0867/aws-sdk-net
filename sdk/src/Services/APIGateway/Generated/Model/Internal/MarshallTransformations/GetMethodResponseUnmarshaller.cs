@@ -105,6 +105,12 @@ namespace Amazon.APIGateway.Model.Internal.MarshallTransformations
                     response.RequestParameters = unmarshaller.Unmarshall(context);
                     continue;
                 }
+                if (context.TestExpression("requestValidatorId", targetDepth))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    response.RequestValidatorId = unmarshaller.Unmarshall(context);
+                    continue;
+                }
             }
 
             return response;
