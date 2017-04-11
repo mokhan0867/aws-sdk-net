@@ -70,10 +70,22 @@ namespace Amazon.GameLift.Model.Internal.MarshallTransformations
                     unmarshalledObject.Destinations = unmarshaller.Unmarshall(context);
                     continue;
                 }
+                if (context.TestExpression("GameSessionQueueArn", targetDepth))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.GameSessionQueueArn = unmarshaller.Unmarshall(context);
+                    continue;
+                }
                 if (context.TestExpression("Name", targetDepth))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
                     unmarshalledObject.Name = unmarshaller.Unmarshall(context);
+                    continue;
+                }
+                if (context.TestExpression("PlayerLatencyPolicies", targetDepth))
+                {
+                    var unmarshaller = new ListUnmarshaller<PlayerLatencyPolicy, PlayerLatencyPolicyUnmarshaller>(PlayerLatencyPolicyUnmarshaller.Instance);
+                    unmarshalledObject.PlayerLatencyPolicies = unmarshaller.Unmarshall(context);
                     continue;
                 }
                 if (context.TestExpression("TimeoutInSeconds", targetDepth))
