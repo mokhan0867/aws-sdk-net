@@ -28,7 +28,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Lambda.Model
 {
     /// <summary>
-    /// The parent object that contains the target Amazon Resource Name (ARN) of an Amazon
+    /// The parent object that contains the target ARN (Amazon Resource Name) of an Amazon
     /// SQS queue or Amazon SNS topic.
     /// </summary>
     public partial class DeadLetterConfig
