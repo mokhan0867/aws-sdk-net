@@ -37,7 +37,7 @@ namespace Amazon.IdentityManagement.Model
         /// <summary>
         /// Gets and sets the property PasswordPolicy. 
         /// <para>
-        /// Contains information about the account password policy.
+        /// A structure that contains details about the account's password policy.
         /// </para>
         /// </summary>
         public PasswordPolicy PasswordPolicy
