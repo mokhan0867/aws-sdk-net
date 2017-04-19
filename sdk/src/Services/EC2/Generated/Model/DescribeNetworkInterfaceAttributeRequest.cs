@@ -39,7 +39,7 @@ namespace Amazon.EC2.Model
         /// <summary>
         /// Gets and sets the property Attribute. 
         /// <para>
-        /// The attribute of the network interface.
+        /// The attribute of the network interface. This parameter is required.
         /// </para>
         /// </summary>
         public NetworkInterfaceAttribute Attribute

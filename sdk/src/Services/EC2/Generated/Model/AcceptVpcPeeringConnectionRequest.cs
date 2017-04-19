@@ -31,8 +31,8 @@ namespace Amazon.EC2.Model
     /// Container for the parameters to the AcceptVpcPeeringConnection operation.
     /// Accept a VPC peering connection request. To accept a request, the VPC peering connection
     /// must be in the <code>pending-acceptance</code> state, and you must be the owner of
-    /// the peer VPC. Use the <code>DescribeVpcPeeringConnections</code> request to view your
-    /// outstanding VPC peering connection requests.
+    /// the peer VPC. Use <a>DescribeVpcPeeringConnections</a> to view your outstanding VPC
+    /// peering connection requests.
     /// </summary>
     public partial class AcceptVpcPeeringConnectionRequest : AmazonEC2Request
     {
