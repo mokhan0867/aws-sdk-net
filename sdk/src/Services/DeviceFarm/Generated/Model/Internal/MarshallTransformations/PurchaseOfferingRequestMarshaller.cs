@@ -73,6 +73,12 @@ namespace Amazon.DeviceFarm.Model.Internal.MarshallTransformations
                     context.Writer.Write(publicRequest.OfferingId);
                 }
 
+                if(publicRequest.IsSetOfferingPromotionId())
+                {
+                    context.Writer.WritePropertyName("offeringPromotionId");
+                    context.Writer.Write(publicRequest.OfferingPromotionId);
+                }
+
                 if(publicRequest.IsSetQuantity())
                 {
                     context.Writer.WritePropertyName("quantity");

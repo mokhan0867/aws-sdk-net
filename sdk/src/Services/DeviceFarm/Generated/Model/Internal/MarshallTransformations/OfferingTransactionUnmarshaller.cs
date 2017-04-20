@@ -76,6 +76,12 @@ namespace Amazon.DeviceFarm.Model.Internal.MarshallTransformations
                     unmarshalledObject.CreatedOn = unmarshaller.Unmarshall(context);
                     continue;
                 }
+                if (context.TestExpression("offeringPromotionId", targetDepth))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.OfferingPromotionId = unmarshaller.Unmarshall(context);
+                    continue;
+                }
                 if (context.TestExpression("offeringStatus", targetDepth))
                 {
                     var unmarshaller = OfferingStatusUnmarshaller.Instance;
