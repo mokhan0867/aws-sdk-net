@@ -29,9 +29,8 @@ namespace Amazon.LexModelBuildingService.Model
 {
     /// <summary>
     /// Container for the parameters to the DeleteSlotType operation.
-    /// Deletes a slot type. If you specify a version in the request, the API deletes the
-    /// specific version. If you don't specify a version in the request, the API deletes all
-    /// versions of the slot type, including the <code>$LATEST</code> version. 
+    /// Deletes all versions of the slot type, including the <code>$LATEST</code> version.
+    /// To delete a specific version of the slot type, use the operation.
     /// 
     ///  
     /// <para>
@@ -41,11 +40,12 @@ namespace Amazon.LexModelBuildingService.Model
     /// </para>
     ///  <note> 
     /// <para>
-    ///  If you get the <code>SlotTypeInUse</code> exception, the exception provides an example
-    /// reference that shows the intent where the slot type is referenced. To remove the reference
-    /// to the slot type, either update the intent or delete it. If you get the same exception
-    /// when you attempt to delete the intent again, repeat until the intent has no references
-    /// and the <code>DeleteSlotType</code> call is successful. 
+    ///  If you get the <code>ResourceInUseException</code> exception, the exception provides
+    /// an example reference that shows the intent where the slot type is referenced. To remove
+    /// the reference to the slot type, either update the intent or delete it. If you get
+    /// the same exception when you attempt to delete the slot type again, repeat until the
+    /// slot type has no references and the <code>DeleteSlotType</code> call is successful.
+    /// 
     /// </para>
     ///  </note> 
     /// <para>
@@ -55,7 +55,6 @@ namespace Amazon.LexModelBuildingService.Model
     public partial class DeleteSlotTypeRequest : AmazonLexModelBuildingServiceRequest
     {
         private string _name;
-        private string _version;
 
         /// <summary>
         /// Gets and sets the property Name. 
@@ -73,24 +72,6 @@ namespace Amazon.LexModelBuildingService.Model
         internal bool IsSetName()
         {
             return this._name != null;
-        }
-
-        /// <summary>
-        /// Gets and sets the property Version. 
-        /// <para>
-        /// The version of the slot type.
-        /// </para>
-        /// </summary>
-        public string Version
-        {
-            get { return this._version; }
-            set { this._version = value; }
-        }
-
-        // Check to see if Version property is set
-        internal bool IsSetVersion()
-        {
-            return this._version != null;
         }
 
     }
