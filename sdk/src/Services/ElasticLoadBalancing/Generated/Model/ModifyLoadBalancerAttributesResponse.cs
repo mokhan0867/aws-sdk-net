@@ -36,7 +36,10 @@ namespace Amazon.ElasticLoadBalancing.Model
         private string _loadBalancerName;
 
         /// <summary>
-        /// Gets and sets the property LoadBalancerAttributes.
+        /// Gets and sets the property LoadBalancerAttributes. 
+        /// <para>
+        /// Information about the load balancer attributes.
+        /// </para>
         /// </summary>
         public LoadBalancerAttributes LoadBalancerAttributes
         {
