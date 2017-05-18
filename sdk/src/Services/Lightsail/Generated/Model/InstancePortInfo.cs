@@ -133,8 +133,31 @@ namespace Amazon.Lightsail.Model
         /// <summary>
         /// Gets and sets the property Protocol. 
         /// <para>
-        /// The protocol. 
+        /// The protocol being used. Can be one of the following.
         /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <code>tcp</code> - Transmission Control Protocol (TCP) provides reliable, ordered,
+        /// and error-checked delivery of streamed data between applications running on hosts
+        /// communicating by an IP network. If you have an application that doesn't require reliable
+        /// data stream service, use UDP instead.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <code>all</code> - All transport layer protocol types. For more general information,
+        /// see <a href="https://en.wikipedia.org/wiki/Transport_layer">Transport layer</a> on
+        /// Wikipedia.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <code>udp</code> - With User Datagram Protocol (UDP), computer applications can send
+        /// messages (or datagrams) to other hosts on an Internet Protocol (IP) network. Prior
+        /// communications are not required to set up transmission channels or data paths. Applications
+        /// that don't require reliable data stream service can use UDP, which provides a connectionless
+        /// datagram service that emphasizes reduced latency over reliability. If you do require
+        /// reliable data stream service, use TCP instead.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         public NetworkProtocol Protocol
         {

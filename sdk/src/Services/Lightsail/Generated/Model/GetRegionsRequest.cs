@@ -29,7 +29,8 @@ namespace Amazon.Lightsail.Model
 {
     /// <summary>
     /// Container for the parameters to the GetRegions operation.
-    /// Returns a list of all valid regions for Amazon Lightsail.
+    /// Returns a list of all valid regions for Amazon Lightsail. Use the <code>include availability
+    /// zones</code> parameter to also return the availability zones in a region.
     /// </summary>
     public partial class GetRegionsRequest : AmazonLightsailRequest
     {

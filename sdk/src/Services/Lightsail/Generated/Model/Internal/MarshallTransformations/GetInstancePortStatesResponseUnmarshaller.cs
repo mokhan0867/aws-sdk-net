@@ -53,7 +53,7 @@ namespace Amazon.Lightsail.Model.Internal.MarshallTransformations
             {
                 if (context.TestExpression("portStates", targetDepth))
                 {
-                    var unmarshaller = new ListUnmarshaller<string, StringUnmarshaller>(StringUnmarshaller.Instance);
+                    var unmarshaller = new ListUnmarshaller<InstancePortState, InstancePortStateUnmarshaller>(InstancePortStateUnmarshaller.Instance);
                     response.PortStates = unmarshaller.Unmarshall(context);
                     continue;
                 }
