@@ -28,7 +28,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.CodeDeploy.Model
 {
     /// <summary>
-    /// Represents the output of a list application revisions operation.
+    /// Represents the output of a ListApplicationRevisions operation.
     /// </summary>
     public partial class ListApplicationRevisionsResponse : AmazonWebServiceResponse
     {

@@ -82,6 +82,12 @@ namespace Amazon.CodeDeploy.Model.Internal.MarshallTransformations
                     unmarshalledObject.CreateTime = unmarshaller.Unmarshall(context);
                     continue;
                 }
+                if (context.TestExpression("gitHubAccountName", targetDepth))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.GitHubAccountName = unmarshaller.Unmarshall(context);
+                    continue;
+                }
                 if (context.TestExpression("linkedToGitHub", targetDepth))
                 {
                     var unmarshaller = BoolUnmarshaller.Instance;
