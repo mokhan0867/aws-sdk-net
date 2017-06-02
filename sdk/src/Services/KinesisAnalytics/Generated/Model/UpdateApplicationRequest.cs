@@ -29,17 +29,17 @@ namespace Amazon.KinesisAnalytics.Model
 {
     /// <summary>
     /// Container for the parameters to the UpdateApplication operation.
-    /// Updates an existing Kinesis Analytics application. Using this API, you can update
-    /// application code, input configuration, and output configuration. 
+    /// Updates an existing Amazon Kinesis Analytics application. Using this API, you can
+    /// update application code, input configuration, and output configuration. 
     /// 
     ///  
     /// <para>
-    /// Note that Kinesis Analytics updates the <code>CurrentApplicationVersionId</code> each
-    /// time you update your application. 
+    /// Note that Amazon Kinesis Analytics updates the <code>CurrentApplicationVersionId</code>
+    /// each time you update your application. 
     /// </para>
     ///  
     /// <para>
-    /// This opeation requires permission for the <code>kinesisanalytics:UpdateApplication</code>
+    /// This operation requires permission for the <code>kinesisanalytics:UpdateApplication</code>
     /// action.
     /// </para>
     /// </summary>
@@ -52,7 +52,7 @@ namespace Amazon.KinesisAnalytics.Model
         /// <summary>
         /// Gets and sets the property ApplicationName. 
         /// <para>
-        /// Name of the Kinesis Analytics application to update.
+        /// Name of the Amazon Kinesis Analytics application to update.
         /// </para>
         /// </summary>
         public string ApplicationName
