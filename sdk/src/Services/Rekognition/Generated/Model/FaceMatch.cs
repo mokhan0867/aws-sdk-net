@@ -37,7 +37,11 @@ namespace Amazon.Rekognition.Model
         private float? _similarity;
 
         /// <summary>
-        /// Gets and sets the property Face.
+        /// Gets and sets the property Face. 
+        /// <para>
+        /// Describes the face properties such as the bounding box, face ID, image ID of the source
+        /// image, and external image ID that you assigned.
+        /// </para>
         /// </summary>
         public Face Face
         {
