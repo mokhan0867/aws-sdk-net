@@ -57,7 +57,7 @@ namespace Amazon.ServiceCatalog.Model
         /// <summary>
         /// Gets and sets the property Value. 
         /// <para>
-        /// The esired value for this key.
+        /// The desired value for this key.
         /// </para>
         /// </summary>
         public string Value

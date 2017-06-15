@@ -57,6 +57,12 @@ namespace Amazon.ServiceCatalog.Model.Internal.MarshallTransformations
                     response.ProductViewDetail = unmarshaller.Unmarshall(context);
                     continue;
                 }
+                if (context.TestExpression("ProvisioningArtifactSummaries", targetDepth))
+                {
+                    var unmarshaller = new ListUnmarshaller<ProvisioningArtifactSummary, ProvisioningArtifactSummaryUnmarshaller>(ProvisioningArtifactSummaryUnmarshaller.Instance);
+                    response.ProvisioningArtifactSummaries = unmarshaller.Unmarshall(context);
+                    continue;
+                }
                 if (context.TestExpression("Tags", targetDepth))
                 {
                     var unmarshaller = new ListUnmarshaller<Tag, TagUnmarshaller>(TagUnmarshaller.Instance);

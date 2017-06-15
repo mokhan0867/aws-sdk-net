@@ -85,6 +85,12 @@ namespace Amazon.ServiceCatalog.Model.Internal.MarshallTransformations
                     context.Writer.Write(publicRequest.ProvisioningArtifactId);
                 }
 
+                if(publicRequest.IsSetVerbose())
+                {
+                    context.Writer.WritePropertyName("Verbose");
+                    context.Writer.Write(publicRequest.Verbose);
+                }
+
         
                 writer.WriteObjectEnd();
                 string snippet = stringWriter.ToString();

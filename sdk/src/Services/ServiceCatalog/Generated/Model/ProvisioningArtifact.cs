@@ -76,7 +76,7 @@ namespace Amazon.ServiceCatalog.Model
         /// <summary>
         /// Gets and sets the property Id. 
         /// <para>
-        /// The identifier for the artifact.
+        /// The identifier for the artifact. This is sometimes referred to as the product version.
         /// </para>
         /// </summary>
         public string Id
