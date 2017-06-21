@@ -36,6 +36,7 @@ namespace Amazon.SimpleSystemsManagement.Model
         private List<ParametersFilter> _filters = new List<ParametersFilter>();
         private int? _maxResults;
         private string _nextToken;
+        private List<ParameterStringFilter> _parameterFilters = new List<ParameterStringFilter>();
 
         /// <summary>
         /// Gets and sets the property Filters. 
@@ -91,6 +92,24 @@ namespace Amazon.SimpleSystemsManagement.Model
         internal bool IsSetNextToken()
         {
             return this._nextToken != null;
+        }
+
+        /// <summary>
+        /// Gets and sets the property ParameterFilters. 
+        /// <para>
+        /// Filters to limit the request results.
+        /// </para>
+        /// </summary>
+        public List<ParameterStringFilter> ParameterFilters
+        {
+            get { return this._parameterFilters; }
+            set { this._parameterFilters = value; }
+        }
+
+        // Check to see if ParameterFilters property is set
+        internal bool IsSetParameterFilters()
+        {
+            return this._parameterFilters != null && this._parameterFilters.Count > 0; 
         }
 
     }

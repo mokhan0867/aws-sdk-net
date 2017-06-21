@@ -38,7 +38,7 @@ namespace Amazon.SimpleSystemsManagement.Model
         /// <summary>
         /// Gets and sets the property Key. 
         /// <para>
-        /// The name of the filter. For example, requested date and time.
+        /// The name of the filter.
         /// </para>
         /// </summary>
         public CommandFilterKey Key
@@ -56,7 +56,7 @@ namespace Amazon.SimpleSystemsManagement.Model
         /// <summary>
         /// Gets and sets the property Value. 
         /// <para>
-        /// The filter value. For example: June 30, 2015.
+        /// The filter value. 
         /// </para>
         /// </summary>
         public string Value

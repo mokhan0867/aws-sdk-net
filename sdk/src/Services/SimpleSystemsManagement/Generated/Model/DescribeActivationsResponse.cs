@@ -56,7 +56,7 @@ namespace Amazon.SimpleSystemsManagement.Model
         /// <summary>
         /// Gets and sets the property NextToken. 
         /// <para>
-        ///  The token for the next set of items to return. Use this token to get the next set
+        /// The token for the next set of items to return. Use this token to get the next set
         /// of results. 
         /// </para>
         /// </summary>
