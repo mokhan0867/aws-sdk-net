@@ -130,7 +130,7 @@ namespace Amazon.CodePipeline.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// Failed: The pipeline did not complete successfully.
+        /// Failed: The pipeline execution did not complete successfully.
         /// </para>
         ///  </li> </ul>
         /// </summary>
