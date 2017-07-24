@@ -30,8 +30,8 @@ namespace Amazon.AppStream.Model
     /// <summary>
     /// Container for the parameters to the DescribeStacks operation.
     /// If stack names are not provided, this operation describes the specified stacks; otherwise,
-    /// all stacks in the account are described. Pass the <code>nextToken</code> value in
-    /// a subsequent call to this operation to retrieve the next set of items.
+    /// all stacks in the account are described. To retrieve the next set of items, pass the
+    /// <code>nextToken</code> value in a subsequent call to this operation.
     /// </summary>
     public partial class DescribeStacksRequest : AmazonAppStreamRequest
     {
