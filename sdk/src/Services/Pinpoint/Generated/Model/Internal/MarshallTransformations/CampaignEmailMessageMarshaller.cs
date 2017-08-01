@@ -51,6 +51,12 @@ namespace Amazon.Pinpoint.Model.Internal.MarshallTransformations
                 context.Writer.Write(requestObject.Body);
             }
 
+            if(requestObject.IsSetFromAddress())
+            {
+                context.Writer.WritePropertyName("FromAddress");
+                context.Writer.Write(requestObject.FromAddress);
+            }
+
             if(requestObject.IsSetHtmlBody())
             {
                 context.Writer.WritePropertyName("HtmlBody");

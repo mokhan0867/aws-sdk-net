@@ -70,6 +70,12 @@ namespace Amazon.Pinpoint.Model.Internal.MarshallTransformations
                     unmarshalledObject.Body = unmarshaller.Unmarshall(context);
                     continue;
                 }
+                if (context.TestExpression("FromAddress", targetDepth))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.FromAddress = unmarshaller.Unmarshall(context);
+                    continue;
+                }
                 if (context.TestExpression("HtmlBody", targetDepth))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

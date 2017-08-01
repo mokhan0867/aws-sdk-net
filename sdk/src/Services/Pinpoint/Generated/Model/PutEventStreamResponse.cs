@@ -28,7 +28,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Pinpoint.Model
 {
     /// <summary>
-    /// PutEventStream Response
+    /// This is the response object from the PutEventStream operation.
     /// </summary>
     public partial class PutEventStreamResponse : AmazonWebServiceResponse
     {
