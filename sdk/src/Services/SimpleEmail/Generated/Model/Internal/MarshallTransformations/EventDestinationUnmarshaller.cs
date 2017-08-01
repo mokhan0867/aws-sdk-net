@@ -85,6 +85,12 @@ namespace Amazon.SimpleEmail.Model.Internal.MarshallTransformations
                         unmarshalledObject.Name = unmarshaller.Unmarshall(context);
                         continue;
                     }
+                    if (context.TestExpression("SNSDestination", targetDepth))
+                    {
+                        var unmarshaller = SNSDestinationUnmarshaller.Instance;
+                        unmarshalledObject.SNSDestination = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
                 }
                 else if (context.IsEndElement && context.CurrentDepth < originalDepth)
                 {
