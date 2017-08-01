@@ -70,6 +70,12 @@ namespace Amazon.CodeDeploy.Model.Internal.MarshallTransformations
                     unmarshalledObject.AutoScalingGroups = unmarshaller.Unmarshall(context);
                     continue;
                 }
+                if (context.TestExpression("ec2TagSet", targetDepth))
+                {
+                    var unmarshaller = EC2TagSetUnmarshaller.Instance;
+                    unmarshalledObject.Ec2TagSet = unmarshaller.Unmarshall(context);
+                    continue;
+                }
                 if (context.TestExpression("tagFilters", targetDepth))
                 {
                     var unmarshaller = new ListUnmarshaller<EC2TagFilter, EC2TagFilterUnmarshaller>(EC2TagFilterUnmarshaller.Instance);

@@ -56,6 +56,17 @@ namespace Amazon.CodeDeploy.Model.Internal.MarshallTransformations
                 context.Writer.WriteArrayEnd();
             }
 
+            if(requestObject.IsSetEc2TagSet())
+            {
+                context.Writer.WritePropertyName("ec2TagSet");
+                context.Writer.WriteObjectStart();
+
+                var marshaller = EC2TagSetMarshaller.Instance;
+                marshaller.Marshall(requestObject.Ec2TagSet, context);
+
+                context.Writer.WriteObjectEnd();
+            }
+
             if(requestObject.IsSetTagFilters())
             {
                 context.Writer.WritePropertyName("tagFilters");
