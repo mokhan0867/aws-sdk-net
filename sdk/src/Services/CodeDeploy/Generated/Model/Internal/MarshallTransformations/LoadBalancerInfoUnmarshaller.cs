@@ -70,6 +70,12 @@ namespace Amazon.CodeDeploy.Model.Internal.MarshallTransformations
                     unmarshalledObject.ElbInfoList = unmarshaller.Unmarshall(context);
                     continue;
                 }
+                if (context.TestExpression("targetGroupInfoList", targetDepth))
+                {
+                    var unmarshaller = new ListUnmarshaller<TargetGroupInfo, TargetGroupInfoUnmarshaller>(TargetGroupInfoUnmarshaller.Instance);
+                    unmarshalledObject.TargetGroupInfoList = unmarshaller.Unmarshall(context);
+                    continue;
+                }
             }
           
             return unmarshalledObject;
