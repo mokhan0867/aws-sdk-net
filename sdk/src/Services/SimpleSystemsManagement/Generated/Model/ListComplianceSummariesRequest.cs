@@ -31,7 +31,7 @@ namespace Amazon.SimpleSystemsManagement.Model
     /// Container for the parameters to the ListComplianceSummaries operation.
     /// Returns a summary count of compliant and non-compliant resources for a compliance
     /// type. For example, this call can return State Manager associations, patches, or custom
-    /// compliance types according to the filter criteria you specify.
+    /// compliance types according to the filter criteria that you specify.
     /// </summary>
     public partial class ListComplianceSummariesRequest : AmazonSimpleSystemsManagementRequest
     {

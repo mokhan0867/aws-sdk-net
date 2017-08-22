@@ -40,7 +40,7 @@ namespace Amazon.SimpleSystemsManagement.Model
         /// <para>
         /// A list of compliant and non-compliant summary counts based on compliance types. For
         /// example, this call returns State Manager associations, patches, or custom compliance
-        /// types according to the filter criteria you specified.
+        /// types according to the filter criteria that you specified.
         /// </para>
         /// </summary>
         public List<ComplianceSummaryItem> ComplianceSummaryItems

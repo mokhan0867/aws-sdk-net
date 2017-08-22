@@ -29,12 +29,14 @@ namespace Amazon.SimpleSystemsManagement.Model
 {
     /// <summary>
     /// Container for the parameters to the UpdateAssociation operation.
-    /// Updates an association. You can only update the document version, schedule, parameters,
-    /// and Amazon S3 output of an association.
+    /// Updates an association. You can update the association name and version, the document
+    /// version, schedule, parameters, and Amazon S3 output.
     /// </summary>
     public partial class UpdateAssociationRequest : AmazonSimpleSystemsManagementRequest
     {
         private string _associationId;
+        private string _associationName;
+        private string _associationVersion;
         private string _documentVersion;
         private string _name;
         private InstanceAssociationOutputLocation _outputLocation;
@@ -58,6 +60,44 @@ namespace Amazon.SimpleSystemsManagement.Model
         internal bool IsSetAssociationId()
         {
             return this._associationId != null;
+        }
+
+        /// <summary>
+        /// Gets and sets the property AssociationName. 
+        /// <para>
+        /// The name of the association that you want to update.
+        /// </para>
+        /// </summary>
+        public string AssociationName
+        {
+            get { return this._associationName; }
+            set { this._associationName = value; }
+        }
+
+        // Check to see if AssociationName property is set
+        internal bool IsSetAssociationName()
+        {
+            return this._associationName != null;
+        }
+
+        /// <summary>
+        /// Gets and sets the property AssociationVersion. 
+        /// <para>
+        /// This parameter is provided for concurrency control purposes. You must specify the
+        /// latest association version in the service. If you want to ensure that this request
+        /// succeeds, either specify <code>$LATEST</code>, or omit this parameter.
+        /// </para>
+        /// </summary>
+        public string AssociationVersion
+        {
+            get { return this._associationVersion; }
+            set { this._associationVersion = value; }
+        }
+
+        // Check to see if AssociationVersion property is set
+        internal bool IsSetAssociationVersion()
+        {
+            return this._associationVersion != null;
         }
 
         /// <summary>

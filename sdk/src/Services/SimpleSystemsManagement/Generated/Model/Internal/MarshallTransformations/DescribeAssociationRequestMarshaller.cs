@@ -73,6 +73,12 @@ namespace Amazon.SimpleSystemsManagement.Model.Internal.MarshallTransformations
                     context.Writer.Write(publicRequest.AssociationId);
                 }
 
+                if(publicRequest.IsSetAssociationVersion())
+                {
+                    context.Writer.WritePropertyName("AssociationVersion");
+                    context.Writer.Write(publicRequest.AssociationVersion);
+                }
+
                 if(publicRequest.IsSetInstanceId())
                 {
                     context.Writer.WritePropertyName("InstanceId");
