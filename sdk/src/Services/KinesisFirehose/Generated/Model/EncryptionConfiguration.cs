@@ -56,7 +56,8 @@ namespace Amazon.KinesisFirehose.Model
         /// <summary>
         /// Gets and sets the property NoEncryptionConfig. 
         /// <para>
-        /// Specifically override existing encryption information to ensure no encryption is used.
+        /// Specifically override existing encryption information to ensure that no encryption
+        /// is used.
         /// </para>
         /// </summary>
         public NoEncryptionConfig NoEncryptionConfig

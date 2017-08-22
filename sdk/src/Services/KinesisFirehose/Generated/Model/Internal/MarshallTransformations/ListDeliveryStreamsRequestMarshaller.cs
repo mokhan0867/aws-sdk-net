@@ -67,6 +67,12 @@ namespace Amazon.KinesisFirehose.Model.Internal.MarshallTransformations
                 JsonWriter writer = new JsonWriter(stringWriter);
                 writer.WriteObjectStart();
                 var context = new JsonMarshallerContext(request, writer);
+                if(publicRequest.IsSetDeliveryStreamType())
+                {
+                    context.Writer.WritePropertyName("DeliveryStreamType");
+                    context.Writer.Write(publicRequest.DeliveryStreamType);
+                }
+
                 if(publicRequest.IsSetExclusiveStartDeliveryStreamName())
                 {
                     context.Writer.WritePropertyName("ExclusiveStartDeliveryStreamName");
