@@ -38,7 +38,7 @@ namespace Amazon.CodeStar.Model
         /// Gets and sets the property ClientRequestToken. 
         /// <para>
         /// The user- or system-generated token from the initial request that can be used to repeat
-        /// the request. 
+        /// the request.
         /// </para>
         /// </summary>
         public string ClientRequestToken

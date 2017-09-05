@@ -40,7 +40,7 @@ namespace Amazon.CodeStar.Model
         /// <summary>
         /// Gets and sets the property MaxResults. 
         /// <para>
-        /// he maximum amount of data that can be contained in a single set of results.
+        /// The maximum amount of data that can be contained in a single set of results.
         /// </para>
         /// </summary>
         public int MaxResults
