@@ -29,7 +29,7 @@ namespace Amazon.ApplicationAutoScaling.Model
 {
     /// <summary>
     /// Container for the parameters to the DescribeScalingPolicies operation.
-    /// Provides descriptive information about the scaling policies in the specified namespace.
+    /// Describes the scaling policies for the specified service namespace.
     /// 
     ///  
     /// <para>
