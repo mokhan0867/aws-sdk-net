@@ -38,8 +38,8 @@ namespace Amazon.Rekognition.Model
         /// Gets and sets the property ModerationLabels. 
         /// <para>
         /// An array of labels for explicit or suggestive adult content found in the image. The
-        /// list includes the top-level label and each child label detected in the image. This
-        /// is useful for filtering specific categories of content. 
+        /// list includes the top-level label and each second-level label detected in the image.
+        /// This is useful for filtering specific categories of content. 
         /// </para>
         /// </summary>
         public List<ModerationLabel> ModerationLabels
