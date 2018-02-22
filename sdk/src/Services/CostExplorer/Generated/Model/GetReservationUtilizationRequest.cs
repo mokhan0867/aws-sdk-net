@@ -66,11 +66,10 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property Granularity. 
         /// <para>
-        /// Sets the AWS cost granularity to <code>MONTHLY</code> or <code>DAILY</code>. If both
-        /// <code>GroupBy</code> and <code>granularity</code> are not set, <code>GetReservationUtilization</code>
-        /// defaults to <code>DAILY</code>. If <code>GroupBy</code> is set, <code>Granularity</code>
-        /// can't be set, and the response object doesn't include <code>MONTHLY</code> or <code>DAILY</code>
-        /// granularity.
+        /// If <code>GroupBy</code> is set, <code>Granularity</code> can't be set. If <code>Granularity</code>
+        /// isn't set, the response object doesn't include the <code>Granularity</code>, either
+        /// <code>MONTHLY</code> or <code>DAILY</code>. If both <code>GroupBy</code> and <code>Granularity</code>
+        /// aren't set, <code>GetReservationUtilization</code> defaults to <code>DAILY</code>.
         /// </para>
         /// </summary>
         public Granularity Granularity
@@ -88,7 +87,7 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property GroupBy. 
         /// <para>
-        /// Groups only by <code>SubscriptionId</code>. Metadata is included.
+        /// Groups only by <code>SUBSCRIPTION_ID</code>. Metadata is included.
         /// </para>
         /// </summary>
         public List<GroupDefinition> GroupBy
