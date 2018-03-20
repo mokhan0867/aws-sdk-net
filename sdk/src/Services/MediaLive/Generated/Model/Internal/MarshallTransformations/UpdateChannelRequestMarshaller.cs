@@ -95,6 +95,22 @@ namespace Amazon.MediaLive.Model.Internal.MarshallTransformations
                     context.Writer.WriteObjectEnd();
                 }
 
+                if(publicRequest.IsSetInputAttachments())
+                {
+                    context.Writer.WritePropertyName("inputAttachments");
+                    context.Writer.WriteArrayStart();
+                    foreach(var publicRequestInputAttachmentsListValue in publicRequest.InputAttachments)
+                    {
+                        context.Writer.WriteObjectStart();
+
+                        var marshaller = InputAttachmentMarshaller.Instance;
+                        marshaller.Marshall(publicRequestInputAttachmentsListValue, context);
+
+                        context.Writer.WriteObjectEnd();
+                    }
+                    context.Writer.WriteArrayEnd();
+                }
+
                 if(publicRequest.IsSetInputSpecification())
                 {
                     context.Writer.WritePropertyName("inputSpecification");
