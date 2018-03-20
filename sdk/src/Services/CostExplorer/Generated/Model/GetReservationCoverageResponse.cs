@@ -76,7 +76,7 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property Total. 
         /// <para>
-        /// The total amount of instance usage covered by a reservation.
+        /// The total amount of instance usage that is covered by a reservation.
         /// </para>
         /// </summary>
         public Coverage Total
