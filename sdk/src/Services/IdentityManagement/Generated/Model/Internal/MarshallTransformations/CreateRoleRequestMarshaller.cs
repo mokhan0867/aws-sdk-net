@@ -66,6 +66,10 @@ namespace Amazon.IdentityManagement.Model.Internal.MarshallTransformations
                 {
                     request.Parameters.Add("Description", StringUtils.FromString(publicRequest.Description));
                 }
+                if(publicRequest.IsSetMaxSessionDuration())
+                {
+                    request.Parameters.Add("MaxSessionDuration", StringUtils.FromInt(publicRequest.MaxSessionDuration));
+                }
                 if(publicRequest.IsSetPath())
                 {
                     request.Parameters.Add("Path", StringUtils.FromString(publicRequest.Path));
