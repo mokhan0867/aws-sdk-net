@@ -38,7 +38,8 @@ namespace Amazon.IoTAnalytics.Model
         /// <summary>
         /// Gets and sets the property MessageId. 
         /// <para>
-        /// The ID you wish to assign to the message.
+        /// The ID you wish to assign to the message. Each "messageId" must be unique within each
+        /// batch sent.
         /// </para>
         /// </summary>
         public string MessageId
