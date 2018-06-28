@@ -29,7 +29,8 @@ namespace Amazon.StorageGateway.Model
 {
     /// <summary>
     /// Container for the parameters to the UpdateNFSFileShare operation.
-    /// Updates a file share. This operation is only supported in the file gateway type.
+    /// Updates a Network File System (NFS) file share. This operation is only supported in
+    /// the file gateway type.
     /// 
     ///  <note> 
     /// <para>
