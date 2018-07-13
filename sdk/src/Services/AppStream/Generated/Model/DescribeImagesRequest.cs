@@ -34,14 +34,34 @@ namespace Amazon.AppStream.Model
     /// </summary>
     public partial class DescribeImagesRequest : AmazonAppStreamRequest
     {
+        private List<string> _arns = new List<string>();
         private int? _maxResults;
         private List<string> _names = new List<string>();
         private string _nextToken;
+        private VisibilityType _type;
+
+        /// <summary>
+        /// Gets and sets the property Arns. 
+        /// <para>
+        /// The ARNs of the public, private, and shared images to describe.
+        /// </para>
+        /// </summary>
+        public List<string> Arns
+        {
+            get { return this._arns; }
+            set { this._arns = value; }
+        }
+
+        // Check to see if Arns property is set
+        internal bool IsSetArns()
+        {
+            return this._arns != null && this._arns.Count > 0; 
+        }
 
         /// <summary>
         /// Gets and sets the property MaxResults. 
         /// <para>
-        /// The maximum size of each results page.
+        /// The maximum size of each page of results.
         /// </para>
         /// </summary>
         public int MaxResults
@@ -91,6 +111,24 @@ namespace Amazon.AppStream.Model
         internal bool IsSetNextToken()
         {
             return this._nextToken != null;
+        }
+
+        /// <summary>
+        /// Gets and sets the property Type. 
+        /// <para>
+        /// The type of image (public, private, or shared) to describe. 
+        /// </para>
+        /// </summary>
+        public VisibilityType Type
+        {
+            get { return this._type; }
+            set { this._type = value; }
+        }
+
+        // Check to see if Type property is set
+        internal bool IsSetType()
+        {
+            return this._type != null;
         }
 
     }
