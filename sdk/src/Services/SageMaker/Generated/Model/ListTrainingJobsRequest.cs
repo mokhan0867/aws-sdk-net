@@ -47,7 +47,7 @@ namespace Amazon.SageMaker.Model
         /// <summary>
         /// Gets and sets the property CreationTimeAfter. 
         /// <para>
-        /// A filter that only training jobs created after the specified time (timestamp).
+        /// A filter that returns only training jobs created after the specified time (timestamp).
         /// </para>
         /// </summary>
         public DateTime CreationTimeAfter
