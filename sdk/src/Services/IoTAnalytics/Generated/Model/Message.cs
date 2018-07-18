@@ -57,7 +57,8 @@ namespace Amazon.IoTAnalytics.Model
         /// <summary>
         /// Gets and sets the property Payload. 
         /// <para>
-        /// The payload of the message.
+        /// The payload of the message. This may be a JSON string or a Base64-encoded string representing
+        /// binary data (in which case you must decode it by means of a pipeline activity).
         /// </para>
         /// </summary>
         public MemoryStream Payload
