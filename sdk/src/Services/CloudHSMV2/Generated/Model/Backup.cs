@@ -35,7 +35,11 @@ namespace Amazon.CloudHSMV2.Model
         private string _backupId;
         private BackupState _backupState;
         private string _clusterId;
+        private DateTime? _copyTimestamp;
         private DateTime? _createTimestamp;
+        private string _sourceBackup;
+        private string _sourceCluster;
+        private string _sourceRegion;
 
         /// <summary>
         /// Gets and sets the property BackupId. 
@@ -92,6 +96,21 @@ namespace Amazon.CloudHSMV2.Model
         }
 
         /// <summary>
+        /// Gets and sets the property CopyTimestamp.
+        /// </summary>
+        public DateTime CopyTimestamp
+        {
+            get { return this._copyTimestamp.GetValueOrDefault(); }
+            set { this._copyTimestamp = value; }
+        }
+
+        // Check to see if CopyTimestamp property is set
+        internal bool IsSetCopyTimestamp()
+        {
+            return this._copyTimestamp.HasValue; 
+        }
+
+        /// <summary>
         /// Gets and sets the property CreateTimestamp. 
         /// <para>
         /// The date and time when the backup was created.
@@ -107,6 +126,51 @@ namespace Amazon.CloudHSMV2.Model
         internal bool IsSetCreateTimestamp()
         {
             return this._createTimestamp.HasValue; 
+        }
+
+        /// <summary>
+        /// Gets and sets the property SourceBackup.
+        /// </summary>
+        public string SourceBackup
+        {
+            get { return this._sourceBackup; }
+            set { this._sourceBackup = value; }
+        }
+
+        // Check to see if SourceBackup property is set
+        internal bool IsSetSourceBackup()
+        {
+            return this._sourceBackup != null;
+        }
+
+        /// <summary>
+        /// Gets and sets the property SourceCluster.
+        /// </summary>
+        public string SourceCluster
+        {
+            get { return this._sourceCluster; }
+            set { this._sourceCluster = value; }
+        }
+
+        // Check to see if SourceCluster property is set
+        internal bool IsSetSourceCluster()
+        {
+            return this._sourceCluster != null;
+        }
+
+        /// <summary>
+        /// Gets and sets the property SourceRegion.
+        /// </summary>
+        public string SourceRegion
+        {
+            get { return this._sourceRegion; }
+            set { this._sourceRegion = value; }
+        }
+
+        // Check to see if SourceRegion property is set
+        internal bool IsSetSourceRegion()
+        {
+            return this._sourceRegion != null;
         }
 
     }

@@ -98,6 +98,12 @@ namespace Amazon.CloudHSMV2.Model.Internal.MarshallTransformations
                     context.Writer.Write(publicRequest.NextToken);
                 }
 
+                if(publicRequest.IsSetSortAscending())
+                {
+                    context.Writer.WritePropertyName("SortAscending");
+                    context.Writer.Write(publicRequest.SortAscending);
+                }
+
         
                 writer.WriteObjectEnd();
                 string snippet = stringWriter.ToString();
