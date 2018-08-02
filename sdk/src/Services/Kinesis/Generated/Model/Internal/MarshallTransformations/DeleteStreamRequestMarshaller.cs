@@ -67,6 +67,12 @@ namespace Amazon.Kinesis.Model.Internal.MarshallTransformations
                 JsonWriter writer = new JsonWriter(stringWriter);
                 writer.WriteObjectStart();
                 var context = new JsonMarshallerContext(request, writer);
+                if(publicRequest.IsSetEnforceConsumerDeletion())
+                {
+                    context.Writer.WritePropertyName("EnforceConsumerDeletion");
+                    context.Writer.Write(publicRequest.EnforceConsumerDeletion);
+                }
+
                 if(publicRequest.IsSetStreamName())
                 {
                     context.Writer.WritePropertyName("StreamName");
