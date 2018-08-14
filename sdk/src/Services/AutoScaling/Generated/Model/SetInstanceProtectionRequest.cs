@@ -33,8 +33,8 @@ namespace Amazon.AutoScaling.Model
     /// 
     ///  
     /// <para>
-    /// For more information, see <a href="http://docs.aws.amazon.com/autoscaling/latest/userguide/as-instance-termination.html#instance-protection">Instance
-    /// Protection</a> in the <i>Auto Scaling User Guide</i>.
+    /// For more information, see <a href="http://docs.aws.amazon.com/autoscaling/ec2/userguide/as-instance-termination.html#instance-protection">Instance
+    /// Protection</a> in the <i>Amazon EC2 Auto Scaling User Guide</i>.
     /// </para>
     /// </summary>
     public partial class SetInstanceProtectionRequest : AmazonAutoScalingRequest
@@ -82,8 +82,8 @@ namespace Amazon.AutoScaling.Model
         /// <summary>
         /// Gets and sets the property ProtectedFromScaleIn. 
         /// <para>
-        /// Indicates whether the instance is protected from termination by Auto Scaling when
-        /// scaling in.
+        /// Indicates whether the instance is protected from termination by Amazon EC2 Auto Scaling
+        /// when scaling in.
         /// </para>
         /// </summary>
         public bool ProtectedFromScaleIn
