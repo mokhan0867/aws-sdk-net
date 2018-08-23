@@ -38,7 +38,8 @@ namespace Amazon.IoT.Model
         /// <summary>
         /// Gets and sets the property EndpointType. 
         /// <para>
-        /// The endpoint type.
+        /// The endpoint type (such as <code>iot:Data</code>, <code>iot:CredentialProvider</code>
+        /// and <code>iot:Jobs</code>). 
         /// </para>
         /// </summary>
         public string EndpointType
