@@ -30,6 +30,12 @@ namespace Amazon.CloudWatchEvents.Model
     /// <summary>
     /// Container for the parameters to the DescribeRule operation.
     /// Describes the specified rule.
+    /// 
+    ///  
+    /// <para>
+    /// DescribeRule does not list the targets of a rule. To see the targets associated with
+    /// a rule, use <a>ListTargetsByRule</a>.
+    /// </para>
     /// </summary>
     public partial class DescribeRuleRequest : AmazonCloudWatchEventsRequest
     {
