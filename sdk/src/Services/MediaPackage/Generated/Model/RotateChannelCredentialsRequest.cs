@@ -29,7 +29,8 @@ namespace Amazon.MediaPackage.Model
 {
     /// <summary>
     /// Container for the parameters to the RotateChannelCredentials operation.
-    /// Changes the Channel ingest username and password.
+    /// Changes the Channel's first IngestEndpoint's username and password. WARNING - This
+    /// API is deprecated. Please use RotateIngestEndpointCredentials instead
     /// </summary>
     public partial class RotateChannelCredentialsRequest : AmazonMediaPackageRequest
     {
