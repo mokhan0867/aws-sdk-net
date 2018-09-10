@@ -29,7 +29,7 @@ namespace Amazon.CloudHSMV2.Model
 {
     /// <summary>
     /// Container for the parameters to the CopyBackupToRegion operation.
-    /// 
+    /// Copy an AWS CloudHSM cluster backup to a different region.
     /// </summary>
     public partial class CopyBackupToRegionRequest : AmazonCloudHSMV2Request
     {
@@ -37,7 +37,10 @@ namespace Amazon.CloudHSMV2.Model
         private string _destinationRegion;
 
         /// <summary>
-        /// Gets and sets the property BackupId.
+        /// Gets and sets the property BackupId. 
+        /// <para>
+        /// The ID of the backup that will be copied to the destination region. 
+        /// </para>
         /// </summary>
         public string BackupId
         {
@@ -52,7 +55,10 @@ namespace Amazon.CloudHSMV2.Model
         }
 
         /// <summary>
-        /// Gets and sets the property DestinationRegion.
+        /// Gets and sets the property DestinationRegion. 
+        /// <para>
+        /// The AWS region that will contain your copied CloudHSM cluster backup.
+        /// </para>
         /// </summary>
         public string DestinationRegion
         {
