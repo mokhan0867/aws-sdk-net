@@ -1951,6 +1951,805 @@
       ],
       "documentation": "\n         <p>Stops advertising an IPv4 address range that is provisioned as an address pool.</p>\n         <p>You can perform this operation at most once every 10 seconds, even if you specify different \n         address ranges each time.</p>\n         <p>It can take a few minutes before traffic to the specified addresses stops routing to AWS\n          because of BGP propagation delays.</p>\n      "
     },
+    "CreateCapacityReservation": {
+      "name": "CreateCapacityReservation",
+      "input": {
+        "type": "structure",
+        "members": {
+          "ClientToken": {
+            "type": "string",
+            "zonbookDocumentation": "\n\t\t       <simpara>Unique, case-sensitive identifier that you provide to ensure the idempotency of the\n\t\t\trequest. For more information, see <ulink type=\"documentation\" url=\"AWSEC2/latest/APIReference/Run_Instance_Idempotency.html\">How to Ensure\n\t\t\t\tIdempotency</ulink>.</simpara>\t\t\t\n\t\t       <simpara>Constraint: Maximum 64 ASCII characters.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the\n\t\t\trequest. For more information, see <a href=\"http://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html\">How to Ensure\n\t\t\t\tIdempotency</a>.</p>\t\t\t\n\t\t       <p>Constraint: Maximum 64 ASCII characters.</p>\n\t     ",
+            "shape_name": "String"
+          },
+          "InstanceType": {
+            "type": "string",
+            "zonbookDocumentation": "\n\t\t       <simpara>The instance type for which to reserve capacity. For more information, see <ulink type=\"documentation\" url=\"AWSEC2/latest/UserGuide/instance-types.html\">Instance\n\t\t\t\tTypes</ulink> in the <emphasis>Amazon Elastic Compute Cloud User\n\t\t\tGuide</emphasis>.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>The instance type for which to reserve capacity. For more information, see <a href=\"http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html\">Instance\n\t\t\t\tTypes</a> in the <i>Amazon Elastic Compute Cloud User\n\t\t\tGuide</i>.</p>\n\t     ",
+            "required": true,
+            "shape_name": "String"
+          },
+          "InstancePlatform": {
+            "type": "string",
+            "enum": [
+              "Linux/UNIX",
+              "Red Hat Enterprise Linux",
+              "SUSE Linux",
+              "Windows",
+              "Windows with SQL Server",
+              "Windows with SQL Server Enterprise",
+              "Windows with SQL Server Standard",
+              "Windows with SQL Server Web"
+            ],
+            "zonbookDocumentation": "\n\t\t       <simpara>The type of operating system for which to reserve capacity.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>The type of operating system for which to reserve capacity.</p>\n\t     ",
+            "required": true,
+            "shape_name": "CapacityReservationInstancePlatform"
+          },
+          "AvailabilityZone": {
+            "type": "string",
+            "zonbookDocumentation": "\n\t\t       <simpara>The Availability Zone in which to create the Capacity Reservation.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>The Availability Zone in which to create the Capacity Reservation.</p>\n\t     ",
+            "required": true,
+            "shape_name": "String"
+          },
+          "Tenancy": {
+            "type": "string",
+            "enum": [
+              "default",
+              "dedicated"
+            ],
+            "zonbookDocumentation": "\n\t\t       <simpara>Indicates the tenancy of the Capacity Reservation. A Capacity Reservation can have one of the following tenancy settings:</simpara>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n               <para>\n                  <code>default</code> - The Capacity Reservation is created on hardware that is shared with other AWS accounts.</para>\n            </listitem>\n\t\t\t         <listitem>\n               <para>\n                  <code>dedicated</code> - The Capacity Reservation is created on single-tenant hardware that is dedicated to a single AWS account.</para>\n            </listitem>\n\t\t       </itemizedlist>\n\t     ",
+            "documentation": "\n\t\t       <p>Indicates the tenancy of the Capacity Reservation. A Capacity Reservation can have one of the following tenancy settings:</p>\n\t\t       <ul>\n            <li>\n               <p>\n                  <code>default</code> - The Capacity Reservation is created on hardware that is shared with other AWS accounts.</p>\n            </li>\n            <li>\n               <p>\n                  <code>dedicated</code> - The Capacity Reservation is created on single-tenant hardware that is dedicated to a single AWS account.</p>\n            </li>\n         </ul>\n\t     ",
+            "shape_name": "CapacityReservationTenancy"
+          },
+          "InstanceCount": {
+            "type": "integer",
+            "zonbookDocumentation": "\n\t\t       <simpara>The number of instances for which to reserve capacity.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>The number of instances for which to reserve capacity.</p>\n\t     ",
+            "required": true,
+            "shape_name": "Integer"
+          },
+          "EbsOptimized": {
+            "type": "boolean",
+            "zonbookDocumentation": "\n\t\t       <simpara>Indicates whether the Capacity Reservation supports EBS-optimized instances. This optimization provides\n\t\t\tdedicated throughput to Amazon EBS and an optimized configuration stack to provide\n\t\t\toptimal I/O performance. This optimization isn't available with all instance types.\n\t\t\tAdditional usage charges apply when using an EBS- optimized instance.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>Indicates whether the Capacity Reservation supports EBS-optimized instances. This optimization provides\n\t\t\tdedicated throughput to Amazon EBS and an optimized configuration stack to provide\n\t\t\toptimal I/O performance. This optimization isn't available with all instance types.\n\t\t\tAdditional usage charges apply when using an EBS- optimized instance.</p>\n\t     ",
+            "shape_name": "Boolean"
+          },
+          "EphemeralStorage": {
+            "type": "boolean",
+            "zonbookDocumentation": "\n\t\t       <simpara>Indicates whether the Capacity Reservation supports instances with temporary, block-level\n\t\t\tstorage.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>Indicates whether the Capacity Reservation supports instances with temporary, block-level\n\t\t\tstorage.</p>\n\t     ",
+            "shape_name": "Boolean"
+          },
+          "EndDate": {
+            "type": "timestamp",
+            "zonbookDocumentation": "\n\t\t       <simpara>The date and time at which the Capacity Reservation expires. When a Capacity Reservation expires, the reserved capacity\n\t\t\tis released and you can no longer launch instances into it. The Capacity Reservation's state changes to\n\t\t\t\t<code>expired</code> when it reaches its end date and time.</simpara>\t\n\t\t       <simpara>You must provide an <code>EndDate</code> value if <code>EndDateType</code> is\n\t\t\t\t<code>limited</code>. Omit <code>EndDate</code> if <code>EndDateType</code> is\n\t\t\t\t<code>unlimited</code>.</simpara>\n\t\t\n\t\t       <simpara>If the <code>EndDateType</code> is <code>limited</code>, the Capacity Reservation is cancelled within an hour from the specified time. For example, if you specify \n\t\t\t5/31/2019, 13:30:55, the Capacity Reservation is guaranteed to end between 13:30:55 and 14:30:55 on 5/31/2019.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>The date and time at which the Capacity Reservation expires. When a Capacity Reservation expires, the reserved capacity\n\t\t\tis released and you can no longer launch instances into it. The Capacity Reservation's state changes to\n\t\t\t\t<code>expired</code> when it reaches its end date and time.</p>\t\n\t\t       <p>You must provide an <code>EndDate</code> value if <code>EndDateType</code> is\n\t\t\t\t<code>limited</code>. Omit <code>EndDate</code> if <code>EndDateType</code> is\n\t\t\t\t<code>unlimited</code>.</p>\n\t\t\n\t\t       <p>If the <code>EndDateType</code> is <code>limited</code>, the Capacity Reservation is cancelled within an hour from the specified time. For example, if you specify \n\t\t\t5/31/2019, 13:30:55, the Capacity Reservation is guaranteed to end between 13:30:55 and 14:30:55 on 5/31/2019.</p>\n\t     ",
+            "shape_name": "DateTime"
+          },
+          "EndDateType": {
+            "type": "string",
+            "enum": [
+              "unlimited",
+              "limited"
+            ],
+            "zonbookDocumentation": "\n\t\t       <simpara>Indicates the way in which the Capacity Reservation ends. A Capacity Reservation can have one of the following end\n\t\t\ttypes:</simpara>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n               <para>\n                  <code>unlimited</code> - The Capacity Reservation remains active until you explicitly cancel it. Do not\n\t\t\t\t\tprovide an <code>EndDate</code> if the <code>EndDateType</code> is\n\t\t\t\t\t\t<code>unlimited</code>.</para>\n            </listitem>\n\t\t\t         <listitem>\n               <para>\n                  <code>limited</code> - The Capacity Reservation expires automatically at a specified date and time. You must\n\t\t\t\t\tprovide an <code>EndDate</code> value if the <code>EndDateType</code> value is\n\t\t\t\t\t\t<code>limited</code>.</para>\n            </listitem>\n\t\t       </itemizedlist>\n\t     ",
+            "documentation": "\n\t\t       <p>Indicates the way in which the Capacity Reservation ends. A Capacity Reservation can have one of the following end\n\t\t\ttypes:</p>\n\t\t       <ul>\n            <li>\n               <p>\n                  <code>unlimited</code> - The Capacity Reservation remains active until you explicitly cancel it. Do not\n\t\t\t\t\tprovide an <code>EndDate</code> if the <code>EndDateType</code> is\n\t\t\t\t\t\t<code>unlimited</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>limited</code> - The Capacity Reservation expires automatically at a specified date and time. You must\n\t\t\t\t\tprovide an <code>EndDate</code> value if the <code>EndDateType</code> value is\n\t\t\t\t\t\t<code>limited</code>.</p>\n            </li>\n         </ul>\n\t     ",
+            "shape_name": "EndDateType"
+          },
+          "InstanceMatchCriteria": {
+            "type": "string",
+            "enum": [
+              "open",
+              "targeted"
+            ],
+            "zonbookDocumentation": "\n\t\t       <simpara>Indicates the type of instance launches that the Capacity Reservation accepts. The options\n\t\t\tinclude:</simpara>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n               <para>\n                  <code>open</code> - The Capacity Reservation automatically matches all instances that have matching attributes (instance type, platform, \n\t\t\t\tand Availability Zone). Instances that have matching attributes run in the Capacity Reservation automatically without specifying \n\t\t\t\tany additional parameters.</para>\n            </listitem>\n\t\t\t         <listitem>\n               <para>\n                  <code>targeted</code> - The Capacity Reservation only accepts instances that have matching attributes\n\t\t\t\t\t(instance type, platform, and Availability Zone), and explicitly target the\n\t\t\t\t\tCapacity Reservation. This ensures that only permitted instances can use the reserved capacity. </para>\n            </listitem>\n\t\t       </itemizedlist>\n\t\t       <simpara>Default: <code>open</code>\n         </simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>Indicates the type of instance launches that the Capacity Reservation accepts. The options\n\t\t\tinclude:</p>\n\t\t       <ul>\n            <li>\n               <p>\n                  <code>open</code> - The Capacity Reservation automatically matches all instances that have matching attributes (instance type, platform, \n\t\t\t\tand Availability Zone). Instances that have matching attributes run in the Capacity Reservation automatically without specifying \n\t\t\t\tany additional parameters.</p>\n            </li>\n            <li>\n               <p>\n                  <code>targeted</code> - The Capacity Reservation only accepts instances that have matching attributes\n\t\t\t\t\t(instance type, platform, and Availability Zone), and explicitly target the\n\t\t\t\t\tCapacity Reservation. This ensures that only permitted instances can use the reserved capacity. </p>\n            </li>\n         </ul>\n\t\t       <p>Default: <code>open</code>\n         </p>\n\t     ",
+            "shape_name": "InstanceMatchCriteria"
+          },
+          "TagSpecifications": {
+            "type": "list",
+            "zonbookDocumentation": "\n\t\t       <simpara>The tags to apply to the Capacity Reservation during launch.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>The tags to apply to the Capacity Reservation during launch.</p>\n\t     ",
+            "shape_name": "TagSpecificationList",
+            "members": {
+              "type": "structure",
+              "members": {
+                "ResourceType": {
+                  "type": "string",
+                  "enum": [
+                    "customer-gateway",
+                    "dedicated-host",
+                    "dhcp-options",
+                    "image",
+                    "instance",
+                    "internet-gateway",
+                    "network-acl",
+                    "network-interface",
+                    "reserved-instances",
+                    "route-table",
+                    "snapshot",
+                    "spot-instances-request",
+                    "subnet",
+                    "security-group",
+                    "volume",
+                    "vpc",
+                    "vpn-connection",
+                    "vpn-gateway"
+                  ],
+                  "zonbookDocumentation": "\n\n        <para>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <xref linkend=\"CreateTags\"/>.</para>\n      ",
+                  "documentation": "\n\n        <p>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <a>CreateTags</a>.</p>\n      ",
+                  "shape_name": "ResourceType"
+                },
+                "Tags": {
+                  "type": "list",
+                  "zonbookDocumentation": "\n        <para>The tags to apply to the resource.</para>\n      ",
+                  "documentation": "\n        <p>The tags to apply to the resource.</p>\n      ",
+                  "shape_name": "TagList",
+                  "members": {
+                    "type": "structure",
+                    "members": {
+                      "Key": {
+                        "type": "string",
+                        "zonbookDocumentation": "\n         <para>The key of the tag.</para>\n         <para>Constraints: Tag keys are case-sensitive and accept a maximum of 127 Unicode characters. \n         May not begin with <code>aws:</code>.</para>\n      ",
+                        "documentation": "\n         <p>The key of the tag.</p>\n         <p>Constraints: Tag keys are case-sensitive and accept a maximum of 127 Unicode characters. \n         May not begin with <code>aws:</code>.</p>\n      ",
+                        "shape_name": "String"
+                      },
+                      "Value": {
+                        "type": "string",
+                        "zonbookDocumentation": "\n         <para>The value of the tag.</para>\n         <para>Constraints: Tag values are case-sensitive and accept a maximum of 255 Unicode characters.</para>\n      ",
+                        "documentation": "\n         <p>The value of the tag.</p>\n         <p>Constraints: Tag values are case-sensitive and accept a maximum of 255 Unicode characters.</p>\n      ",
+                        "shape_name": "String"
+                      }
+                    },
+                    "zonbookDocumentation": "\n         <para>Describes a tag.</para>\n      ",
+                    "documentation": "\n         <p>Describes a tag.</p>\n      ",
+                    "shape_name": "Tag",
+                    "xmlname": "Tag"
+                  },
+                  "flattened": true
+                }
+              },
+              "zonbookDocumentation": "\n        <para>The tags to apply to a resource when the resource is being created.</para>\n      ",
+              "documentation": "\n        <p>The tags to apply to a resource when the resource is being created.</p>\n      ",
+              "shape_name": "TagSpecification"
+            },
+            "flattened": true
+          },
+          "DryRun": {
+            "type": "boolean",
+            "zonbookDocumentation": "\n\t\t       <simpara>Checks whether you have the required permissions for the action, without actually making the request, and provides \n\t\t\tan error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, \n\t\t\tit is <code>UnauthorizedOperation</code>.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>Checks whether you have the required permissions for the action, without actually making the request, and provides \n\t\t\tan error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, \n\t\t\tit is <code>UnauthorizedOperation</code>.</p>\n\t     ",
+            "shape_name": "Boolean"
+          }
+        },
+        "shape_name": "CreateCapacityReservationRequest",
+        "documentation": null
+      },
+      "output": {
+        "type": "structure",
+        "members": {
+          "CapacityReservation": {
+            "type": "structure",
+            "members": {
+              "CapacityReservationId": {
+                "type": "string",
+                "zonbookDocumentation": "\n\t\t       <simpara>The ID of the Capacity Reservation.</simpara>\n\t     ",
+                "documentation": "\n\t\t       <p>The ID of the Capacity Reservation.</p>\n\t     ",
+                "shape_name": "String",
+                "xmlname": "capacityReservationId"
+              },
+              "InstanceType": {
+                "type": "string",
+                "zonbookDocumentation": "\n\t\t       <simpara>The type of instance for which the Capacity Reservation reserves capacity.</simpara>\n\t     ",
+                "documentation": "\n\t\t       <p>The type of instance for which the Capacity Reservation reserves capacity.</p>\n\t     ",
+                "shape_name": "String",
+                "xmlname": "instanceType"
+              },
+              "InstancePlatform": {
+                "type": "string",
+                "enum": [
+                  "Linux/UNIX",
+                  "Red Hat Enterprise Linux",
+                  "SUSE Linux",
+                  "Windows",
+                  "Windows with SQL Server",
+                  "Windows with SQL Server Enterprise",
+                  "Windows with SQL Server Standard",
+                  "Windows with SQL Server Web"
+                ],
+                "zonbookDocumentation": "\n\t\t       <simpara>The type of operating system for which the Capacity Reservation reserves capacity.</simpara>\n\t     ",
+                "documentation": "\n\t\t       <p>The type of operating system for which the Capacity Reservation reserves capacity.</p>\n\t     ",
+                "shape_name": "CapacityReservationInstancePlatform",
+                "xmlname": "instancePlatform"
+              },
+              "AvailabilityZone": {
+                "type": "string",
+                "zonbookDocumentation": "\n\t\t       <simpara>The Availability Zone in which the capacity is reserved.</simpara>\n\t     ",
+                "documentation": "\n\t\t       <p>The Availability Zone in which the capacity is reserved.</p>\n\t     ",
+                "shape_name": "String",
+                "xmlname": "availabilityZone"
+              },
+              "Tenancy": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "dedicated"
+                ],
+                "zonbookDocumentation": "\n\t\t       <simpara>Indicates the tenancy of the Capacity Reservation. A Capacity Reservation can have one of the following tenancy settings:</simpara>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n               <para>\n                  <code>default</code> - The Capacity Reservation is created on hardware that is shared with other AWS accounts.</para>\n            </listitem>\n\t\t\t         <listitem>\n               <para>\n                  <code>dedicated</code> - The Capacity Reservation is created on single-tenant hardware that is dedicated to a single AWS account.</para>\n            </listitem>\n\t\t       </itemizedlist>\n\t     ",
+                "documentation": "\n\t\t       <p>Indicates the tenancy of the Capacity Reservation. A Capacity Reservation can have one of the following tenancy settings:</p>\n\t\t       <ul>\n            <li>\n               <p>\n                  <code>default</code> - The Capacity Reservation is created on hardware that is shared with other AWS accounts.</p>\n            </li>\n            <li>\n               <p>\n                  <code>dedicated</code> - The Capacity Reservation is created on single-tenant hardware that is dedicated to a single AWS account.</p>\n            </li>\n         </ul>\n\t     ",
+                "shape_name": "CapacityReservationTenancy",
+                "xmlname": "tenancy"
+              },
+              "TotalInstanceCount": {
+                "type": "integer",
+                "zonbookDocumentation": "\n\t\t       <simpara>The number of instances for which the Capacity Reservation reserves capacity.</simpara>\n\t     ",
+                "documentation": "\n\t\t       <p>The number of instances for which the Capacity Reservation reserves capacity.</p>\n\t     ",
+                "shape_name": "Integer",
+                "xmlname": "totalInstanceCount"
+              },
+              "AvailableInstanceCount": {
+                "type": "integer",
+                "zonbookDocumentation": "\n\t\t       <para>The remaining capacity. Indicates the number of instances that can be launched in the Capacity Reservation.</para>\n\t     ",
+                "documentation": "\n\t\t       <p>The remaining capacity. Indicates the number of instances that can be launched in the Capacity Reservation.</p>\n\t     ",
+                "shape_name": "Integer",
+                "xmlname": "availableInstanceCount"
+              },
+              "EbsOptimized": {
+                "type": "boolean",
+                "zonbookDocumentation": "\n\t\t       <simpara>Indicates whether the Capacity Reservation supports EBS-optimized instances. This optimization provides\n\t\t\tdedicated throughput to Amazon EBS and an optimized configuration stack to provide\n\t\t\toptimal I/O performance. This optimization isn't available with all instance types.\n\t\t\tAdditional usage charges apply when using an EBS- optimized instance.</simpara>\n\t     ",
+                "documentation": "\n\t\t       <p>Indicates whether the Capacity Reservation supports EBS-optimized instances. This optimization provides\n\t\t\tdedicated throughput to Amazon EBS and an optimized configuration stack to provide\n\t\t\toptimal I/O performance. This optimization isn't available with all instance types.\n\t\t\tAdditional usage charges apply when using an EBS- optimized instance.</p>\n\t     ",
+                "shape_name": "Boolean",
+                "xmlname": "ebsOptimized"
+              },
+              "EphemeralStorage": {
+                "type": "boolean",
+                "zonbookDocumentation": "\n\t\t       <simpara>Indicates whether the Capacity Reservation supports instances with temporary, block-level\n\t\t\tstorage.</simpara>\n\t     ",
+                "documentation": "\n\t\t       <p>Indicates whether the Capacity Reservation supports instances with temporary, block-level\n\t\t\tstorage.</p>\n\t     ",
+                "shape_name": "Boolean",
+                "xmlname": "ephemeralStorage"
+              },
+              "State": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "expired",
+                  "cancelled",
+                  "pending",
+                  "failed"
+                ],
+                "zonbookDocumentation": "\n\t\t       <simpara>The current state of the Capacity Reservation. A Capacity Reservation can be in one of the following states:</simpara>\n\t\t\t      <itemizedlist>\n\t\t\t\t        <listitem>\n               <para>\n                  <code>active</code> - The Capacity Reservation is active and the capacity is available for your use.</para>\n            </listitem>\n\t\t\t\t        <listitem>\n               <para>\n                  <code>cancelled</code> - The Capacity Reservation expired automatically at the date and time specified \n\t\t\t\t\tin your request. The reserved capacity is no longer available for your use.</para>\n            </listitem>\n\t\t\t\t        <listitem>\n               <para>\n                  <code>expired</code> - The Capacity Reservation was manually cancelled. The reserved capacity is no\n\t\t\t\t\tlonger available for your use.</para>\n            </listitem>\n\t\t\t\t        <listitem>\n               <para>\n                  <code>pending</code> - The Capacity Reservation request was successful but the capacity \n\t\t\t\t\tprovisioning is still pending.</para>\n            </listitem>\n\t\t\t\t        <listitem>\n               <para>\n                  <code>failed</code> - The Capacity Reservation request has failed. A request might fail \n\t\t\t\t\tdue to invalid request parameters, capacity constraints, or instance limit constraints. \n\t\t\t\t\tFailed requests are retained for 60 minutes.</para>\n            </listitem>\n\t\t\t      </itemizedlist>\n\t\t    ",
+                "documentation": "\n\t\t       <p>The current state of the Capacity Reservation. A Capacity Reservation can be in one of the following states:</p>\n\t\t\t      <ul>\n            <li>\n               <p>\n                  <code>active</code> - The Capacity Reservation is active and the capacity is available for your use.</p>\n            </li>\n            <li>\n               <p>\n                  <code>cancelled</code> - The Capacity Reservation expired automatically at the date and time specified \n\t\t\t\t\tin your request. The reserved capacity is no longer available for your use.</p>\n            </li>\n            <li>\n               <p>\n                  <code>expired</code> - The Capacity Reservation was manually cancelled. The reserved capacity is no\n\t\t\t\t\tlonger available for your use.</p>\n            </li>\n            <li>\n               <p>\n                  <code>pending</code> - The Capacity Reservation request was successful but the capacity \n\t\t\t\t\tprovisioning is still pending.</p>\n            </li>\n            <li>\n               <p>\n                  <code>failed</code> - The Capacity Reservation request has failed. A request might fail \n\t\t\t\t\tdue to invalid request parameters, capacity constraints, or instance limit constraints. \n\t\t\t\t\tFailed requests are retained for 60 minutes.</p>\n            </li>\n         </ul>\n\t\t    ",
+                "shape_name": "CapacityReservationState",
+                "xmlname": "state"
+              },
+              "EndDate": {
+                "type": "timestamp",
+                "zonbookDocumentation": "\n\t\t       <simpara>The date and time at which the Capacity Reservation expires. When a Capacity Reservation expires, the reserved capacity\n\t\t\tis released and you can no longer launch instances into it. The Capacity Reservation's state changes to\n\t\t\t\t<code>expired</code> when it reaches its end date and time.</simpara>\n\t     ",
+                "documentation": "\n\t\t       <p>The date and time at which the Capacity Reservation expires. When a Capacity Reservation expires, the reserved capacity\n\t\t\tis released and you can no longer launch instances into it. The Capacity Reservation's state changes to\n\t\t\t\t<code>expired</code> when it reaches its end date and time.</p>\n\t     ",
+                "shape_name": "DateTime",
+                "xmlname": "endDate"
+              },
+              "EndDateType": {
+                "type": "string",
+                "enum": [
+                  "unlimited",
+                  "limited"
+                ],
+                "zonbookDocumentation": "\n\t\t       <simpara>Indicates the way in which the Capacity Reservation ends. A Capacity Reservation can have one of the following end\n\t\t\ttypes:</simpara>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n               <para>\n                  <code>unlimited</code> - The Capacity Reservation remains active until you explicitly cancel it.</para>\n            </listitem>\n\t\t\t         <listitem>\n               <para>\n                  <code>limited</code> - The Capacity Reservation expires automatically at a specified date and time.</para>\n            </listitem>\n\t\t       </itemizedlist>\n\t     ",
+                "documentation": "\n\t\t       <p>Indicates the way in which the Capacity Reservation ends. A Capacity Reservation can have one of the following end\n\t\t\ttypes:</p>\n\t\t       <ul>\n            <li>\n               <p>\n                  <code>unlimited</code> - The Capacity Reservation remains active until you explicitly cancel it.</p>\n            </li>\n            <li>\n               <p>\n                  <code>limited</code> - The Capacity Reservation expires automatically at a specified date and time.</p>\n            </li>\n         </ul>\n\t     ",
+                "shape_name": "EndDateType",
+                "xmlname": "endDateType"
+              },
+              "InstanceMatchCriteria": {
+                "type": "string",
+                "enum": [
+                  "open",
+                  "targeted"
+                ],
+                "zonbookDocumentation": "\n\t\t       <simpara>Indicates the type of instance launches that the Capacity Reservation accepts. The options\n\t\t\tinclude:</simpara>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n               <para>\n                  <code>open</code> - The Capacity Reservation accepts all instances that have matching attributes (instance type, platform, \n\t\t\t\tand Availability Zone). Instances that have matching attributes launch into the Capacity Reservation automatically without specifying \n\t\t\t\tany additional parameters.</para>\n            </listitem>\n\t\t\t         <listitem>\n               <para>\n                  <code>targeted</code> - The Capacity Reservation only accepts instances that have matching attributes\n\t\t\t\t\t(instance type, platform, and Availability Zone), and explicitly target the\n\t\t\t\t\tCapacity Reservation. This ensures that only permitted instances can use the reserved capacity. </para>\n            </listitem>\n\t\t       </itemizedlist>\n\t     ",
+                "documentation": "\n\t\t       <p>Indicates the type of instance launches that the Capacity Reservation accepts. The options\n\t\t\tinclude:</p>\n\t\t       <ul>\n            <li>\n               <p>\n                  <code>open</code> - The Capacity Reservation accepts all instances that have matching attributes (instance type, platform, \n\t\t\t\tand Availability Zone). Instances that have matching attributes launch into the Capacity Reservation automatically without specifying \n\t\t\t\tany additional parameters.</p>\n            </li>\n            <li>\n               <p>\n                  <code>targeted</code> - The Capacity Reservation only accepts instances that have matching attributes\n\t\t\t\t\t(instance type, platform, and Availability Zone), and explicitly target the\n\t\t\t\t\tCapacity Reservation. This ensures that only permitted instances can use the reserved capacity. </p>\n            </li>\n         </ul>\n\t     ",
+                "shape_name": "InstanceMatchCriteria",
+                "xmlname": "instanceMatchCriteria"
+              },
+              "CreateDate": {
+                "type": "timestamp",
+                "zonbookDocumentation": "\n\t\t       <simpara>The date and time at which the Capacity Reservation was created.</simpara>\n\t     ",
+                "documentation": "\n\t\t       <p>The date and time at which the Capacity Reservation was created.</p>\n\t     ",
+                "shape_name": "DateTime",
+                "xmlname": "createDate"
+              },
+              "Tags": {
+                "type": "list",
+                "zonbookDocumentation": "\n\t\t       <simpara>Any tags assigned to the Capacity Reservation.</simpara>\n\t     ",
+                "documentation": "\n\t\t       <p>Any tags assigned to the Capacity Reservation.</p>\n\t     ",
+                "shape_name": "TagList",
+                "xmlname": "tagSet",
+                "members": {
+                  "type": "structure",
+                  "members": {
+                    "Key": {
+                      "type": "string",
+                      "zonbookDocumentation": "\n         <para>The key of the tag.</para>\n         <para>Constraints: Tag keys are case-sensitive and accept a maximum of 127 Unicode characters. \n         May not begin with <code>aws:</code>.</para>\n      ",
+                      "documentation": "\n         <p>The key of the tag.</p>\n         <p>Constraints: Tag keys are case-sensitive and accept a maximum of 127 Unicode characters. \n         May not begin with <code>aws:</code>.</p>\n      ",
+                      "shape_name": "String",
+                      "xmlname": "key"
+                    },
+                    "Value": {
+                      "type": "string",
+                      "zonbookDocumentation": "\n         <para>The value of the tag.</para>\n         <para>Constraints: Tag values are case-sensitive and accept a maximum of 255 Unicode characters.</para>\n      ",
+                      "documentation": "\n         <p>The value of the tag.</p>\n         <p>Constraints: Tag values are case-sensitive and accept a maximum of 255 Unicode characters.</p>\n      ",
+                      "shape_name": "String",
+                      "xmlname": "value"
+                    }
+                  },
+                  "zonbookDocumentation": "\n         <para>Describes a tag.</para>\n      ",
+                  "documentation": "\n         <p>Describes a tag.</p>\n      ",
+                  "shape_name": "Tag",
+                  "xmlname": "item"
+                }
+              }
+            },
+            "zonbookDocumentation": "\n\t\t       <simpara>Information about the Capacity Reservation.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>Information about the Capacity Reservation.</p>\n\t     ",
+            "shape_name": "CapacityReservation",
+            "xmlname": "capacityReservation"
+          }
+        },
+        "shape_name": "CreateCapacityReservationResult",
+        "documentation": null
+      },
+      "errors": [
+
+      ],
+      "documentation": "\n\t\t       <p>Creates a new Capacity Reservation with the specified attributes.</p> \n\t\t       <p>Capacity Reservations enable you to reserve capacity for your Amazon EC2 instances in a specific Availability Zone for any duration. This \n\t\t\tgives you the flexibility to selectively add capacity reservations and still get the Regional RI discounts for that usage. \n\t\t\tBy creating Capacity Reservations, you ensure that you always have access to Amazon EC2 capacity when you need it, for as long as you need it. \n\t\t\tFor more information, see <a href=\"http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html\">Capacity Reservations</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p>\n\t\t\n\t\t       <p>Your request to create a Capacity Reservation could fail if Amazon EC2 does not have sufficient capacity to\n\t\t\tfulfill the request. If your request fails due to Amazon EC2 capacity constraints, either try\n\t\t\tagain at a later time, try in a different Availability Zone, or request a smaller\n\t\t\tcapacity reservation. If your application is flexible across instance types and sizes,\n\t\t\ttry to create a Capacity Reservation with different instance attributes.</p>\n\t\t\n\t\t       <p>Your request could also fail if the requested quantity exceeds your On-Demand Instance\n\t\t\tlimit for the selected instance type. If your request fails due to limit constraints,\n\t\t\tincrease your On-Demand Instance limit for the required instance type and try again. For\n\t\t\tmore information about increasing your instance limits, see <a href=\"http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html\">Amazon EC2 Service\n\t\t\t\tLimits</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p>  \n\t\t\n\t     "
+    },
+    "DescribeCapacityReservations": {
+      "name": "DescribeCapacityReservations",
+      "input": {
+        "type": "structure",
+        "members": {
+          "CapacityReservationIds": {
+            "type": "list",
+            "zonbookDocumentation": "\n\t\t       <simpara>The ID of the Capacity Reservation.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>The ID of the Capacity Reservation.</p>\n\t     ",
+            "shape_name": "CapacityReservationIdSet",
+            "members": {
+              "type": "string",
+              "shape_name": "String",
+              "documentation": null,
+              "xmlname": "CapacityReservationId"
+            },
+            "flattened": true
+          },
+          "NextToken": {
+            "type": "string",
+            "zonbookDocumentation": "\n\t\t       <simpara>The token to retrieve the next page of results.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>The token to retrieve the next page of results.</p>\n\t     ",
+            "shape_name": "String"
+          },
+          "MaxResults": {
+            "type": "integer",
+            "zonbookDocumentation": "\n\t\t       <simpara>The maximum number of results to return for the request in a single page. The remaining results can be seen by \n\t\t\tsending another request with the returned nextToken value.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>The maximum number of results to return for the request in a single page. The remaining results can be seen by \n\t\t\tsending another request with the returned nextToken value.</p>\n\t     ",
+            "shape_name": "Integer"
+          },
+          "Filters": {
+            "type": "list",
+            "zonbookDocumentation": "\n\t\t       <simpara>One or more filters.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>One or more filters.</p>\n\t     ",
+            "shape_name": "FilterList",
+            "members": {
+              "type": "structure",
+              "members": {
+                "Name": {
+                  "type": "string",
+                  "zonbookDocumentation": "\n         <simpara>The name of the filter. Filter names are case-sensitive.</simpara>\n      ",
+                  "documentation": "\n         <p>The name of the filter. Filter names are case-sensitive.</p>\n      ",
+                  "shape_name": "String"
+                },
+                "Values": {
+                  "type": "list",
+                  "zonbookDocumentation": "\n         <simpara>One or more filter values. Filter values are case-sensitive.</simpara>\n      ",
+                  "documentation": "\n         <p>One or more filter values. Filter values are case-sensitive.</p>\n      ",
+                  "shape_name": "ValueStringList",
+                  "members": {
+                    "type": "string",
+                    "shape_name": "String",
+                    "documentation": null,
+                    "xmlname": "Value"
+                  },
+                  "flattened": true
+                }
+              },
+              "zonbookDocumentation": "\n         <simpara>A filter name and value pair that is used to return a more specific list of results from a describe operation. \n         Filters can be used to match a set of resources by specific criteria, such as tags, attributes, or IDs.\n         The filters supported by a describe operation are documented with the describe operation. For example:</simpara>\n         <itemizedlist>\n            <listitem>\n               <simpara>\n                  <xref linkend=\"DescribeAvailabilityZones\"/>\n               </simpara>\n            </listitem>\n            <listitem>\n               <simpara>\n                  <xref linkend=\"DescribeImages\"/>\n               </simpara>\n            </listitem>\n            <listitem>\n               <simpara>\n                  <xref linkend=\"DescribeInstances\"/>\n               </simpara>\n            </listitem>\n            <listitem>\n               <simpara>\n                  <xref linkend=\"DescribeKeyPairs\"/>\n               </simpara>\n            </listitem>\n            <listitem>\n               <simpara>\n                  <xref linkend=\"DescribeSecurityGroups\"/>\n               </simpara>\n            </listitem>\n            <listitem>\n               <simpara>\n                  <xref linkend=\"DescribeSnapshots\"/>\n               </simpara>\n            </listitem>\n            <listitem>\n               <simpara>\n                  <xref linkend=\"DescribeSubnets\"/>\n               </simpara>\n            </listitem>\n            <listitem>\n               <simpara>\n                  <xref linkend=\"DescribeTags\"/>\n               </simpara>\n            </listitem>\n            <listitem>\n               <simpara>\n                  <xref linkend=\"DescribeVolumes\"/>\n               </simpara>\n            </listitem>\n            <listitem>\n               <simpara>\n                  <xref linkend=\"DescribeVpcs\"/>\n               </simpara>\n            </listitem>\n         </itemizedlist>\n      ",
+              "documentation": "\n         <p>A filter name and value pair that is used to return a more specific list of results from a describe operation. \n         Filters can be used to match a set of resources by specific criteria, such as tags, attributes, or IDs.\n         The filters supported by a describe operation are documented with the describe operation. For example:</p>\n         <ul>\n            <li>\n               <p>\n                  <a>DescribeAvailabilityZones</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a>DescribeImages</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a>DescribeInstances</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a>DescribeKeyPairs</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a>DescribeSecurityGroups</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a>DescribeSnapshots</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a>DescribeSubnets</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a>DescribeTags</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a>DescribeVolumes</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a>DescribeVpcs</a>\n               </p>\n            </li>\n         </ul>\n      ",
+              "shape_name": "Filter",
+              "xmlname": "Filter"
+            },
+            "flattened": true
+          },
+          "DryRun": {
+            "type": "boolean",
+            "zonbookDocumentation": "\n\t\t       <simpara>Checks whether you have the required permissions for the action, without actually making the request, and provides \n\t\t\tan error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, \n\t\t\tit is <code>UnauthorizedOperation</code>.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>Checks whether you have the required permissions for the action, without actually making the request, and provides \n\t\t\tan error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, \n\t\t\tit is <code>UnauthorizedOperation</code>.</p>\n\t     ",
+            "shape_name": "Boolean"
+          }
+        },
+        "shape_name": "DescribeCapacityReservationsRequest",
+        "documentation": null
+      },
+      "output": {
+        "type": "structure",
+        "members": {
+          "NextToken": {
+            "type": "string",
+            "zonbookDocumentation": "\n\t\t       <simpara>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more \n\t\t\tresults to return.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more \n\t\t\tresults to return.</p>\n\t     ",
+            "shape_name": "String",
+            "xmlname": "nextToken"
+          },
+          "CapacityReservations": {
+            "type": "list",
+            "zonbookDocumentation": "\n\t\t       <simpara>Information about the Capacity Reservations.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>Information about the Capacity Reservations.</p>\n\t     ",
+            "shape_name": "CapacityReservationSet",
+            "xmlname": "capacityReservationSet",
+            "members": {
+              "type": "structure",
+              "members": {
+                "CapacityReservationId": {
+                  "type": "string",
+                  "zonbookDocumentation": "\n\t\t       <simpara>The ID of the Capacity Reservation.</simpara>\n\t     ",
+                  "documentation": "\n\t\t       <p>The ID of the Capacity Reservation.</p>\n\t     ",
+                  "shape_name": "String",
+                  "xmlname": "capacityReservationId"
+                },
+                "InstanceType": {
+                  "type": "string",
+                  "zonbookDocumentation": "\n\t\t       <simpara>The type of instance for which the Capacity Reservation reserves capacity.</simpara>\n\t     ",
+                  "documentation": "\n\t\t       <p>The type of instance for which the Capacity Reservation reserves capacity.</p>\n\t     ",
+                  "shape_name": "String",
+                  "xmlname": "instanceType"
+                },
+                "InstancePlatform": {
+                  "type": "string",
+                  "enum": [
+                    "Linux/UNIX",
+                    "Red Hat Enterprise Linux",
+                    "SUSE Linux",
+                    "Windows",
+                    "Windows with SQL Server",
+                    "Windows with SQL Server Enterprise",
+                    "Windows with SQL Server Standard",
+                    "Windows with SQL Server Web"
+                  ],
+                  "zonbookDocumentation": "\n\t\t       <simpara>The type of operating system for which the Capacity Reservation reserves capacity.</simpara>\n\t     ",
+                  "documentation": "\n\t\t       <p>The type of operating system for which the Capacity Reservation reserves capacity.</p>\n\t     ",
+                  "shape_name": "CapacityReservationInstancePlatform",
+                  "xmlname": "instancePlatform"
+                },
+                "AvailabilityZone": {
+                  "type": "string",
+                  "zonbookDocumentation": "\n\t\t       <simpara>The Availability Zone in which the capacity is reserved.</simpara>\n\t     ",
+                  "documentation": "\n\t\t       <p>The Availability Zone in which the capacity is reserved.</p>\n\t     ",
+                  "shape_name": "String",
+                  "xmlname": "availabilityZone"
+                },
+                "Tenancy": {
+                  "type": "string",
+                  "enum": [
+                    "default",
+                    "dedicated"
+                  ],
+                  "zonbookDocumentation": "\n\t\t       <simpara>Indicates the tenancy of the Capacity Reservation. A Capacity Reservation can have one of the following tenancy settings:</simpara>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n               <para>\n                  <code>default</code> - The Capacity Reservation is created on hardware that is shared with other AWS accounts.</para>\n            </listitem>\n\t\t\t         <listitem>\n               <para>\n                  <code>dedicated</code> - The Capacity Reservation is created on single-tenant hardware that is dedicated to a single AWS account.</para>\n            </listitem>\n\t\t       </itemizedlist>\n\t     ",
+                  "documentation": "\n\t\t       <p>Indicates the tenancy of the Capacity Reservation. A Capacity Reservation can have one of the following tenancy settings:</p>\n\t\t       <ul>\n            <li>\n               <p>\n                  <code>default</code> - The Capacity Reservation is created on hardware that is shared with other AWS accounts.</p>\n            </li>\n            <li>\n               <p>\n                  <code>dedicated</code> - The Capacity Reservation is created on single-tenant hardware that is dedicated to a single AWS account.</p>\n            </li>\n         </ul>\n\t     ",
+                  "shape_name": "CapacityReservationTenancy",
+                  "xmlname": "tenancy"
+                },
+                "TotalInstanceCount": {
+                  "type": "integer",
+                  "zonbookDocumentation": "\n\t\t       <simpara>The number of instances for which the Capacity Reservation reserves capacity.</simpara>\n\t     ",
+                  "documentation": "\n\t\t       <p>The number of instances for which the Capacity Reservation reserves capacity.</p>\n\t     ",
+                  "shape_name": "Integer",
+                  "xmlname": "totalInstanceCount"
+                },
+                "AvailableInstanceCount": {
+                  "type": "integer",
+                  "zonbookDocumentation": "\n\t\t       <para>The remaining capacity. Indicates the number of instances that can be launched in the Capacity Reservation.</para>\n\t     ",
+                  "documentation": "\n\t\t       <p>The remaining capacity. Indicates the number of instances that can be launched in the Capacity Reservation.</p>\n\t     ",
+                  "shape_name": "Integer",
+                  "xmlname": "availableInstanceCount"
+                },
+                "EbsOptimized": {
+                  "type": "boolean",
+                  "zonbookDocumentation": "\n\t\t       <simpara>Indicates whether the Capacity Reservation supports EBS-optimized instances. This optimization provides\n\t\t\tdedicated throughput to Amazon EBS and an optimized configuration stack to provide\n\t\t\toptimal I/O performance. This optimization isn't available with all instance types.\n\t\t\tAdditional usage charges apply when using an EBS- optimized instance.</simpara>\n\t     ",
+                  "documentation": "\n\t\t       <p>Indicates whether the Capacity Reservation supports EBS-optimized instances. This optimization provides\n\t\t\tdedicated throughput to Amazon EBS and an optimized configuration stack to provide\n\t\t\toptimal I/O performance. This optimization isn't available with all instance types.\n\t\t\tAdditional usage charges apply when using an EBS- optimized instance.</p>\n\t     ",
+                  "shape_name": "Boolean",
+                  "xmlname": "ebsOptimized"
+                },
+                "EphemeralStorage": {
+                  "type": "boolean",
+                  "zonbookDocumentation": "\n\t\t       <simpara>Indicates whether the Capacity Reservation supports instances with temporary, block-level\n\t\t\tstorage.</simpara>\n\t     ",
+                  "documentation": "\n\t\t       <p>Indicates whether the Capacity Reservation supports instances with temporary, block-level\n\t\t\tstorage.</p>\n\t     ",
+                  "shape_name": "Boolean",
+                  "xmlname": "ephemeralStorage"
+                },
+                "State": {
+                  "type": "string",
+                  "enum": [
+                    "active",
+                    "expired",
+                    "cancelled",
+                    "pending",
+                    "failed"
+                  ],
+                  "zonbookDocumentation": "\n\t\t       <simpara>The current state of the Capacity Reservation. A Capacity Reservation can be in one of the following states:</simpara>\n\t\t\t      <itemizedlist>\n\t\t\t\t        <listitem>\n               <para>\n                  <code>active</code> - The Capacity Reservation is active and the capacity is available for your use.</para>\n            </listitem>\n\t\t\t\t        <listitem>\n               <para>\n                  <code>cancelled</code> - The Capacity Reservation expired automatically at the date and time specified \n\t\t\t\t\tin your request. The reserved capacity is no longer available for your use.</para>\n            </listitem>\n\t\t\t\t        <listitem>\n               <para>\n                  <code>expired</code> - The Capacity Reservation was manually cancelled. The reserved capacity is no\n\t\t\t\t\tlonger available for your use.</para>\n            </listitem>\n\t\t\t\t        <listitem>\n               <para>\n                  <code>pending</code> - The Capacity Reservation request was successful but the capacity \n\t\t\t\t\tprovisioning is still pending.</para>\n            </listitem>\n\t\t\t\t        <listitem>\n               <para>\n                  <code>failed</code> - The Capacity Reservation request has failed. A request might fail \n\t\t\t\t\tdue to invalid request parameters, capacity constraints, or instance limit constraints. \n\t\t\t\t\tFailed requests are retained for 60 minutes.</para>\n            </listitem>\n\t\t\t      </itemizedlist>\n\t\t    ",
+                  "documentation": "\n\t\t       <p>The current state of the Capacity Reservation. A Capacity Reservation can be in one of the following states:</p>\n\t\t\t      <ul>\n            <li>\n               <p>\n                  <code>active</code> - The Capacity Reservation is active and the capacity is available for your use.</p>\n            </li>\n            <li>\n               <p>\n                  <code>cancelled</code> - The Capacity Reservation expired automatically at the date and time specified \n\t\t\t\t\tin your request. The reserved capacity is no longer available for your use.</p>\n            </li>\n            <li>\n               <p>\n                  <code>expired</code> - The Capacity Reservation was manually cancelled. The reserved capacity is no\n\t\t\t\t\tlonger available for your use.</p>\n            </li>\n            <li>\n               <p>\n                  <code>pending</code> - The Capacity Reservation request was successful but the capacity \n\t\t\t\t\tprovisioning is still pending.</p>\n            </li>\n            <li>\n               <p>\n                  <code>failed</code> - The Capacity Reservation request has failed. A request might fail \n\t\t\t\t\tdue to invalid request parameters, capacity constraints, or instance limit constraints. \n\t\t\t\t\tFailed requests are retained for 60 minutes.</p>\n            </li>\n         </ul>\n\t\t    ",
+                  "shape_name": "CapacityReservationState",
+                  "xmlname": "state"
+                },
+                "EndDate": {
+                  "type": "timestamp",
+                  "zonbookDocumentation": "\n\t\t       <simpara>The date and time at which the Capacity Reservation expires. When a Capacity Reservation expires, the reserved capacity\n\t\t\tis released and you can no longer launch instances into it. The Capacity Reservation's state changes to\n\t\t\t\t<code>expired</code> when it reaches its end date and time.</simpara>\n\t     ",
+                  "documentation": "\n\t\t       <p>The date and time at which the Capacity Reservation expires. When a Capacity Reservation expires, the reserved capacity\n\t\t\tis released and you can no longer launch instances into it. The Capacity Reservation's state changes to\n\t\t\t\t<code>expired</code> when it reaches its end date and time.</p>\n\t     ",
+                  "shape_name": "DateTime",
+                  "xmlname": "endDate"
+                },
+                "EndDateType": {
+                  "type": "string",
+                  "enum": [
+                    "unlimited",
+                    "limited"
+                  ],
+                  "zonbookDocumentation": "\n\t\t       <simpara>Indicates the way in which the Capacity Reservation ends. A Capacity Reservation can have one of the following end\n\t\t\ttypes:</simpara>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n               <para>\n                  <code>unlimited</code> - The Capacity Reservation remains active until you explicitly cancel it.</para>\n            </listitem>\n\t\t\t         <listitem>\n               <para>\n                  <code>limited</code> - The Capacity Reservation expires automatically at a specified date and time.</para>\n            </listitem>\n\t\t       </itemizedlist>\n\t     ",
+                  "documentation": "\n\t\t       <p>Indicates the way in which the Capacity Reservation ends. A Capacity Reservation can have one of the following end\n\t\t\ttypes:</p>\n\t\t       <ul>\n            <li>\n               <p>\n                  <code>unlimited</code> - The Capacity Reservation remains active until you explicitly cancel it.</p>\n            </li>\n            <li>\n               <p>\n                  <code>limited</code> - The Capacity Reservation expires automatically at a specified date and time.</p>\n            </li>\n         </ul>\n\t     ",
+                  "shape_name": "EndDateType",
+                  "xmlname": "endDateType"
+                },
+                "InstanceMatchCriteria": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "targeted"
+                  ],
+                  "zonbookDocumentation": "\n\t\t       <simpara>Indicates the type of instance launches that the Capacity Reservation accepts. The options\n\t\t\tinclude:</simpara>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n               <para>\n                  <code>open</code> - The Capacity Reservation accepts all instances that have matching attributes (instance type, platform, \n\t\t\t\tand Availability Zone). Instances that have matching attributes launch into the Capacity Reservation automatically without specifying \n\t\t\t\tany additional parameters.</para>\n            </listitem>\n\t\t\t         <listitem>\n               <para>\n                  <code>targeted</code> - The Capacity Reservation only accepts instances that have matching attributes\n\t\t\t\t\t(instance type, platform, and Availability Zone), and explicitly target the\n\t\t\t\t\tCapacity Reservation. This ensures that only permitted instances can use the reserved capacity. </para>\n            </listitem>\n\t\t       </itemizedlist>\n\t     ",
+                  "documentation": "\n\t\t       <p>Indicates the type of instance launches that the Capacity Reservation accepts. The options\n\t\t\tinclude:</p>\n\t\t       <ul>\n            <li>\n               <p>\n                  <code>open</code> - The Capacity Reservation accepts all instances that have matching attributes (instance type, platform, \n\t\t\t\tand Availability Zone). Instances that have matching attributes launch into the Capacity Reservation automatically without specifying \n\t\t\t\tany additional parameters.</p>\n            </li>\n            <li>\n               <p>\n                  <code>targeted</code> - The Capacity Reservation only accepts instances that have matching attributes\n\t\t\t\t\t(instance type, platform, and Availability Zone), and explicitly target the\n\t\t\t\t\tCapacity Reservation. This ensures that only permitted instances can use the reserved capacity. </p>\n            </li>\n         </ul>\n\t     ",
+                  "shape_name": "InstanceMatchCriteria",
+                  "xmlname": "instanceMatchCriteria"
+                },
+                "CreateDate": {
+                  "type": "timestamp",
+                  "zonbookDocumentation": "\n\t\t       <simpara>The date and time at which the Capacity Reservation was created.</simpara>\n\t     ",
+                  "documentation": "\n\t\t       <p>The date and time at which the Capacity Reservation was created.</p>\n\t     ",
+                  "shape_name": "DateTime",
+                  "xmlname": "createDate"
+                },
+                "Tags": {
+                  "type": "list",
+                  "zonbookDocumentation": "\n\t\t       <simpara>Any tags assigned to the Capacity Reservation.</simpara>\n\t     ",
+                  "documentation": "\n\t\t       <p>Any tags assigned to the Capacity Reservation.</p>\n\t     ",
+                  "shape_name": "TagList",
+                  "xmlname": "tagSet",
+                  "members": {
+                    "type": "structure",
+                    "members": {
+                      "Key": {
+                        "type": "string",
+                        "zonbookDocumentation": "\n         <para>The key of the tag.</para>\n         <para>Constraints: Tag keys are case-sensitive and accept a maximum of 127 Unicode characters. \n         May not begin with <code>aws:</code>.</para>\n      ",
+                        "documentation": "\n         <p>The key of the tag.</p>\n         <p>Constraints: Tag keys are case-sensitive and accept a maximum of 127 Unicode characters. \n         May not begin with <code>aws:</code>.</p>\n      ",
+                        "shape_name": "String",
+                        "xmlname": "key"
+                      },
+                      "Value": {
+                        "type": "string",
+                        "zonbookDocumentation": "\n         <para>The value of the tag.</para>\n         <para>Constraints: Tag values are case-sensitive and accept a maximum of 255 Unicode characters.</para>\n      ",
+                        "documentation": "\n         <p>The value of the tag.</p>\n         <p>Constraints: Tag values are case-sensitive and accept a maximum of 255 Unicode characters.</p>\n      ",
+                        "shape_name": "String",
+                        "xmlname": "value"
+                      }
+                    },
+                    "zonbookDocumentation": "\n         <para>Describes a tag.</para>\n      ",
+                    "documentation": "\n         <p>Describes a tag.</p>\n      ",
+                    "shape_name": "Tag",
+                    "xmlname": "item"
+                  }
+                }
+              },
+              "zonbookDocumentation": "\n\t\t       <simpara>Describes a Capacity Reservation.</simpara>\n\t     ",
+              "documentation": "\n\t\t       <p>Describes a Capacity Reservation.</p>\n\t     ",
+              "shape_name": "CapacityReservation",
+              "xmlname": "item"
+            }
+          }
+        },
+        "shape_name": "DescribeCapacityReservationsResult",
+        "documentation": null
+      },
+      "errors": [
+
+      ],
+      "documentation": "\n\t\t       <p>Describes one or more of your Capacity Reservations. The results describe only the Capacity Reservations in the AWS\n\t\t\tRegion that you're currently using.</p>\n\t     "
+    },
+    "ModifyCapacityReservation": {
+      "name": "ModifyCapacityReservation",
+      "input": {
+        "type": "structure",
+        "members": {
+          "CapacityReservationId": {
+            "type": "string",
+            "zonbookDocumentation": "\n\t\t       <simpara>The ID of the Capacity Reservation.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>The ID of the Capacity Reservation.</p>\n\t     ",
+            "required": true,
+            "shape_name": "String"
+          },
+          "InstanceCount": {
+            "type": "integer",
+            "zonbookDocumentation": "\n\t\t       <simpara>The number of instances for which to reserve capacity.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>The number of instances for which to reserve capacity.</p>\n\t     ",
+            "shape_name": "Integer"
+          },
+          "EndDate": {
+            "type": "timestamp",
+            "zonbookDocumentation": "\n\t\t       <simpara>The date and time at which the Capacity Reservation expires. When a Capacity Reservation expires, the reserved capacity\n\t\t\tis released and you can no longer launch instances into it. The Capacity Reservation's state changes to\n\t\t\t\t<code>expired</code> when it reaches its end date and time.</simpara>\n\t\t       <simpara>The Capacity Reservation is cancelled within an hour from the specified time. For example, if you specify \n\t\t\t5/31/2019, 13:30:55, the Capacity Reservation is guaranteed to end between 13:30:55 and 14:30:55 on 5/31/2019.</simpara>\n\t\t       <simpara>You must provide an <code>EndDate</code> value if <code>EndDateType</code> is\n\t\t\t\t<code>limited</code>. Omit <code>EndDate</code> if <code>EndDateType</code> is\n\t\t\t\t<code>unlimited</code>.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>The date and time at which the Capacity Reservation expires. When a Capacity Reservation expires, the reserved capacity\n\t\t\tis released and you can no longer launch instances into it. The Capacity Reservation's state changes to\n\t\t\t\t<code>expired</code> when it reaches its end date and time.</p>\n\t\t       <p>The Capacity Reservation is cancelled within an hour from the specified time. For example, if you specify \n\t\t\t5/31/2019, 13:30:55, the Capacity Reservation is guaranteed to end between 13:30:55 and 14:30:55 on 5/31/2019.</p>\n\t\t       <p>You must provide an <code>EndDate</code> value if <code>EndDateType</code> is\n\t\t\t\t<code>limited</code>. Omit <code>EndDate</code> if <code>EndDateType</code> is\n\t\t\t\t<code>unlimited</code>.</p>\n\t     ",
+            "shape_name": "DateTime"
+          },
+          "EndDateType": {
+            "type": "string",
+            "enum": [
+              "unlimited",
+              "limited"
+            ],
+            "zonbookDocumentation": "\n\t\t       <simpara>Indicates the way in which the Capacity Reservation ends. A Capacity Reservation can have one of the following end\n\t\t\ttypes:</simpara>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n               <para>\n                  <code>unlimited</code> - The Capacity Reservation remains active until you explicitly cancel it. Do not\n\t\t\t\t\tprovide an <code>EndDate</code> value if <code>EndDateType</code> is\n\t\t\t\t\t\t<code>unlimited</code>.</para>\n            </listitem>\n\t\t\t         <listitem>\n               <para>\n                  <code>limited</code> - The Capacity Reservation expires automatically at a specified date and time. You must\n\t\t\t\t\tprovide an <code>EndDate</code> value if <code>EndDateType</code> is\n\t\t\t\t\t\t<code>limited</code>.</para>\n            </listitem>\n\t\t       </itemizedlist>\n\t     ",
+            "documentation": "\n\t\t       <p>Indicates the way in which the Capacity Reservation ends. A Capacity Reservation can have one of the following end\n\t\t\ttypes:</p>\n\t\t       <ul>\n            <li>\n               <p>\n                  <code>unlimited</code> - The Capacity Reservation remains active until you explicitly cancel it. Do not\n\t\t\t\t\tprovide an <code>EndDate</code> value if <code>EndDateType</code> is\n\t\t\t\t\t\t<code>unlimited</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>limited</code> - The Capacity Reservation expires automatically at a specified date and time. You must\n\t\t\t\t\tprovide an <code>EndDate</code> value if <code>EndDateType</code> is\n\t\t\t\t\t\t<code>limited</code>.</p>\n            </li>\n         </ul>\n\t     ",
+            "shape_name": "EndDateType"
+          },
+          "DryRun": {
+            "type": "boolean",
+            "zonbookDocumentation": "\n\t\t       <simpara>Checks whether you have the required permissions for the action, without actually making the request, and provides \n\t\t\tan error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, \n\t\t\tit is <code>UnauthorizedOperation</code>.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>Checks whether you have the required permissions for the action, without actually making the request, and provides \n\t\t\tan error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, \n\t\t\tit is <code>UnauthorizedOperation</code>.</p>\n\t     ",
+            "shape_name": "Boolean"
+          }
+        },
+        "shape_name": "ModifyCapacityReservationRequest",
+        "documentation": null
+      },
+      "output": {
+        "type": "structure",
+        "members": {
+          "Return": {
+            "type": "boolean",
+            "zonbookDocumentation": "\n\t\t       <simpara>Information about the Capacity Reservation.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>Information about the Capacity Reservation.</p>\n\t     ",
+            "shape_name": "Boolean",
+            "xmlname": "return"
+          }
+        },
+        "shape_name": "ModifyCapacityReservationResult",
+        "documentation": null
+      },
+      "errors": [
+
+      ],
+      "documentation": "\n\t\t       <p>Modifies a Capacity Reservation's capacity and the conditions under which it is to be released. You\n\t\t\tcannot change a Capacity Reservation's instance type, EBS optimization, instance store settings,\n\t\t\tplatform, Availability Zone, or instance eligibility. If you need to modify any of these\n\t\t\tattributes, we recommend that you cancel the Capacity Reservation, and then create a new one with\n\t\t\tthe required attributes.</p>\n\t     "
+    },
+    "CancelCapacityReservation": {
+      "name": "CancelCapacityReservation",
+      "input": {
+        "type": "structure",
+        "members": {
+          "CapacityReservationId": {
+            "type": "string",
+            "zonbookDocumentation": "\n\t\t       <simpara>The ID of the Capacity Reservation to be cancelled.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>The ID of the Capacity Reservation to be cancelled.</p>\n\t     ",
+            "required": true,
+            "shape_name": "String"
+          },
+          "DryRun": {
+            "type": "boolean",
+            "zonbookDocumentation": "\n\t\t       <simpara>Checks whether you have the required permissions for the action, without actually making the request, and provides \n\t\t\tan error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, \n\t\t\tit is <code>UnauthorizedOperation</code>.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>Checks whether you have the required permissions for the action, without actually making the request, and provides \n\t\t\tan error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, \n\t\t\tit is <code>UnauthorizedOperation</code>.</p>\n\t     ",
+            "shape_name": "Boolean"
+          }
+        },
+        "shape_name": "CancelCapacityReservationRequest",
+        "documentation": null
+      },
+      "output": {
+        "type": "structure",
+        "members": {
+          "Return": {
+            "type": "boolean",
+            "zonbookDocumentation": "\n\t\t       <simpara>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</p>\n\t     ",
+            "shape_name": "Boolean",
+            "xmlname": "return"
+          }
+        },
+        "shape_name": "CancelCapacityReservationResult",
+        "documentation": null
+      },
+      "errors": [
+
+      ],
+      "documentation": "\n\t\t       <p>Cancels the specified Capacity Reservation, releases the reserved capacity, and changes the Capacity Reservation's state to\n\t\t\t<code>cancelled</code>.</p>\n\t\t       <p>Instances running in the reserved capacity continue running until you stop them. Stopped\n\t\t\tinstances that target the Capacity Reservation can no longer launch. Modify these instances to either\n\t\t\ttarget a different Capacity Reservation, launch On-Demand Instance capacity, or run in any open Capacity Reservation\n\t\t\tthat has matching attributes and sufficient capacity.</p>\n\t     "
+    },
+    "ModifyInstanceCapacityReservationAttributes": {
+      "name": "ModifyInstanceCapacityReservationAttributes",
+      "input": {
+        "type": "structure",
+        "members": {
+          "InstanceId": {
+            "type": "string",
+            "zonbookDocumentation": "\n\t\t       <simpara>The ID of the instance to be modified.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>The ID of the instance to be modified.</p>\n\t     ",
+            "required": true,
+            "shape_name": "String"
+          },
+          "CapacityReservationSpecification": {
+            "type": "structure",
+            "members": {
+              "CapacityReservationPreference": {
+                "type": "string",
+                "enum": [
+                  "open",
+                  "none"
+                ],
+                "zonbookDocumentation": "\n\t\t       <simpara>Indicates the instance's Capacity Reservation preferences. Possible preferences include:</simpara>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n               <para>\n                  <code>open</code> - The instance can run in any <code>open</code> Capacity Reservation that has matching attributes \n\t\t\t\t(instance type, platform, Availability Zone).</para>\n            </listitem>\n\t\t\t         <listitem>\n               <para>\n                  <code>none</code> - The instance avoids running in a Capacity Reservation even if one is available. The\n\t\t\t\t\tinstance runs as an On-Demand Instance.</para>\n            </listitem>\n\t\t       </itemizedlist>\n\t     ",
+                "documentation": "\n\t\t       <p>Indicates the instance's Capacity Reservation preferences. Possible preferences include:</p>\n\t\t       <ul>\n            <li>\n               <p>\n                  <code>open</code> - The instance can run in any <code>open</code> Capacity Reservation that has matching attributes \n\t\t\t\t(instance type, platform, Availability Zone).</p>\n            </li>\n            <li>\n               <p>\n                  <code>none</code> - The instance avoids running in a Capacity Reservation even if one is available. The\n\t\t\t\t\tinstance runs as an On-Demand Instance.</p>\n            </li>\n         </ul>\n\t     ",
+                "shape_name": "CapacityReservationPreference"
+              },
+              "CapacityReservationTarget": {
+                "type": "structure",
+                "members": {
+                  "CapacityReservationId": {
+                    "type": "string",
+                    "zonbookDocumentation": "\n\t\t       <simpara>The ID of the Capacity Reservation.</simpara>\n\t     ",
+                    "documentation": "\n\t\t       <p>The ID of the Capacity Reservation.</p>\n\t     ",
+                    "shape_name": "String"
+                  }
+                },
+                "zonbookDocumentation": "\n\t\t       <simpara>Information about the target Capacity Reservation.</simpara>\n\t     ",
+                "documentation": "\n\t\t       <p>Information about the target Capacity Reservation.</p>\n\t     ",
+                "shape_name": "CapacityReservationTarget"
+              }
+            },
+            "zonbookDocumentation": "\n\t\t       <simpara>Information about the Capacity Reservation targeting option.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>Information about the Capacity Reservation targeting option.</p>\n\t     ",
+            "required": true,
+            "shape_name": "CapacityReservationSpecification"
+          },
+          "DryRun": {
+            "type": "boolean",
+            "zonbookDocumentation": "\n\t\t       <simpara>Checks whether you have the required permissions for the action, without actually making the request, and provides \n\t\t\tan error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, \n\t\t\tit is <code>UnauthorizedOperation</code>.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>Checks whether you have the required permissions for the action, without actually making the request, and provides \n\t\t\tan error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, \n\t\t\tit is <code>UnauthorizedOperation</code>.</p>\n\t     ",
+            "shape_name": "Boolean"
+          }
+        },
+        "shape_name": "ModifyInstanceCapacityReservationAttributesRequest",
+        "documentation": null
+      },
+      "output": {
+        "type": "structure",
+        "members": {
+          "Return": {
+            "type": "boolean",
+            "zonbookDocumentation": "\n\t\t       <simpara>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</p>\n\t     ",
+            "shape_name": "Boolean",
+            "xmlname": "return"
+          }
+        },
+        "shape_name": "ModifyInstanceCapacityReservationAttributesResult",
+        "documentation": null
+      },
+      "errors": [
+
+      ],
+      "documentation": "\n\t\t       <p>Modifies the Capacity Reservation settings for a stopped instance. Use this action to configure an\n\t\t\tinstance to target a specific Capacity Reservation, run in any <code>open</code> Capacity Reservation with matching\n\t\t\tattributes, or run On-Demand Instance capacity.</p>\n\t     "
+    },
     "DescribeVpcClassicLinkDnsSupport": {
       "name": "DescribeVpcClassicLinkDnsSupport",
       "input": {
@@ -5936,8 +6735,8 @@
                     "vpn-connection",
                     "vpn-gateway"
                   ],
-                  "zonbookDocumentation": "\n        <para>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <xref linkend=\"CreateTags\"/>.</para>\n      ",
-                  "documentation": "\n        <p>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <a>CreateTags</a>.</p>\n      ",
+                  "zonbookDocumentation": "\n\n        <para>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <xref linkend=\"CreateTags\"/>.</para>\n      ",
+                  "documentation": "\n\n        <p>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <a>CreateTags</a>.</p>\n      ",
                   "shape_name": "ResourceType"
                 },
                 "Tags": {
@@ -7467,8 +8266,8 @@
           },
           "AvailabilityZone": {
             "type": "string",
-            "zonbookDocumentation": "\n\n        <simpara>The Availability Zone for the Dedicated Hosts.</simpara>\n      ",
-            "documentation": "\n\n        <p>The Availability Zone for the Dedicated Hosts.</p>\n      ",
+            "zonbookDocumentation": "\n        <simpara>The Availability Zone for the Dedicated Hosts.</simpara>\n      ",
+            "documentation": "\n        <p>The Availability Zone for the Dedicated Hosts.</p>\n      ",
             "required": true,
             "shape_name": "String"
           },
@@ -7522,8 +8321,8 @@
                     "vpn-connection",
                     "vpn-gateway"
                   ],
-                  "zonbookDocumentation": "\n        <para>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <xref linkend=\"CreateTags\"/>.</para>\n      ",
-                  "documentation": "\n        <p>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <a>CreateTags</a>.</p>\n      ",
+                  "zonbookDocumentation": "\n\n        <para>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <xref linkend=\"CreateTags\"/>.</para>\n      ",
+                  "documentation": "\n\n        <p>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <a>CreateTags</a>.</p>\n      ",
                   "shape_name": "ResourceType"
                 },
                 "Tags": {
@@ -7583,8 +8382,8 @@
             }
           }
         },
-        "zonbookDocumentation": "\n        <simpara>Contains the output of AllocateHosts.</simpara>\n\n      ",
-        "documentation": "\n        <p>Contains the output of AllocateHosts.</p>\n\n      ",
+        "zonbookDocumentation": "\n        <simpara>Contains the output of AllocateHosts.</simpara>\n      ",
+        "documentation": "\n        <p>Contains the output of AllocateHosts.</p>\n      ",
         "shape_name": "AllocateHostsResult"
       },
       "errors": [
@@ -14085,6 +14884,49 @@
                         "documentation": "\n        <p>The CPU options for the instance.</p>\n      ",
                         "shape_name": "CpuOptions",
                         "xmlname": "cpuOptions"
+                      },
+                      "CapacityReservationId": {
+                        "type": "string",
+                        "zonbookDocumentation": "\n\t\t       <simpara>The ID of the Capacity Reservation.</simpara>\n\t     ",
+                        "documentation": "\n\t\t       <p>The ID of the Capacity Reservation.</p>\n\t     ",
+                        "shape_name": "String",
+                        "xmlname": "capacityReservationId"
+                      },
+                      "CapacityReservationSpecification": {
+                        "type": "structure",
+                        "members": {
+                          "CapacityReservationPreference": {
+                            "type": "string",
+                            "enum": [
+                              "open",
+                              "none"
+                            ],
+                            "zonbookDocumentation": "\n\t\t       <simpara>Describes the instance's Capacity Reservation preferences. Possible preferences include:</simpara>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n               <para>\n                  <code>open</code> - The instance can run in any <code>open</code> Capacity Reservation that has matching attributes \n\t\t\t\t(instance type, platform, Availability Zone).</para>\n            </listitem>\n\t\t\t         <listitem>\n               <para>\n                  <code>none</code> - The instance avoids running in a Capacity Reservation even if one is available. The instance \n\t\t\t\truns in On-Demand capacity.</para>\n            </listitem>\n\t\t       </itemizedlist>\n\t     ",
+                            "documentation": "\n\t\t       <p>Describes the instance's Capacity Reservation preferences. Possible preferences include:</p>\n\t\t       <ul>\n            <li>\n               <p>\n                  <code>open</code> - The instance can run in any <code>open</code> Capacity Reservation that has matching attributes \n\t\t\t\t(instance type, platform, Availability Zone).</p>\n            </li>\n            <li>\n               <p>\n                  <code>none</code> - The instance avoids running in a Capacity Reservation even if one is available. The instance \n\t\t\t\truns in On-Demand capacity.</p>\n            </li>\n         </ul>\n\t     ",
+                            "shape_name": "CapacityReservationPreference",
+                            "xmlname": "capacityReservationPreference"
+                          },
+                          "CapacityReservationTarget": {
+                            "type": "structure",
+                            "members": {
+                              "CapacityReservationId": {
+                                "type": "string",
+                                "zonbookDocumentation": "\n\t\t       <simpara>The ID of the Capacity Reservation.</simpara>\n\t     ",
+                                "documentation": "\n\t\t       <p>The ID of the Capacity Reservation.</p>\n\t     ",
+                                "shape_name": "String",
+                                "xmlname": "capacityReservationId"
+                              }
+                            },
+                            "zonbookDocumentation": "\n\t\t       <simpara>Information about the targeted Capacity Reservation.</simpara>\n\t     ",
+                            "documentation": "\n\t\t       <p>Information about the targeted Capacity Reservation.</p>\n\t     ",
+                            "shape_name": "CapacityReservationTargetResponse",
+                            "xmlname": "capacityReservationTarget"
+                          }
+                        },
+                        "zonbookDocumentation": "\n\t\t       <simpara>Information about the Capacity Reservation targeting option.</simpara>\n\t     ",
+                        "documentation": "\n\t\t       <p>Information about the Capacity Reservation targeting option.</p>\n\t     ",
+                        "shape_name": "CapacityReservationSpecificationResponse",
+                        "xmlname": "capacityReservationSpecification"
                       }
                     },
                     "zonbookDocumentation": "\n        <simpara>Describes an instance.</simpara>\n      ",
@@ -16222,8 +17064,8 @@
                     "vpn-connection",
                     "vpn-gateway"
                   ],
-                  "zonbookDocumentation": "\n        <para>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <xref linkend=\"CreateTags\"/>.</para>\n      ",
-                  "documentation": "\n        <p>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <a>CreateTags</a>.</p>\n      ",
+                  "zonbookDocumentation": "\n\n        <para>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <xref linkend=\"CreateTags\"/>.</para>\n      ",
+                  "documentation": "\n\n        <p>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <a>CreateTags</a>.</p>\n      ",
                   "shape_name": "ResourceType"
                 },
                 "Tags": {
@@ -16386,6 +17228,38 @@
             "zonbookDocumentation": "\n        <simpara>The CPU options for the instance. For more information, see <ulink type=\"documentation\" url=\"AWSEC2/latest/UserGuide/instance-optimize-cpu.html\">Optimizing CPU Options</ulink> in the <emphasis>Amazon Elastic Compute Cloud User\n                Guide</emphasis>.</simpara>\n      ",
             "documentation": "\n        <p>The CPU options for the instance. For more information, see <a href=\"http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-optimize-cpu.html\">Optimizing CPU Options</a> in the <i>Amazon Elastic Compute Cloud User\n                Guide</i>.</p>\n      ",
             "shape_name": "CpuOptionsRequest"
+          },
+          "CapacityReservationSpecification": {
+            "type": "structure",
+            "members": {
+              "CapacityReservationPreference": {
+                "type": "string",
+                "enum": [
+                  "open",
+                  "none"
+                ],
+                "zonbookDocumentation": "\n\t\t       <simpara>Indicates the instance's Capacity Reservation preferences. Possible preferences include:</simpara>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n               <para>\n                  <code>open</code> - The instance can run in any <code>open</code> Capacity Reservation that has matching attributes \n\t\t\t\t(instance type, platform, Availability Zone).</para>\n            </listitem>\n\t\t\t         <listitem>\n               <para>\n                  <code>none</code> - The instance avoids running in a Capacity Reservation even if one is available. The\n\t\t\t\t\tinstance runs as an On-Demand Instance.</para>\n            </listitem>\n\t\t       </itemizedlist>\n\t     ",
+                "documentation": "\n\t\t       <p>Indicates the instance's Capacity Reservation preferences. Possible preferences include:</p>\n\t\t       <ul>\n            <li>\n               <p>\n                  <code>open</code> - The instance can run in any <code>open</code> Capacity Reservation that has matching attributes \n\t\t\t\t(instance type, platform, Availability Zone).</p>\n            </li>\n            <li>\n               <p>\n                  <code>none</code> - The instance avoids running in a Capacity Reservation even if one is available. The\n\t\t\t\t\tinstance runs as an On-Demand Instance.</p>\n            </li>\n         </ul>\n\t     ",
+                "shape_name": "CapacityReservationPreference"
+              },
+              "CapacityReservationTarget": {
+                "type": "structure",
+                "members": {
+                  "CapacityReservationId": {
+                    "type": "string",
+                    "zonbookDocumentation": "\n\t\t       <simpara>The ID of the Capacity Reservation.</simpara>\n\t     ",
+                    "documentation": "\n\t\t       <p>The ID of the Capacity Reservation.</p>\n\t     ",
+                    "shape_name": "String"
+                  }
+                },
+                "zonbookDocumentation": "\n\t\t       <simpara>Information about the target Capacity Reservation.</simpara>\n\t     ",
+                "documentation": "\n\t\t       <p>Information about the target Capacity Reservation.</p>\n\t     ",
+                "shape_name": "CapacityReservationTarget"
+              }
+            },
+            "zonbookDocumentation": "\n\t\t       <simpara>Information about the Capacity Reservation targeting option.</simpara>\n\t     ",
+            "documentation": "\n\t\t       <p>Information about the Capacity Reservation targeting option.</p>\n\t     ",
+            "shape_name": "CapacityReservationSpecification"
           }
         },
         "zonbookDocumentation": "\n        <simpara>Contains the parameters for RunInstances.</simpara>\n      ",
@@ -17483,6 +18357,49 @@
                   "documentation": "\n        <p>The CPU options for the instance.</p>\n      ",
                   "shape_name": "CpuOptions",
                   "xmlname": "cpuOptions"
+                },
+                "CapacityReservationId": {
+                  "type": "string",
+                  "zonbookDocumentation": "\n\t\t       <simpara>The ID of the Capacity Reservation.</simpara>\n\t     ",
+                  "documentation": "\n\t\t       <p>The ID of the Capacity Reservation.</p>\n\t     ",
+                  "shape_name": "String",
+                  "xmlname": "capacityReservationId"
+                },
+                "CapacityReservationSpecification": {
+                  "type": "structure",
+                  "members": {
+                    "CapacityReservationPreference": {
+                      "type": "string",
+                      "enum": [
+                        "open",
+                        "none"
+                      ],
+                      "zonbookDocumentation": "\n\t\t       <simpara>Describes the instance's Capacity Reservation preferences. Possible preferences include:</simpara>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n               <para>\n                  <code>open</code> - The instance can run in any <code>open</code> Capacity Reservation that has matching attributes \n\t\t\t\t(instance type, platform, Availability Zone).</para>\n            </listitem>\n\t\t\t         <listitem>\n               <para>\n                  <code>none</code> - The instance avoids running in a Capacity Reservation even if one is available. The instance \n\t\t\t\truns in On-Demand capacity.</para>\n            </listitem>\n\t\t       </itemizedlist>\n\t     ",
+                      "documentation": "\n\t\t       <p>Describes the instance's Capacity Reservation preferences. Possible preferences include:</p>\n\t\t       <ul>\n            <li>\n               <p>\n                  <code>open</code> - The instance can run in any <code>open</code> Capacity Reservation that has matching attributes \n\t\t\t\t(instance type, platform, Availability Zone).</p>\n            </li>\n            <li>\n               <p>\n                  <code>none</code> - The instance avoids running in a Capacity Reservation even if one is available. The instance \n\t\t\t\truns in On-Demand capacity.</p>\n            </li>\n         </ul>\n\t     ",
+                      "shape_name": "CapacityReservationPreference",
+                      "xmlname": "capacityReservationPreference"
+                    },
+                    "CapacityReservationTarget": {
+                      "type": "structure",
+                      "members": {
+                        "CapacityReservationId": {
+                          "type": "string",
+                          "zonbookDocumentation": "\n\t\t       <simpara>The ID of the Capacity Reservation.</simpara>\n\t     ",
+                          "documentation": "\n\t\t       <p>The ID of the Capacity Reservation.</p>\n\t     ",
+                          "shape_name": "String",
+                          "xmlname": "capacityReservationId"
+                        }
+                      },
+                      "zonbookDocumentation": "\n\t\t       <simpara>Information about the targeted Capacity Reservation.</simpara>\n\t     ",
+                      "documentation": "\n\t\t       <p>Information about the targeted Capacity Reservation.</p>\n\t     ",
+                      "shape_name": "CapacityReservationTargetResponse",
+                      "xmlname": "capacityReservationTarget"
+                    }
+                  },
+                  "zonbookDocumentation": "\n\t\t       <simpara>Information about the Capacity Reservation targeting option.</simpara>\n\t     ",
+                  "documentation": "\n\t\t       <p>Information about the Capacity Reservation targeting option.</p>\n\t     ",
+                  "shape_name": "CapacityReservationSpecificationResponse",
+                  "xmlname": "capacityReservationSpecification"
                 }
               },
               "zonbookDocumentation": "\n        <simpara>Describes an instance.</simpara>\n      ",
@@ -19394,6 +20311,38 @@
                 "zonbookDocumentation": "\n\t\t       <simpara>The CPU options for the instance. For more information, see <ulink type=\"documentation\" url=\"AWSEC2/latest/UserGuide/instance-optimize-cpu.html\">Optimizing CPU Options</ulink> in the <emphasis>Amazon Elastic Compute Cloud User\n\t\t\t\tGuide</emphasis>.</simpara>\n\t     ",
                 "documentation": "\n\t\t       <p>The CPU options for the instance. For more information, see <a href=\"http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-optimize-cpu.html\">Optimizing CPU Options</a> in the <i>Amazon Elastic Compute Cloud User\n\t\t\t\tGuide</i>.</p>\n\t     ",
                 "shape_name": "LaunchTemplateCpuOptionsRequest"
+              },
+              "CapacityReservationSpecification": {
+                "type": "structure",
+                "members": {
+                  "CapacityReservationPreference": {
+                    "type": "string",
+                    "enum": [
+                      "open",
+                      "none"
+                    ],
+                    "zonbookDocumentation": "\n\t\t       <simpara>Indicates the instance's Capacity Reservation preferences. Possible preferences include:</simpara>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n               <para>\n                  <code>open</code> - The instance can run in any <code>open</code> Capacity Reservation that has matching attributes \n\t\t\t\t(instance type, platform, Availability Zone).</para>\n            </listitem>\n\t\t\t         <listitem>\n               <para>\n                  <code>none</code> - The instance avoids running in a Capacity Reservation even if one is available. The instance \n\t\t\t\truns in On-Demand capacity.</para>\n            </listitem>\n\t\t       </itemizedlist>\n\t     ",
+                    "documentation": "\n\t\t       <p>Indicates the instance's Capacity Reservation preferences. Possible preferences include:</p>\n\t\t       <ul>\n            <li>\n               <p>\n                  <code>open</code> - The instance can run in any <code>open</code> Capacity Reservation that has matching attributes \n\t\t\t\t(instance type, platform, Availability Zone).</p>\n            </li>\n            <li>\n               <p>\n                  <code>none</code> - The instance avoids running in a Capacity Reservation even if one is available. The instance \n\t\t\t\truns in On-Demand capacity.</p>\n            </li>\n         </ul>\n\t     ",
+                    "shape_name": "CapacityReservationPreference"
+                  },
+                  "CapacityReservationTarget": {
+                    "type": "structure",
+                    "members": {
+                      "CapacityReservationId": {
+                        "type": "string",
+                        "zonbookDocumentation": "\n\t\t       <simpara>The ID of the Capacity Reservation.</simpara>\n\t     ",
+                        "documentation": "\n\t\t       <p>The ID of the Capacity Reservation.</p>\n\t     ",
+                        "shape_name": "String"
+                      }
+                    },
+                    "zonbookDocumentation": "\n\t\t       <para>Information about the target Capacity Reservation.</para>\n\t     ",
+                    "documentation": "\n\t\t       <p>Information about the target Capacity Reservation.</p>\n\t     ",
+                    "shape_name": "CapacityReservationTarget"
+                  }
+                },
+                "zonbookDocumentation": "\n\t\t       <para>Information about the Capacity Reservation targeting option.</para>\n\t     ",
+                "documentation": "\n\t\t       <p>Information about the Capacity Reservation targeting option.</p>\n\t     ",
+                "shape_name": "LaunchTemplateCapacityReservationSpecificationRequest"
               }
             },
             "zonbookDocumentation": "\n        <simpara>The information for the launch template.</simpara>\n      ",
@@ -20285,6 +21234,38 @@
                 "zonbookDocumentation": "\n\t\t       <simpara>The CPU options for the instance. For more information, see <ulink type=\"documentation\" url=\"AWSEC2/latest/UserGuide/instance-optimize-cpu.html\">Optimizing CPU Options</ulink> in the <emphasis>Amazon Elastic Compute Cloud User\n\t\t\t\tGuide</emphasis>.</simpara>\n\t     ",
                 "documentation": "\n\t\t       <p>The CPU options for the instance. For more information, see <a href=\"http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-optimize-cpu.html\">Optimizing CPU Options</a> in the <i>Amazon Elastic Compute Cloud User\n\t\t\t\tGuide</i>.</p>\n\t     ",
                 "shape_name": "LaunchTemplateCpuOptionsRequest"
+              },
+              "CapacityReservationSpecification": {
+                "type": "structure",
+                "members": {
+                  "CapacityReservationPreference": {
+                    "type": "string",
+                    "enum": [
+                      "open",
+                      "none"
+                    ],
+                    "zonbookDocumentation": "\n\t\t       <simpara>Indicates the instance's Capacity Reservation preferences. Possible preferences include:</simpara>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n               <para>\n                  <code>open</code> - The instance can run in any <code>open</code> Capacity Reservation that has matching attributes \n\t\t\t\t(instance type, platform, Availability Zone).</para>\n            </listitem>\n\t\t\t         <listitem>\n               <para>\n                  <code>none</code> - The instance avoids running in a Capacity Reservation even if one is available. The instance \n\t\t\t\truns in On-Demand capacity.</para>\n            </listitem>\n\t\t       </itemizedlist>\n\t     ",
+                    "documentation": "\n\t\t       <p>Indicates the instance's Capacity Reservation preferences. Possible preferences include:</p>\n\t\t       <ul>\n            <li>\n               <p>\n                  <code>open</code> - The instance can run in any <code>open</code> Capacity Reservation that has matching attributes \n\t\t\t\t(instance type, platform, Availability Zone).</p>\n            </li>\n            <li>\n               <p>\n                  <code>none</code> - The instance avoids running in a Capacity Reservation even if one is available. The instance \n\t\t\t\truns in On-Demand capacity.</p>\n            </li>\n         </ul>\n\t     ",
+                    "shape_name": "CapacityReservationPreference"
+                  },
+                  "CapacityReservationTarget": {
+                    "type": "structure",
+                    "members": {
+                      "CapacityReservationId": {
+                        "type": "string",
+                        "zonbookDocumentation": "\n\t\t       <simpara>The ID of the Capacity Reservation.</simpara>\n\t     ",
+                        "documentation": "\n\t\t       <p>The ID of the Capacity Reservation.</p>\n\t     ",
+                        "shape_name": "String"
+                      }
+                    },
+                    "zonbookDocumentation": "\n\t\t       <para>Information about the target Capacity Reservation.</para>\n\t     ",
+                    "documentation": "\n\t\t       <p>Information about the target Capacity Reservation.</p>\n\t     ",
+                    "shape_name": "CapacityReservationTarget"
+                  }
+                },
+                "zonbookDocumentation": "\n\t\t       <para>Information about the Capacity Reservation targeting option.</para>\n\t     ",
+                "documentation": "\n\t\t       <p>Information about the Capacity Reservation targeting option.</p>\n\t     ",
+                "shape_name": "LaunchTemplateCapacityReservationSpecificationRequest"
               }
             },
             "zonbookDocumentation": "\n        <simpara>The information for the launch template.</simpara>\n      ",
@@ -21155,6 +22136,42 @@
                     "documentation": "\n\t\t       <p>The CPU options for the instance. For more information, see <a href=\"http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-optimize-cpu.html\">Optimizing CPU Options</a> in the <i>Amazon Elastic Compute Cloud User\n\t\t\t\tGuide</i>.</p>\n\t     ",
                     "shape_name": "LaunchTemplateCpuOptions",
                     "xmlname": "cpuOptions"
+                  },
+                  "CapacityReservationSpecification": {
+                    "type": "structure",
+                    "members": {
+                      "CapacityReservationPreference": {
+                        "type": "string",
+                        "enum": [
+                          "open",
+                          "none"
+                        ],
+                        "zonbookDocumentation": "\n\t\t       <simpara>Indicates the instance's Capacity Reservation preferences. Possible preferences include:</simpara>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n               <para>\n                  <code>open</code> - The instance can run in any <code>open</code> Capacity Reservation that has matching attributes \n\t\t\t\t(instance type, platform, Availability Zone).</para>\n            </listitem>\n\t\t\t         <listitem>\n               <para>\n                  <code>none</code> - The instance avoids running in a Capacity Reservation even if one is available. The instance \n\t\t\t\truns in On-Demand capacity.</para>\n            </listitem>\n\t\t       </itemizedlist>\n\t     ",
+                        "documentation": "\n\t\t       <p>Indicates the instance's Capacity Reservation preferences. Possible preferences include:</p>\n\t\t       <ul>\n            <li>\n               <p>\n                  <code>open</code> - The instance can run in any <code>open</code> Capacity Reservation that has matching attributes \n\t\t\t\t(instance type, platform, Availability Zone).</p>\n            </li>\n            <li>\n               <p>\n                  <code>none</code> - The instance avoids running in a Capacity Reservation even if one is available. The instance \n\t\t\t\truns in On-Demand capacity.</p>\n            </li>\n         </ul>\n\t     ",
+                        "shape_name": "CapacityReservationPreference",
+                        "xmlname": "capacityReservationPreference"
+                      },
+                      "CapacityReservationTarget": {
+                        "type": "structure",
+                        "members": {
+                          "CapacityReservationId": {
+                            "type": "string",
+                            "zonbookDocumentation": "\n\t\t       <simpara>The ID of the Capacity Reservation.</simpara>\n\t     ",
+                            "documentation": "\n\t\t       <p>The ID of the Capacity Reservation.</p>\n\t     ",
+                            "shape_name": "String",
+                            "xmlname": "capacityReservationId"
+                          }
+                        },
+                        "zonbookDocumentation": "\n\t\t       <para>Information about the target Capacity Reservation.</para>\n\t     ",
+                        "documentation": "\n\t\t       <p>Information about the target Capacity Reservation.</p>\n\t     ",
+                        "shape_name": "CapacityReservationTargetResponse",
+                        "xmlname": "capacityReservationTarget"
+                      }
+                    },
+                    "zonbookDocumentation": "\n\t\t       <para>Information about the Capacity Reservation targeting option.</para>\n\t     ",
+                    "documentation": "\n\t\t       <p>Information about the Capacity Reservation targeting option.</p>\n\t     ",
+                    "shape_name": "LaunchTemplateCapacityReservationSpecificationResponse",
+                    "xmlname": "capacityReservationSpecification"
                   }
                 },
                 "zonbookDocumentation": "\n        <simpara>Information about the launch template.</simpara>\n      ",
@@ -22484,6 +23501,42 @@
                       "documentation": "\n\t\t       <p>The CPU options for the instance. For more information, see <a href=\"http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-optimize-cpu.html\">Optimizing CPU Options</a> in the <i>Amazon Elastic Compute Cloud User\n\t\t\t\tGuide</i>.</p>\n\t     ",
                       "shape_name": "LaunchTemplateCpuOptions",
                       "xmlname": "cpuOptions"
+                    },
+                    "CapacityReservationSpecification": {
+                      "type": "structure",
+                      "members": {
+                        "CapacityReservationPreference": {
+                          "type": "string",
+                          "enum": [
+                            "open",
+                            "none"
+                          ],
+                          "zonbookDocumentation": "\n\t\t       <simpara>Indicates the instance's Capacity Reservation preferences. Possible preferences include:</simpara>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n               <para>\n                  <code>open</code> - The instance can run in any <code>open</code> Capacity Reservation that has matching attributes \n\t\t\t\t(instance type, platform, Availability Zone).</para>\n            </listitem>\n\t\t\t         <listitem>\n               <para>\n                  <code>none</code> - The instance avoids running in a Capacity Reservation even if one is available. The instance \n\t\t\t\truns in On-Demand capacity.</para>\n            </listitem>\n\t\t       </itemizedlist>\n\t     ",
+                          "documentation": "\n\t\t       <p>Indicates the instance's Capacity Reservation preferences. Possible preferences include:</p>\n\t\t       <ul>\n            <li>\n               <p>\n                  <code>open</code> - The instance can run in any <code>open</code> Capacity Reservation that has matching attributes \n\t\t\t\t(instance type, platform, Availability Zone).</p>\n            </li>\n            <li>\n               <p>\n                  <code>none</code> - The instance avoids running in a Capacity Reservation even if one is available. The instance \n\t\t\t\truns in On-Demand capacity.</p>\n            </li>\n         </ul>\n\t     ",
+                          "shape_name": "CapacityReservationPreference",
+                          "xmlname": "capacityReservationPreference"
+                        },
+                        "CapacityReservationTarget": {
+                          "type": "structure",
+                          "members": {
+                            "CapacityReservationId": {
+                              "type": "string",
+                              "zonbookDocumentation": "\n\t\t       <simpara>The ID of the Capacity Reservation.</simpara>\n\t     ",
+                              "documentation": "\n\t\t       <p>The ID of the Capacity Reservation.</p>\n\t     ",
+                              "shape_name": "String",
+                              "xmlname": "capacityReservationId"
+                            }
+                          },
+                          "zonbookDocumentation": "\n\t\t       <para>Information about the target Capacity Reservation.</para>\n\t     ",
+                          "documentation": "\n\t\t       <p>Information about the target Capacity Reservation.</p>\n\t     ",
+                          "shape_name": "CapacityReservationTargetResponse",
+                          "xmlname": "capacityReservationTarget"
+                        }
+                      },
+                      "zonbookDocumentation": "\n\t\t       <para>Information about the Capacity Reservation targeting option.</para>\n\t     ",
+                      "documentation": "\n\t\t       <p>Information about the Capacity Reservation targeting option.</p>\n\t     ",
+                      "shape_name": "LaunchTemplateCapacityReservationSpecificationResponse",
+                      "xmlname": "capacityReservationSpecification"
                     }
                   },
                   "zonbookDocumentation": "\n        <simpara>Information about the launch template.</simpara>\n      ",
@@ -23626,6 +24679,42 @@
                 "documentation": "\n\t\t       <p>The CPU options for the instance. For more information, see <a href=\"http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-optimize-cpu.html\">Optimizing CPU Options</a> in the <i>Amazon Elastic Compute Cloud User\n\t\t\t\tGuide</i>.</p>\n\t     ",
                 "shape_name": "LaunchTemplateCpuOptions",
                 "xmlname": "cpuOptions"
+              },
+              "CapacityReservationSpecification": {
+                "type": "structure",
+                "members": {
+                  "CapacityReservationPreference": {
+                    "type": "string",
+                    "enum": [
+                      "open",
+                      "none"
+                    ],
+                    "zonbookDocumentation": "\n\t\t       <simpara>Indicates the instance's Capacity Reservation preferences. Possible preferences include:</simpara>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n               <para>\n                  <code>open</code> - The instance can run in any <code>open</code> Capacity Reservation that has matching attributes \n\t\t\t\t(instance type, platform, Availability Zone).</para>\n            </listitem>\n\t\t\t         <listitem>\n               <para>\n                  <code>none</code> - The instance avoids running in a Capacity Reservation even if one is available. The instance \n\t\t\t\truns in On-Demand capacity.</para>\n            </listitem>\n\t\t       </itemizedlist>\n\t     ",
+                    "documentation": "\n\t\t       <p>Indicates the instance's Capacity Reservation preferences. Possible preferences include:</p>\n\t\t       <ul>\n            <li>\n               <p>\n                  <code>open</code> - The instance can run in any <code>open</code> Capacity Reservation that has matching attributes \n\t\t\t\t(instance type, platform, Availability Zone).</p>\n            </li>\n            <li>\n               <p>\n                  <code>none</code> - The instance avoids running in a Capacity Reservation even if one is available. The instance \n\t\t\t\truns in On-Demand capacity.</p>\n            </li>\n         </ul>\n\t     ",
+                    "shape_name": "CapacityReservationPreference",
+                    "xmlname": "capacityReservationPreference"
+                  },
+                  "CapacityReservationTarget": {
+                    "type": "structure",
+                    "members": {
+                      "CapacityReservationId": {
+                        "type": "string",
+                        "zonbookDocumentation": "\n\t\t       <simpara>The ID of the Capacity Reservation.</simpara>\n\t     ",
+                        "documentation": "\n\t\t       <p>The ID of the Capacity Reservation.</p>\n\t     ",
+                        "shape_name": "String",
+                        "xmlname": "capacityReservationId"
+                      }
+                    },
+                    "zonbookDocumentation": "\n\t\t       <para>Information about the target Capacity Reservation.</para>\n\t     ",
+                    "documentation": "\n\t\t       <p>Information about the target Capacity Reservation.</p>\n\t     ",
+                    "shape_name": "CapacityReservationTargetResponse",
+                    "xmlname": "capacityReservationTarget"
+                  }
+                },
+                "zonbookDocumentation": "\n\t\t       <para>Information about the Capacity Reservation targeting option.</para>\n\t     ",
+                "documentation": "\n\t\t       <p>Information about the Capacity Reservation targeting option.</p>\n\t     ",
+                "shape_name": "LaunchTemplateCapacityReservationSpecificationResponse",
+                "xmlname": "capacityReservationSpecification"
               }
             },
             "zonbookDocumentation": "\n        <simpara>The instance data.</simpara>\n      ",
@@ -35424,8 +36513,8 @@
                     "vpn-connection",
                     "vpn-gateway"
                   ],
-                  "zonbookDocumentation": "\n        <para>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <xref linkend=\"CreateTags\"/>.</para>\n      ",
-                  "documentation": "\n        <p>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <a>CreateTags</a>.</p>\n      ",
+                  "zonbookDocumentation": "\n\n        <para>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <xref linkend=\"CreateTags\"/>.</para>\n      ",
+                  "documentation": "\n\n        <p>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <a>CreateTags</a>.</p>\n      ",
                   "shape_name": "ResourceType"
                 },
                 "Tags": {
@@ -43707,8 +44796,8 @@
           },
           "Filters": {
             "type": "list",
-            "zonbookDocumentation": "\n         <para>One or more filters.</para>\n         <itemizedlist>\n            <listitem>\n               <para>\n                  <code>key</code> - The tag key.</para>\n            </listitem>\n            <listitem>\n               <para>\n                  <code>resource-id</code> - The ID of the resource.</para>\n            </listitem>\n            <listitem>\n               <para>\n                  <code>resource-type</code> - The resource type (<code>customer-gateway</code> |\n\n            \t  <code>dedicated-host</code> | <code>dhcp-options</code> | <code>elastic-ip</code> | <code>fleet</code> |\n\n                  <code>fpga-image</code> | <code>image</code> | <code>instance</code> |\n                  <code>internet-gateway</code> | <code>launch-template</code> |\n                  <code>natgateway</code> | <code>network-acl</code> |\n                  <code>network-interface</code> | <code>reserved-instances</code> |\n                  <code>route-table</code> | <code>security-group</code> |\n                  <code>snapshot</code> | <code>spot-instances-request</code> |\n                  <code>subnet</code> | <code>volume</code> | <code>vpc</code> |\n                  <code>vpc-peering-connection</code> | <code>vpn-connection</code> |\n                  <code>vpn-gateway</code>).</para>\n            </listitem>\n            <listitem>\n               <para>\n                  <code>tag</code>:&lt;key&gt; - The key/value combination of the tag. For example,\n                specify \"tag:Owner\" for the filter name and \"TeamA\" for the filter value to find\n                resources with the tag \"Owner=TeamA\".</para>\n            </listitem>\n            <listitem>\n               <para>\n                  <code>value</code> - The tag value.</para>\n            </listitem>\n         </itemizedlist>\n      ",
-            "documentation": "\n         <p>One or more filters.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>key</code> - The tag key.</p>\n            </li>\n            <li>\n               <p>\n                  <code>resource-id</code> - The ID of the resource.</p>\n            </li>\n            <li>\n               <p>\n                  <code>resource-type</code> - The resource type (<code>customer-gateway</code> |\n\n            \t  <code>dedicated-host</code> | <code>dhcp-options</code> | <code>elastic-ip</code> | <code>fleet</code> |\n\n                  <code>fpga-image</code> | <code>image</code> | <code>instance</code> |\n                  <code>internet-gateway</code> | <code>launch-template</code> |\n                  <code>natgateway</code> | <code>network-acl</code> |\n                  <code>network-interface</code> | <code>reserved-instances</code> |\n                  <code>route-table</code> | <code>security-group</code> |\n                  <code>snapshot</code> | <code>spot-instances-request</code> |\n                  <code>subnet</code> | <code>volume</code> | <code>vpc</code> |\n                  <code>vpc-peering-connection</code> | <code>vpn-connection</code> |\n                  <code>vpn-gateway</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>tag</code>:&lt;key&gt; - The key/value combination of the tag. For example,\n                specify \"tag:Owner\" for the filter name and \"TeamA\" for the filter value to find\n                resources with the tag \"Owner=TeamA\".</p>\n            </li>\n            <li>\n               <p>\n                  <code>value</code> - The tag value.</p>\n            </li>\n         </ul>\n      ",
+            "zonbookDocumentation": "\n         <para>One or more filters.</para>\n         <itemizedlist>\n            <listitem>\n               <para>\n                  <code>key</code> - The tag key.</para>\n            </listitem>\n            <listitem>\n               <para>\n                  <code>resource-id</code> - The ID of the resource.</para>\n            </listitem>\n            <listitem>\n               <para>\n                  <code>resource-type</code> - The resource type (<code>customer-gateway</code> |\n            \t  <code>dedicated-host</code> | <code>dhcp-options</code> | <code>elastic-ip</code> | <code>fleet</code> |\n                  <code>fpga-image</code> | <code>image</code> | <code>instance</code> |\n                  <code>internet-gateway</code> | <code>launch-template</code> |\n                  <code>natgateway</code> | <code>network-acl</code> |\n                  <code>network-interface</code> | <code>reserved-instances</code> |\n                  <code>route-table</code> | <code>security-group</code> |\n                  <code>snapshot</code> | <code>spot-instances-request</code> |\n                  <code>subnet</code> | <code>volume</code> | <code>vpc</code> |\n                  <code>vpc-peering-connection</code> | <code>vpn-connection</code> |\n                  <code>vpn-gateway</code>).</para>\n            </listitem>\n            <listitem>\n               <para>\n                  <code>tag</code>:&lt;key&gt; - The key/value combination of the tag. For example,\n                specify \"tag:Owner\" for the filter name and \"TeamA\" for the filter value to find\n                resources with the tag \"Owner=TeamA\".</para>\n            </listitem>\n            <listitem>\n               <para>\n                  <code>value</code> - The tag value.</para>\n            </listitem>\n         </itemizedlist>\n      ",
+            "documentation": "\n         <p>One or more filters.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>key</code> - The tag key.</p>\n            </li>\n            <li>\n               <p>\n                  <code>resource-id</code> - The ID of the resource.</p>\n            </li>\n            <li>\n               <p>\n                  <code>resource-type</code> - The resource type (<code>customer-gateway</code> |\n            \t  <code>dedicated-host</code> | <code>dhcp-options</code> | <code>elastic-ip</code> | <code>fleet</code> |\n                  <code>fpga-image</code> | <code>image</code> | <code>instance</code> |\n                  <code>internet-gateway</code> | <code>launch-template</code> |\n                  <code>natgateway</code> | <code>network-acl</code> |\n                  <code>network-interface</code> | <code>reserved-instances</code> |\n                  <code>route-table</code> | <code>security-group</code> |\n                  <code>snapshot</code> | <code>spot-instances-request</code> |\n                  <code>subnet</code> | <code>volume</code> | <code>vpc</code> |\n                  <code>vpc-peering-connection</code> | <code>vpn-connection</code> |\n                  <code>vpn-gateway</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>tag</code>:&lt;key&gt; - The key/value combination of the tag. For example,\n                specify \"tag:Owner\" for the filter name and \"TeamA\" for the filter value to find\n                resources with the tag \"Owner=TeamA\".</p>\n            </li>\n            <li>\n               <p>\n                  <code>value</code> - The tag value.</p>\n            </li>\n         </ul>\n      ",
             "shape_name": "FilterList",
             "members": {
               "type": "structure",
@@ -44600,8 +45689,8 @@
                     "vpn-connection",
                     "vpn-gateway"
                   ],
-                  "zonbookDocumentation": "\n        <para>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <xref linkend=\"CreateTags\"/>.</para>\n      ",
-                  "documentation": "\n        <p>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <a>CreateTags</a>.</p>\n      ",
+                  "zonbookDocumentation": "\n\n        <para>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <xref linkend=\"CreateTags\"/>.</para>\n      ",
+                  "documentation": "\n\n        <p>The type of resource to tag. Currently, the resource types that support tagging on\n\t\t\t  creation are <code>fleet</code>, <code>dedicated-host</code>, <code>instance</code>,\n\t\t\t  <code>snapshot</code>, and <code>volume</code>. To tag a resource after it has been\n\t\t\t  created, see <a>CreateTags</a>.</p>\n      ",
                   "shape_name": "ResourceType"
                 },
                 "Tags": {
