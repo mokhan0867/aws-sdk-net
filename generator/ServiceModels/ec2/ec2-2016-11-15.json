@@ -11692,10 +11692,22 @@
             "documentation": "\n         <p>Checks whether you have the required permissions for the action, without actually making the request, \n   and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. \n   Otherwise, it is <code>UnauthorizedOperation</code>.</p>\n      ",
             "shape_name": "Boolean"
           },
+          "Encrypted": {
+            "type": "boolean",
+            "zonbookDocumentation": "\n\t\t       <para>Specifies whether the destination AMI of the imported image should be encrypted. \n\t\t\tThe default CMK for EBS is used unless you specify a non-default AWS Key Management Service (AWS KMS) CMK using \n\t\t\t<code>KmsKeyId</code>. For more information, see <ulink type=\"documentation\" url=\"AWSEC2/latest/UserGuide/EBSEncryption.html\">Amazon EBS Encryption</ulink> in the \n\t\t\t<emphasis>Amazon Elastic Compute Cloud User Guide</emphasis>.</para>\n\t     ",
+            "documentation": "\n\t\t       <p>Specifies whether the destination AMI of the imported image should be encrypted. \n\t\t\tThe default CMK for EBS is used unless you specify a non-default AWS Key Management Service (AWS KMS) CMK using \n\t\t\t<code>KmsKeyId</code>. For more information, see <a href=\"http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html\">Amazon EBS Encryption</a> in the \n\t\t\t<i>Amazon Elastic Compute Cloud User Guide</i>.</p>\n\t     ",
+            "shape_name": "Boolean"
+          },
           "Hypervisor": {
             "type": "string",
             "zonbookDocumentation": "\n         <simpara>The target hypervisor platform.</simpara>\n         <simpara>Valid values: <code>xen</code>\n         </simpara>\n      ",
             "documentation": "\n         <p>The target hypervisor platform.</p>\n         <p>Valid values: <code>xen</code>\n         </p>\n      ",
+            "shape_name": "String"
+          },
+          "KmsKeyId": {
+            "type": "string",
+            "zonbookDocumentation": "\n\t\t       <para>An identifier for the AWS Key Management Service (AWS KMS) customer master key (CMK) to use when creating the\n\t\t\tencrypted AMI. This parameter is only required if you want to use a non-default CMK; if\n\t\t\tthis parameter is not specified, the default CMK for EBS is used. If a <code>KmsKeyId</code>\n\t\t\tis specified, the <code>Encrypted</code> flag must also be set. </para>\n\t\t       <para>The CMK identifier may be provided in any of the following formats: </para>\n\t\t       <itemizedlist>\n\t\t\t         <listitem>\n\t\t\t\t           <para>Key ID</para>\n\t\t\t         </listitem>\n\t\t\t         <listitem>\n\t\t\t\t           <para>Key alias, in the form\n\t\t\t\t\t<code>alias/<emphasis>ExampleAlias</emphasis>\n                  </code>\n               </para>\n\t\t\t         </listitem>\n\t\t\t         <listitem>\n\t\t\t\t           <para>ARN using key ID. The ID ARN contains the <code>arn:aws:kms</code> namespace, followed by the region of the CMK, the AWS account ID of the CMK owner, the <code>key</code> namespace, and then the CMK ID. For example, arn:aws:kms:<emphasis>us-east-1</emphasis>:<emphasis>012345678910</emphasis>:key/<emphasis>abcd1234-a123-456a-a12b-a123b4cd56ef</emphasis>.</para>\n\t\t\t         </listitem>\n\t\t\t         <listitem>\n\t\t\t\t           <para>ARN using key alias. The alias ARN contains the <code>arn:aws:kms</code> namespace, followed by the region of the CMK, the AWS account ID of the CMK owner, the <code>alias</code> namespace, and then the CMK alias. For example, arn:aws:kms:<emphasis>us-east-1</emphasis>:<emphasis>012345678910</emphasis>:alias/<emphasis>ExampleAlias</emphasis>. </para>\n\t\t\t         </listitem>\n\t\t       </itemizedlist>\n\t\t       <para>AWS parses <code>KmsKeyId</code> asynchronously, meaning that the action you call may\n\t\t\tappear to complete even though you provided an invalid identifier. This action will eventually\n\t\t\treport failure. </para>\n\t\t       <para>The specified CMK must exist in the region that the AMI is being copied to. </para>\n\t     ",
+            "documentation": "\n\t\t       <p>An identifier for the AWS Key Management Service (AWS KMS) customer master key (CMK) to use when creating the\n\t\t\tencrypted AMI. This parameter is only required if you want to use a non-default CMK; if\n\t\t\tthis parameter is not specified, the default CMK for EBS is used. If a <code>KmsKeyId</code>\n\t\t\tis specified, the <code>Encrypted</code> flag must also be set. </p>\n\t\t       <p>The CMK identifier may be provided in any of the following formats: </p>\n\t\t       <ul>\n            <li>\n\t\t\t\t           <p>Key ID</p>\n\t\t\t         </li>\n            <li>\n\t\t\t\t           <p>Key alias, in the form\n\t\t\t\t\t<code>alias/<i>ExampleAlias</i>\n                  </code>\n               </p>\n\t\t\t         </li>\n            <li>\n\t\t\t\t           <p>ARN using key ID. The ID ARN contains the <code>arn:aws:kms</code> namespace, followed by the region of the CMK, the AWS account ID of the CMK owner, the <code>key</code> namespace, and then the CMK ID. For example, arn:aws:kms:<i>us-east-1</i>:<i>012345678910</i>:key/<i>abcd1234-a123-456a-a12b-a123b4cd56ef</i>.</p>\n\t\t\t         </li>\n            <li>\n\t\t\t\t           <p>ARN using key alias. The alias ARN contains the <code>arn:aws:kms</code> namespace, followed by the region of the CMK, the AWS account ID of the CMK owner, the <code>alias</code> namespace, and then the CMK alias. For example, arn:aws:kms:<i>us-east-1</i>:<i>012345678910</i>:alias/<i>ExampleAlias</i>. </p>\n\t\t\t         </li>\n         </ul>\n\t\t       <p>AWS parses <code>KmsKeyId</code> asynchronously, meaning that the action you call may\n\t\t\tappear to complete even though you provided an invalid identifier. This action will eventually\n\t\t\treport failure. </p>\n\t\t       <p>The specified CMK must exist in the region that the AMI is being copied to. </p>\n\t     ",
             "shape_name": "String"
           },
           "LicenseType": {
@@ -11738,6 +11750,13 @@
             "shape_name": "String",
             "xmlname": "description"
           },
+          "Encrypted": {
+            "type": "boolean",
+            "zonbookDocumentation": "\n\t\t       <para>Indicates whether the AMI is encypted.</para>\n\t     ",
+            "documentation": "\n\t\t       <p>Indicates whether the AMI is encypted.</p>\n\t     ",
+            "shape_name": "Boolean",
+            "xmlname": "encrypted"
+          },
           "Hypervisor": {
             "type": "string",
             "zonbookDocumentation": "\n         <simpara>The target hypervisor of the import task.</simpara>\n      ",
@@ -11758,6 +11777,13 @@
             "documentation": "\n         <p>The task ID of the import image task.</p>\n      ",
             "shape_name": "String",
             "xmlname": "importTaskId"
+          },
+          "KmsKeyId": {
+            "type": "string",
+            "zonbookDocumentation": "\n\t\t       <para>The identifier for the AWS Key Management Service (AWS KMS) customer master key (CMK) that was used to create the encrypted AMI.</para>\n\t     ",
+            "documentation": "\n\t\t       <p>The identifier for the AWS Key Management Service (AWS KMS) customer master key (CMK) that was used to create the encrypted AMI.</p>\n\t     ",
+            "shape_name": "String",
+            "xmlname": "kmsKeyId"
           },
           "LicenseType": {
             "type": "string",
@@ -12423,6 +12449,13 @@
                   "shape_name": "String",
                   "xmlname": "description"
                 },
+                "Encrypted": {
+                  "type": "boolean",
+                  "zonbookDocumentation": "\n\t\t       <para>Indicates whether the image is encrypted.</para>\n\t     ",
+                  "documentation": "\n\t\t       <p>Indicates whether the image is encrypted.</p>\n\t     ",
+                  "shape_name": "Boolean",
+                  "xmlname": "encrypted"
+                },
                 "Hypervisor": {
                   "type": "string",
                   "zonbookDocumentation": "\n         <simpara>The target hypervisor for the import task.</simpara>\n         <simpara>Valid values: <code>xen</code>\n         </simpara>\n      ",
@@ -12443,6 +12476,13 @@
                   "documentation": "\n         <p>The ID of the import image task.</p>\n      ",
                   "shape_name": "String",
                   "xmlname": "importTaskId"
+                },
+                "KmsKeyId": {
+                  "type": "string",
+                  "zonbookDocumentation": "\n\t\t       <para>The identifier for the AWS Key Management Service (AWS KMS) customer master key (CMK) that was used to create the encrypted image.</para>\t\n\t     ",
+                  "documentation": "\n\t\t       <p>The identifier for the AWS Key Management Service (AWS KMS) customer master key (CMK) that was used to create the encrypted image.</p>\t\n\t     ",
+                  "shape_name": "String",
+                  "xmlname": "kmsKeyId"
                 },
                 "LicenseType": {
                   "type": "string",
@@ -37000,12 +37040,26 @@
                       "shape_name": "Double",
                       "xmlname": "diskImageSize"
                     },
+                    "Encrypted": {
+                      "type": "boolean",
+                      "zonbookDocumentation": "\n\t\t       <para>Indicates whether the snapshot is encrypted.</para>\n\t     ",
+                      "documentation": "\n\t\t       <p>Indicates whether the snapshot is encrypted.</p>\n\t     ",
+                      "shape_name": "Boolean",
+                      "xmlname": "encrypted"
+                    },
                     "Format": {
                       "type": "string",
                       "zonbookDocumentation": "\n         <simpara>The format of the disk image from which the snapshot is created.</simpara>\n      ",
                       "documentation": "\n         <p>The format of the disk image from which the snapshot is created.</p>\n      ",
                       "shape_name": "String",
                       "xmlname": "format"
+                    },
+                    "KmsKeyId": {
+                      "type": "string",
+                      "zonbookDocumentation": "\n\t\t       <para>The identifier for the AWS Key Management Service (AWS KMS) customer master key (CMK) that was used to create the encrypted snapshot.</para>\n\t     ",
+                      "documentation": "\n\t\t       <p>The identifier for the AWS Key Management Service (AWS KMS) customer master key (CMK) that was used to create the encrypted snapshot.</p>\n\t     ",
+                      "shape_name": "String",
+                      "xmlname": "kmsKeyId"
                     },
                     "Progress": {
                       "type": "string",
@@ -37581,6 +37635,18 @@
             "documentation": "\n         <p>Checks whether you have the required permissions for the action, without actually making the request, \n   and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. \n   Otherwise, it is <code>UnauthorizedOperation</code>.</p>\n      ",
             "shape_name": "Boolean"
           },
+          "Encrypted": {
+            "type": "boolean",
+            "zonbookDocumentation": "\n\t\t       <para>Specifies whether the destination snapshot of the imported image should be encrypted. \n\t\t\tThe default CMK for EBS is used unless you specify a non-default AWS Key Management Service (AWS KMS) CMK using \n\t\t\t<code>KmsKeyId</code>. For more information, see <ulink type=\"documentation\" url=\"AWSEC2/latest/UserGuide/EBSEncryption.html\">Amazon EBS Encryption</ulink> in the \n\t\t\t<emphasis>Amazon Elastic Compute Cloud User Guide</emphasis>.</para>\n\t     ",
+            "documentation": "\n\t\t       <p>Specifies whether the destination snapshot of the imported image should be encrypted. \n\t\t\tThe default CMK for EBS is used unless you specify a non-default AWS Key Management Service (AWS KMS) CMK using \n\t\t\t<code>KmsKeyId</code>. For more information, see <a href=\"http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html\">Amazon EBS Encryption</a> in the \n\t\t\t<i>Amazon Elastic Compute Cloud User Guide</i>.</p>\n\t     ",
+            "shape_name": "Boolean"
+          },
+          "KmsKeyId": {
+            "type": "string",
+            "zonbookDocumentation": "\n\t\t       <para>An identifier for the AWS Key Management Service (AWS KMS) customer master key (CMK) to use when creating the\n\t\t\tencrypted snapshot. This parameter is only required if you want to use a non-default CMK; if\n\t\t\tthis parameter is not specified, the default CMK for EBS is used. If a <code>KmsKeyId</code>\n\t\t\tis specified, the <code>Encrypted</code> flag must also be set. </para>\n\t\t\t      <para>The CMK identifier may be provided in any of the following formats: </para>\n\t\t\t      <itemizedlist>\n\t\t\t\t        <listitem>\n\t\t\t\t\t          <para>Key ID</para>\n\t\t\t\t        </listitem>\n\t\t\t\t        <listitem>\n\t\t\t\t\t          <para>Key alias, in the form\n\t\t\t\t\t\t<code>alias/<emphasis>ExampleAlias</emphasis>\n                  </code>\n               </para>\n\t\t\t\t        </listitem>\n\t\t\t\t        <listitem>\n\t\t\t\t\t          <para>ARN using key ID. The ID ARN contains the <code>arn:aws:kms</code> namespace, followed by the region of the CMK, the AWS account ID of the CMK owner, the <code>key</code> namespace, and then the CMK ID. For example, arn:aws:kms:<emphasis>us-east-1</emphasis>:<emphasis>012345678910</emphasis>:key/<emphasis>abcd1234-a123-456a-a12b-a123b4cd56ef</emphasis>.</para>\n\t\t\t\t        </listitem>\n\t\t\t\t        <listitem>\n\t\t\t\t\t          <para>ARN using key alias. The alias ARN contains the <code>arn:aws:kms</code> namespace, followed by the region of the CMK, the AWS account ID of the CMK owner, the <code>alias</code> namespace, and then the CMK alias. For example, arn:aws:kms:<emphasis>us-east-1</emphasis>:<emphasis>012345678910</emphasis>:alias/<emphasis>ExampleAlias</emphasis>. </para>\n\t\t\t\t        </listitem>\n\t\t\t      </itemizedlist>\n\t\t\t      <para>AWS parses <code>KmsKeyId</code> asynchronously, meaning that the action you call may\n\t\t\t\tappear to complete even though you provided an invalid identifier. This action will eventually\n\t\t\t\treport failure. </para>\n\t\t\t      <para>The specified CMK must exist in the region that the snapshot is being copied to. </para>\n\t     ",
+            "documentation": "\n\t\t       <p>An identifier for the AWS Key Management Service (AWS KMS) customer master key (CMK) to use when creating the\n\t\t\tencrypted snapshot. This parameter is only required if you want to use a non-default CMK; if\n\t\t\tthis parameter is not specified, the default CMK for EBS is used. If a <code>KmsKeyId</code>\n\t\t\tis specified, the <code>Encrypted</code> flag must also be set. </p>\n\t\t\t      <p>The CMK identifier may be provided in any of the following formats: </p>\n\t\t\t      <ul>\n            <li>\n\t\t\t\t\t          <p>Key ID</p>\n\t\t\t\t        </li>\n            <li>\n\t\t\t\t\t          <p>Key alias, in the form\n\t\t\t\t\t\t<code>alias/<i>ExampleAlias</i>\n                  </code>\n               </p>\n\t\t\t\t        </li>\n            <li>\n\t\t\t\t\t          <p>ARN using key ID. The ID ARN contains the <code>arn:aws:kms</code> namespace, followed by the region of the CMK, the AWS account ID of the CMK owner, the <code>key</code> namespace, and then the CMK ID. For example, arn:aws:kms:<i>us-east-1</i>:<i>012345678910</i>:key/<i>abcd1234-a123-456a-a12b-a123b4cd56ef</i>.</p>\n\t\t\t\t        </li>\n            <li>\n\t\t\t\t\t          <p>ARN using key alias. The alias ARN contains the <code>arn:aws:kms</code> namespace, followed by the region of the CMK, the AWS account ID of the CMK owner, the <code>alias</code> namespace, and then the CMK alias. For example, arn:aws:kms:<i>us-east-1</i>:<i>012345678910</i>:alias/<i>ExampleAlias</i>. </p>\n\t\t\t\t        </li>\n         </ul>\n\t\t\t      <p>AWS parses <code>KmsKeyId</code> asynchronously, meaning that the action you call may\n\t\t\t\tappear to complete even though you provided an invalid identifier. This action will eventually\n\t\t\t\treport failure. </p>\n\t\t\t      <p>The specified CMK must exist in the region that the snapshot is being copied to. </p>\n\t     ",
+            "shape_name": "String"
+          },
           "RoleName": {
             "type": "string",
             "zonbookDocumentation": "\n         <simpara>The name of the role to use when not using the default role, 'vmimport'.</simpara>\n      ",
@@ -37626,12 +37692,26 @@
                 "shape_name": "Double",
                 "xmlname": "diskImageSize"
               },
+              "Encrypted": {
+                "type": "boolean",
+                "zonbookDocumentation": "\n\t\t       <para>Indicates whether the snapshot is encrypted.</para>\n\t     ",
+                "documentation": "\n\t\t       <p>Indicates whether the snapshot is encrypted.</p>\n\t     ",
+                "shape_name": "Boolean",
+                "xmlname": "encrypted"
+              },
               "Format": {
                 "type": "string",
                 "zonbookDocumentation": "\n         <simpara>The format of the disk image from which the snapshot is created.</simpara>\n      ",
                 "documentation": "\n         <p>The format of the disk image from which the snapshot is created.</p>\n      ",
                 "shape_name": "String",
                 "xmlname": "format"
+              },
+              "KmsKeyId": {
+                "type": "string",
+                "zonbookDocumentation": "\n\t\t       <para>The identifier for the AWS Key Management Service (AWS KMS) customer master key (CMK) that was used to create the encrypted snapshot.</para>\n\t     ",
+                "documentation": "\n\t\t       <p>The identifier for the AWS Key Management Service (AWS KMS) customer master key (CMK) that was used to create the encrypted snapshot.</p>\n\t     ",
+                "shape_name": "String",
+                "xmlname": "kmsKeyId"
               },
               "Progress": {
                 "type": "string",
