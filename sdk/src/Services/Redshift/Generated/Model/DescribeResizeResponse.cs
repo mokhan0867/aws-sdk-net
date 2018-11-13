@@ -242,7 +242,7 @@ namespace Amazon.Redshift.Model
         ///  
         /// <para>
         /// Valid Values: <code>NONE</code> | <code>IN_PROGRESS</code> | <code>FAILED</code> |
-        /// <code>SUCCEEDED</code> 
+        /// <code>SUCCEEDED</code> | <code>CANCELLING</code> 
         /// </para>
         /// </summary>
         public string Status
