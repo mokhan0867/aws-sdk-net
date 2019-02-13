@@ -28,8 +28,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.ElasticFileSystem.Model
 {
     /// <summary>
-    /// A tag is a key-value pair. Allowed characters: letters, whitespace, and numbers, representable
-    /// in UTF-8, and the following characters:<code> + - = . _ : /</code>
+    /// A tag is a key-value pair. Allowed characters: letters, white space, and numbers,
+    /// representable in UTF-8, and the following characters:<code> + - = . _ : /</code>
     /// </summary>
     public partial class Tag
     {
