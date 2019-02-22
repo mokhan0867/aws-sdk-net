@@ -29,7 +29,7 @@ namespace Amazon.Athena.Model
 {
     /// <summary>
     /// Container for the parameters to the GetWorkGroup operation.
-    /// Returns information about the workgroup with the speficied name.
+    /// Returns information about the workgroup with the specified name.
     /// </summary>
     public partial class GetWorkGroupRequest : AmazonAthenaRequest
     {
