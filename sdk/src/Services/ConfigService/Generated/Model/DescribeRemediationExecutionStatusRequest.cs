@@ -30,7 +30,7 @@ namespace Amazon.ConfigService.Model
     /// <summary>
     /// Container for the parameters to the DescribeRemediationExecutionStatus operation.
     /// Provides a detailed view of a Remediation Execution for a set of resources including
-    /// state, timestamps for when steps for the remediation execution happen, and any error
+    /// state, timestamps for when steps for the remediation execution occur, and any error
     /// messages for steps that have failed. When you specify the limit and the next token,
     /// you receive a paginated response.
     /// </summary>
@@ -44,7 +44,7 @@ namespace Amazon.ConfigService.Model
         /// <summary>
         /// Gets and sets the property ConfigRuleName. 
         /// <para>
-        /// A list of config rule names.
+        /// A list of AWS Config rule names.
         /// </para>
         /// </summary>
         public string ConfigRuleName
@@ -100,7 +100,8 @@ namespace Amazon.ConfigService.Model
         /// <summary>
         /// Gets and sets the property ResourceKeys. 
         /// <para>
-        /// A list of resource keys object. 
+        /// A list of resource keys to be processed with the current request. Each element in
+        /// the list consists of the resource type and resource ID. 
         /// </para>
         /// </summary>
         public List<ResourceKey> ResourceKeys

@@ -29,7 +29,7 @@ namespace Amazon.ConfigService.Model
 {
     /// <summary>
     /// Container for the parameters to the DescribeRemediationConfigurations operation.
-    /// Returns the details of one or more remediation configuration.
+    /// Returns the details of one or more remediation configurations.
     /// </summary>
     public partial class DescribeRemediationConfigurationsRequest : AmazonConfigServiceRequest
     {

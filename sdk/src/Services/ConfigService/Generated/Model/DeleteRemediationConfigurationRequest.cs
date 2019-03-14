@@ -39,8 +39,7 @@ namespace Amazon.ConfigService.Model
         /// <summary>
         /// Gets and sets the property ConfigRuleName. 
         /// <para>
-        /// The name of the AWS Config rule for which you want to delete remediation configuration
-        /// for.
+        /// The name of the AWS Config rule for which you want to delete remediation configuration.
         /// </para>
         /// </summary>
         public string ConfigRuleName
