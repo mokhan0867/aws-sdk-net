@@ -57,7 +57,7 @@ namespace Amazon.CognitoIdentity.Model
         /// <summary>
         /// Gets and sets the property Token. 
         /// <para>
-        /// An OpenID token, valid for 15 minutes.
+        /// An OpenID token, valid for 10 minutes.
         /// </para>
         /// </summary>
         public string Token
