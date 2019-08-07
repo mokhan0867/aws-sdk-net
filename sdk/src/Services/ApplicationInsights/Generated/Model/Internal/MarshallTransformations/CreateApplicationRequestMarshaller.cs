@@ -68,6 +68,18 @@ namespace Amazon.ApplicationInsights.Model.Internal.MarshallTransformations
                 JsonWriter writer = new JsonWriter(stringWriter);
                 writer.WriteObjectStart();
                 var context = new JsonMarshallerContext(request, writer);
+                if(publicRequest.IsSetOpsCenterEnabled())
+                {
+                    context.Writer.WritePropertyName("OpsCenterEnabled");
+                    context.Writer.Write(publicRequest.OpsCenterEnabled);
+                }
+
+                if(publicRequest.IsSetOpsItemSNSTopicArn())
+                {
+                    context.Writer.WritePropertyName("OpsItemSNSTopicArn");
+                    context.Writer.Write(publicRequest.OpsItemSNSTopicArn);
+                }
+
                 if(publicRequest.IsSetResourceGroupName())
                 {
                     context.Writer.WritePropertyName("ResourceGroupName");
