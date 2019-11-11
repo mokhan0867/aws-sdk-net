@@ -71,9 +71,9 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property Granularity. 
         /// <para>
-        /// Sets the AWS cost granularity to <code>MONTHLY</code> or <code>DAILY</code>. If <code>Granularity</code>
-        /// isn't set, the response object doesn't include the <code>Granularity</code>, either
-        /// <code>MONTHLY</code> or <code>DAILY</code>. 
+        /// Sets the AWS cost granularity to <code>MONTHLY</code> or <code>DAILY</code>, or <code>HOURLY</code>.
+        /// If <code>Granularity</code> isn't set, the response object doesn't include the <code>Granularity</code>,
+        /// either <code>MONTHLY</code> or <code>DAILY</code>, or <code>HOURLY</code>. 
         /// </para>
         ///  
         /// <para>
