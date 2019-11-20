@@ -28,7 +28,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.EC2.Model
 {
     /// <summary>
-    /// Contains the output of CopySnapshot.
+    /// This is the response object from the CopySnapshot operation.
     /// </summary>
     public partial class CopySnapshotResponse : AmazonWebServiceResponse
     {
@@ -54,7 +54,10 @@ namespace Amazon.EC2.Model
         }
 
         /// <summary>
-        /// Gets and sets the property Tags.
+        /// Gets and sets the property Tags. 
+        /// <para>
+        /// Any tags applied to the new snapshot.
+        /// </para>
         /// </summary>
         public List<Tag> Tags
         {
