@@ -75,6 +75,12 @@ namespace Amazon.SimpleEmailV2.Model.Internal.MarshallTransformations
                     response.SendingOptions = unmarshaller.Unmarshall(context);
                     continue;
                 }
+                if (context.TestExpression("SuppressionOptions", targetDepth))
+                {
+                    var unmarshaller = SuppressionOptionsUnmarshaller.Instance;
+                    response.SuppressionOptions = unmarshaller.Unmarshall(context);
+                    continue;
+                }
                 if (context.TestExpression("Tags", targetDepth))
                 {
                     var unmarshaller = new ListUnmarshaller<Tag, TagUnmarshaller>(TagUnmarshaller.Instance);

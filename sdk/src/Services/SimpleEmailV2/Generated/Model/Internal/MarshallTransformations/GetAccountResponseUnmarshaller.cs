@@ -81,6 +81,12 @@ namespace Amazon.SimpleEmailV2.Model.Internal.MarshallTransformations
                     response.SendQuota = unmarshaller.Unmarshall(context);
                     continue;
                 }
+                if (context.TestExpression("SuppressionAttributes", targetDepth))
+                {
+                    var unmarshaller = SuppressionAttributesUnmarshaller.Instance;
+                    response.SuppressionAttributes = unmarshaller.Unmarshall(context);
+                    continue;
+                }
             }
 
             return response;
