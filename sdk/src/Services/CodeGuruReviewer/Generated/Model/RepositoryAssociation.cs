@@ -64,7 +64,7 @@ namespace Amazon.CodeGuruReviewer.Model
         /// <summary>
         /// Gets and sets the property AssociationId. 
         /// <para>
-        /// The id of the repository association.
+        /// The ID of the repository association.
         /// </para>
         /// </summary>
         [AWSProperty(Min=1, Max=64)]

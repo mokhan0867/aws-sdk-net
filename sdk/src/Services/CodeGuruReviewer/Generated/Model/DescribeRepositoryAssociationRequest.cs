@@ -38,7 +38,8 @@ namespace Amazon.CodeGuruReviewer.Model
         /// <summary>
         /// Gets and sets the property AssociationArn. 
         /// <para>
-        /// The Amazon Resource Name (ARN) identifying the association.
+        /// The Amazon Resource Name (ARN) identifying the association. You can retrieve this
+        /// ARN by calling <code>ListRepositories</code>.
         /// </para>
         /// </summary>
         [AWSProperty(Required=true, Min=1, Max=1600)]
