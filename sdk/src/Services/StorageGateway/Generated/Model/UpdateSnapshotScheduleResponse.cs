@@ -28,7 +28,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.StorageGateway.Model
 {
     /// <summary>
-    /// A JSON object containing the of the updated storage volume.
+    /// A JSON object containing the Amazon Resource Name (ARN) of the updated storage volume.
     /// </summary>
     public partial class UpdateSnapshotScheduleResponse : AmazonWebServiceResponse
     {
