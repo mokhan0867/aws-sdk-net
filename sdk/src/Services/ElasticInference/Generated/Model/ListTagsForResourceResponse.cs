@@ -35,7 +35,10 @@ namespace Amazon.ElasticInference.Model
         private Dictionary<string, string> _tags = new Dictionary<string, string>();
 
         /// <summary>
-        /// Gets and sets the property Tags. The tags of the Elastic Inference Accelerator.
+        /// Gets and sets the property Tags. 
+        /// <para>
+        ///  The tags of the Elastic Inference Accelerator. 
+        /// </para>
         /// </summary>
         [AWSProperty(Min=1, Max=50)]
         public Dictionary<string, string> Tags
