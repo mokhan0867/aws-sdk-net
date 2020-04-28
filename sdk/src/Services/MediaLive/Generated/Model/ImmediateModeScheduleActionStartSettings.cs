@@ -28,8 +28,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.MediaLive.Model
 {
     /// <summary>
-    /// Settings to configure an action so that it occurs immediately. This is only supported
-    /// for input switch actions currently.
+    /// Settings to configure an action so that it occurs as soon as possible.
     /// </summary>
     public partial class ImmediateModeScheduleActionStartSettings
     {
