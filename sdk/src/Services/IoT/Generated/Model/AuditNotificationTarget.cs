@@ -79,6 +79,7 @@ namespace Amazon.IoT.Model
         /// The ARN of the target (SNS topic) to which audit notifications are sent.
         /// </para>
         /// </summary>
+        [AWSProperty(Max=2048)]
         public string TargetArn
         {
             get { return this._targetArn; }

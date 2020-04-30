@@ -38,7 +38,7 @@ namespace Amazon.IoT.Model
         /// <summary>
         /// Gets and sets the property CertificatePem. 
         /// <para>
-        /// .
+        /// The certificate data, in PEM format.
         /// </para>
         /// </summary>
         [AWSProperty(Min=1, Max=65536)]

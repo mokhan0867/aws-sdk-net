@@ -81,6 +81,12 @@ namespace Amazon.IoT.Model.Internal.MarshallTransformations
                     response.LastModifiedDate = unmarshaller.Unmarshall(context);
                     continue;
                 }
+                if (context.TestExpression("preProvisioningHook", targetDepth))
+                {
+                    var unmarshaller = ProvisioningHookUnmarshaller.Instance;
+                    response.PreProvisioningHook = unmarshaller.Unmarshall(context);
+                    continue;
+                }
                 if (context.TestExpression("provisioningRoleArn", targetDepth))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
