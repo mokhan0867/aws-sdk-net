@@ -38,7 +38,7 @@ namespace Amazon.Backup.Model
         /// <summary>
         /// Gets and sets the property CopyJobId. 
         /// <para>
-        /// Uniquely identifies a request to AWS Backup to copy a resource.
+        /// Uniquely identifies a copy job.
         /// </para>
         /// </summary>
         [AWSProperty(Required=true)]
