@@ -28,7 +28,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.CodeDeploy.Model
 {
     /// <summary>
-    /// Represents the output of a DeleteGitHubAccountToken operation.
+    /// Represents the output of a <code>DeleteGitHubAccountToken</code> operation.
     /// </summary>
     public partial class DeleteGitHubAccountTokenResponse : AmazonWebServiceResponse
     {
