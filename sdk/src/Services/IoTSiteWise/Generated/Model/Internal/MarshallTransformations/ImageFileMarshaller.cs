@@ -45,16 +45,16 @@ namespace Amazon.IoTSiteWise.Model.Internal.MarshallTransformations
         /// <returns></returns>
         public void Marshall(ImageFile requestObject, JsonMarshallerContext context)
         {
-            if(requestObject.IsSetEncodedString())
+            if(requestObject.IsSetData())
             {
-                context.Writer.WritePropertyName("encodedString");
-                context.Writer.Write(StringUtils.FromMemoryStream(requestObject.EncodedString));
+                context.Writer.WritePropertyName("data");
+                context.Writer.Write(StringUtils.FromMemoryStream(requestObject.Data));
             }
 
-            if(requestObject.IsSetFileType())
+            if(requestObject.IsSetType())
             {
-                context.Writer.WritePropertyName("fileType");
-                context.Writer.Write(requestObject.FileType);
+                context.Writer.WritePropertyName("type");
+                context.Writer.Write(requestObject.Type);
             }
 
         }

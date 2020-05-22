@@ -33,46 +33,46 @@ namespace Amazon.IoTSiteWise.Model
     /// </summary>
     public partial class ImageFile
     {
-        private MemoryStream _encodedString;
-        private ImageFileType _fileType;
+        private MemoryStream _data;
+        private ImageFileType _type;
 
         /// <summary>
-        /// Gets and sets the property EncodedString. 
+        /// Gets and sets the property Data. 
         /// <para>
         /// The image file contents, represented as a base64-encoded string. The file size must
         /// be less than 1 MB.
         /// </para>
         /// </summary>
-        [AWSProperty(Required=true)]
-        public MemoryStream EncodedString
+        [AWSProperty(Required=true, Min=1, Max=1500000)]
+        public MemoryStream Data
         {
-            get { return this._encodedString; }
-            set { this._encodedString = value; }
+            get { return this._data; }
+            set { this._data = value; }
         }
 
-        // Check to see if EncodedString property is set
-        internal bool IsSetEncodedString()
+        // Check to see if Data property is set
+        internal bool IsSetData()
         {
-            return this._encodedString != null;
+            return this._data != null;
         }
 
         /// <summary>
-        /// Gets and sets the property FileType. 
+        /// Gets and sets the property Type. 
         /// <para>
         /// The file type of the image.
         /// </para>
         /// </summary>
         [AWSProperty(Required=true)]
-        public ImageFileType FileType
+        public ImageFileType Type
         {
-            get { return this._fileType; }
-            set { this._fileType = value; }
+            get { return this._type; }
+            set { this._type = value; }
         }
 
-        // Check to see if FileType property is set
-        internal bool IsSetFileType()
+        // Check to see if Type property is set
+        internal bool IsSetType()
         {
-            return this._fileType != null;
+            return this._type != null;
         }
 
     }
