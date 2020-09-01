@@ -70,6 +70,12 @@ namespace Amazon.CodeGuruReviewer.Model.Internal.MarshallTransformations
                     unmarshalledObject.CommitDiff = unmarshaller.Unmarshall(context);
                     continue;
                 }
+                if (context.TestExpression("RepositoryHead", targetDepth))
+                {
+                    var unmarshaller = RepositoryHeadSourceCodeTypeUnmarshaller.Instance;
+                    unmarshalledObject.RepositoryHead = unmarshaller.Unmarshall(context);
+                    continue;
+                }
             }
           
             return unmarshalledObject;
