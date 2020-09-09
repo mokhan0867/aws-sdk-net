@@ -80,6 +80,22 @@ namespace Amazon.Glue.Model.Internal.MarshallTransformations
                     context.Writer.Write(publicRequest.DatabaseName);
                 }
 
+                if(publicRequest.IsSetPartitionIndexes())
+                {
+                    context.Writer.WritePropertyName("PartitionIndexes");
+                    context.Writer.WriteArrayStart();
+                    foreach(var publicRequestPartitionIndexesListValue in publicRequest.PartitionIndexes)
+                    {
+                        context.Writer.WriteObjectStart();
+
+                        var marshaller = PartitionIndexMarshaller.Instance;
+                        marshaller.Marshall(publicRequestPartitionIndexesListValue, context);
+
+                        context.Writer.WriteObjectEnd();
+                    }
+                    context.Writer.WriteArrayEnd();
+                }
+
                 if(publicRequest.IsSetTableInput())
                 {
                     context.Writer.WritePropertyName("TableInput");
