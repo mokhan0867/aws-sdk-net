@@ -70,6 +70,12 @@ namespace Amazon.KinesisAnalyticsV2.Model.Internal.MarshallTransformations
                     unmarshalledObject.ApplicationRestoreConfigurationDescription = unmarshaller.Unmarshall(context);
                     continue;
                 }
+                if (context.TestExpression("FlinkRunConfigurationDescription", targetDepth))
+                {
+                    var unmarshaller = FlinkRunConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.FlinkRunConfigurationDescription = unmarshaller.Unmarshall(context);
+                    continue;
+                }
             }
           
             return unmarshalledObject;
