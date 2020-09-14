@@ -29,7 +29,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.StepFunctions.Model
 {
     /// <summary>
-    /// Provides details about execution input.
+    /// Provides details about execution input or output.
     /// </summary>
     public partial class CloudWatchEventsExecutionDataDetails
     {
@@ -39,7 +39,7 @@ namespace Amazon.StepFunctions.Model
         /// Gets and sets the property Included. 
         /// <para>
         /// Indicates whether input or output was included in the response. Always <code>true</code>
-        /// for API calls, but may be <code>false</code> for CloudWatch Events.
+        /// for API calls. 
         /// </para>
         /// </summary>
         public bool Included
