@@ -38,12 +38,12 @@ namespace Amazon.IoTSiteWise.Model
         /// <summary>
         /// Gets and sets the property PresignedPortalUrl. 
         /// <para>
-        /// The pre-signed URL to the portal. The URL contains the portal ID and a session token
-        /// that lets you access the portal. The URL has the following format.
+        /// The pre-signed URL to the portal. The URL contains the portal ID and an authentication
+        /// token that lets you access the portal. The URL has the following format.
         /// </para>
         ///  
         /// <para>
-        ///  <code>https://&lt;portal-id&gt;.app.iotsitewise.aws/auth?token=&lt;encrypted-token&gt;</code>
+        ///  <code>https://&lt;portal-id&gt;.app.iotsitewise.aws/iam?token=&lt;encrypted-token&gt;</code>
         /// 
         /// </para>
         /// </summary>
