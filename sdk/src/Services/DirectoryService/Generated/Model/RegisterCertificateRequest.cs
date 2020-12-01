@@ -35,7 +35,9 @@ namespace Amazon.DirectoryService.Model
     public partial class RegisterCertificateRequest : AmazonDirectoryServiceRequest
     {
         private string _certificateData;
+        private ClientCertAuthSettings _clientCertAuthSettings;
         private string _directoryId;
+        private CertificateType _type;
 
         /// <summary>
         /// Gets and sets the property CertificateData. 
@@ -57,6 +59,21 @@ namespace Amazon.DirectoryService.Model
         }
 
         /// <summary>
+        /// Gets and sets the property ClientCertAuthSettings.
+        /// </summary>
+        public ClientCertAuthSettings ClientCertAuthSettings
+        {
+            get { return this._clientCertAuthSettings; }
+            set { this._clientCertAuthSettings = value; }
+        }
+
+        // Check to see if ClientCertAuthSettings property is set
+        internal bool IsSetClientCertAuthSettings()
+        {
+            return this._clientCertAuthSettings != null;
+        }
+
+        /// <summary>
         /// Gets and sets the property DirectoryId. 
         /// <para>
         /// The identifier of the directory.
@@ -73,6 +90,24 @@ namespace Amazon.DirectoryService.Model
         internal bool IsSetDirectoryId()
         {
             return this._directoryId != null;
+        }
+
+        /// <summary>
+        /// Gets and sets the property Type. 
+        /// <para>
+        /// The certificate type to register for the request.
+        /// </para>
+        /// </summary>
+        public CertificateType Type
+        {
+            get { return this._type; }
+            set { this._type = value; }
+        }
+
+        // Check to see if Type property is set
+        internal bool IsSetType()
+        {
+            return this._type != null;
         }
 
     }
