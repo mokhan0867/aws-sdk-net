@@ -29,7 +29,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.IoTSiteWise.Model
 {
     /// <summary>
-    /// 
+    /// Contains current status information for the configuration.
     /// </summary>
     public partial class ConfigurationStatus
     {
@@ -37,7 +37,10 @@ namespace Amazon.IoTSiteWise.Model
         private ConfigurationState _state;
 
         /// <summary>
-        /// Gets and sets the property Error.
+        /// Gets and sets the property Error. 
+        /// <para>
+        /// Contains associated error information, if any.
+        /// </para>
         /// </summary>
         public ConfigurationErrorDetails Error
         {
@@ -52,7 +55,10 @@ namespace Amazon.IoTSiteWise.Model
         }
 
         /// <summary>
-        /// Gets and sets the property State.
+        /// Gets and sets the property State. 
+        /// <para>
+        /// The current state of the configuration.
+        /// </para>
         /// </summary>
         [AWSProperty(Required=true)]
         public ConfigurationState State
