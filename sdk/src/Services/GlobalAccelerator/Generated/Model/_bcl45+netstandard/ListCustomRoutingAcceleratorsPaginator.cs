@@ -42,6 +42,12 @@ namespace Amazon.GlobalAccelerator.Model
         /// </summary>
         public IPaginatedEnumerable<ListCustomRoutingAcceleratorsResponse> Responses => new PaginatedResponse<ListCustomRoutingAcceleratorsResponse>(this);
 
+        /// <summary>
+        /// Enumerable containing all of the Accelerators
+        /// </summary>
+        public IPaginatedEnumerable<CustomRoutingAccelerator> Accelerators => 
+            new PaginatedResultKeyResponse<ListCustomRoutingAcceleratorsResponse, CustomRoutingAccelerator>(this, (i) => i.Accelerators);
+
         internal ListCustomRoutingAcceleratorsPaginator(IAmazonGlobalAccelerator client, ListCustomRoutingAcceleratorsRequest request)
         {
             this._client = client;

@@ -30,6 +30,11 @@ namespace Amazon.GlobalAccelerator.Model
         /// Enumerable containing all full responses for the operation
         /// </summary>
         IPaginatedEnumerable<ListEndpointGroupsResponse> Responses { get; }
+
+        /// <summary>
+        /// Enumerable containing all of the EndpointGroups
+        /// </summary>
+        IPaginatedEnumerable<EndpointGroup> EndpointGroups { get; }
     }
 }
 #endif
